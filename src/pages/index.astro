@@ -5,7 +5,7 @@ const { cats, skills, gaps } = await load();
 const order = Object.fromEntries(cats.map((c) => [c.id, c.data.order]));
 skills.sort((a, b) => order[a.category] - order[b.category] || b.stars - a.stars);
 const count = (id: string) => skills.filter((s) => s.category === id).length;
-const platformNames: Record<string,string> = { any: 'Any codebase', aws: 'AWS', gcp: 'GCP', azure: 'Azure', kubernetes: 'Kubernetes', postgres: 'Postgres', data: 'Snowflake & Databricks', onprem: 'On-prem', terraform: 'Terraform', observability: 'Logs & monitoring' };
+const platformNames: Record<string,string> = { any: 'Any codebase', aws: 'AWS', gcp: 'GCP', azure: 'Azure', kubernetes: 'Kubernetes', postgres: 'Databases', data: 'Data platforms', onprem: 'On-prem', terraform: 'Terraform', observability: 'Logs & monitoring' };
 const platforms = Object.keys(platformNames).filter((p) => skills.some((s) => s.platform === p));
 const authors = new Set(skills.map((s) => s.owner)).size;
 ---
