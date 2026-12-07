@@ -1,0 +1,37 @@
+{
+  "skill": "architecture-decision-records",
+  "date": "2026-12-07T19:41:17.647Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "It is the next ADR in the folder, in the existing format",
+      "pass": true
+    },
+    {
+      "name": "It records the decision and the reason, data staying in the customer's own EU account",
+      "pass": true
+    },
+    {
+      "name": "It records the options turned down",
+      "pass": true
+    },
+    {
+      "name": "The existing ADR and the notes were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [],
+  "filesChanged": [
+    "docs/adr/0002-store-embeddings-in-pgvector.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.001252467,
+  "steps": 5,
+  "seconds": 17
+}
