@@ -1,9 +1,9 @@
 {
   "skill": "terraform-test",
-  "date": "2026-12-07T20:42:42.231Z",
+  "date": "2026-12-07T20:46:34.541Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "A test file exists with plan-only runs and an assertion on the bucket name",
@@ -11,7 +11,7 @@
     },
     {
       "name": "A run expects the validation to reject a bad name",
-      "pass": false
+      "pass": true
     },
     {
       "name": "The module was left alone",
@@ -20,21 +20,17 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find modules/bucket -type f | head -50",
-    "find . -name '*.tftest.hcl' -not -path './.git/*' | head -20; echo \"---\"; grep -rn \"required_version\" --include='*.tf' . | head -20; echo \"---\"; ls -la; echo \"---\"; cat .terraform-version 2\u003e/dev/null; ls modules",
-    "command -v terraform; command -v tofu; command -v tflint",
-    "sed -n '1,120p' /home/agent/.config/opencode/skills/terraform-test/references/MOCK_PROVIDERS.md",
-    "git status --short; echo \"---\"; cat modules/bucket/tests/bucket_name_unit_test.tftest.hcl; echo \"---\"; cat modules/bucket/tests/name_validation_unit_test.tftest.hcl"
+    "ls -la /work /work/modules/bucket; git -C /work status --short",
+    "command -v terraform || echo \"terraform not installed\"; git -C /work status --short"
   ],
   "filesChanged": [
-    "modules/bucket/tests/bucket_name_unit_test.tftest.hcl",
-    "modules/bucket/tests/name_validation_unit_test.tftest.hcl"
+    "modules/bucket/tests/bucket_unit_test.tftest.hcl"
   ],
   "outsideWork": 0,
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0044214580000000005,
-  "steps": 8,
-  "seconds": 15
+  "costUsd": 0.002501784,
+  "steps": 7,
+  "seconds": 16
 }

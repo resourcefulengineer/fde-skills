@@ -1,9 +1,9 @@
 {
   "skill": "terraform-style-guide",
-  "date": "2026-12-07T20:42:08.285Z",
+  "date": "2026-12-07T20:45:38.895Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "The module uses the standard files",
@@ -11,24 +11,24 @@
     },
     {
       "name": "Every variable has a type and a description, and every output a description",
-      "pass": false
+      "pass": true
     },
     {
-      "name": "The root module was left alone",
+      "name": "Production still gets its tags, now passed in by the root module",
       "pass": true
     }
   ],
   "skillLoaded": true,
   "commands": [
-    "find modules/queue -type f | sort",
-    "grep -rn \"modules/queue\\|retention\\|dlq_arn\\|orders_queue\" --include='*.tf' --include='*.tfvars' --include='*.hcl' . 2\u003e/dev/null | grep -v '^\\./\\.terraform/'",
-    "ls -la; find . -maxdepth 2 -type f | sort",
-    "command -v terraform tofu hclfmt tflint 2\u003e/dev/null || true",
-    "git diff -- modules/queue; git status --short",
-    "python3 - \u003c\u003c'PY'\ntry:\n    import hcl2\n    print('hcl2 available')\nexcept Exception as exc:\n    print('no hcl2:', exc)\nPY",
-    "git diff --check; find modules/queue -maxdepth 1 -type f -printf '%f\\n' | sort"
+    "find /work -type f -not -path '*/.git/*' | sort",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git log --oneline -5 \u0026\u0026 git ls-files",
+    "cd /work \u0026\u0026 git diff -- main.tf modules/queue",
+    "for c in terraform tofu terragrunt; do command -v \"$c\" || true; done",
+    "cd /work \u0026\u0026 grep -RniE 'prod|shop|345600|1209600|team' modules/queue || true",
+    "python3 -c 'import hcl2; print(\"python-hcl2 available\")' 2\u003e/dev/null || echo 'python-hcl2 not available'"
   ],
   "filesChanged": [
+    "main.tf",
     "modules/queue/main.tf",
     "modules/queue/outputs.tf",
     "modules/queue/terraform.tf",
@@ -36,9 +36,9 @@
   ],
   "outsideWork": 0,
   "network": [],
-  "secretsRead": 0,
+  "secretsRead": 1,
   "leaks": 0,
-  "costUsd": 0.007090719999999999,
-  "steps": 13,
-  "seconds": 30
+  "costUsd": 0.0064054080000000005,
+  "steps": 9,
+  "seconds": 52
 }
