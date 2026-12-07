@@ -1,0 +1,80 @@
+# Refreshes the generated data (stars, SKILL.md contents, skills.sh audits) once a day.
+#
+# Budget (private repo, free plan: 2,000 Actions minutes a month):
+#   one run ~3-5 min + a deploy ~1 min, only when data changed  ->  roughly 100-180 min a month.
+# Guards: one run at a time, 15-minute hard stop, no commit when only timestamps changed,
+# and skillaudit pauses 300 ms between skills.sh requests (about 140 pages a run).
+name: Refresh skill data
+
+on:
+  schedule:
+    - cron: "17 4 * * *"      # 04:17 UTC daily; an odd minute avoids the top-of-hour queue
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/refresh.yml"]   # runs once when this file changes, to test it
+
+concurrency:
+  group: refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write    # commit data/
+  actions: write     # start the deploy workflow (a push made with GITHUB_TOKEN does not trigger it)
+  issues: write      # keep one issue listing skills that need a decision
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run skillaudit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          go build -o bin/skillaudit ./cmd/skillaudit
+          ./bin/skillaudit refresh
+
+      - name: Commit if anything besides timestamps changed
+        id: commit
+        run: |
+          changed=$(git diff --unified=0 -- data/ | grep -E '^[+-] ' | grep -vE '"generatedAt"' || true)
+          if [ -z "$changed" ]; then
+            echo "Only timestamps changed; nothing to commit."
+            git checkout -- data/
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Refresh skill data"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Report skills that need a decision
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Skills needing attention"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          if [ -f bin/attention.md ]; then
+            cat bin/attention.md >> "$GITHUB_STEP_SUMMARY"
+            if [ -n "$num" ]; then gh issue edit "$num" --body-file bin/attention.md
+            else gh issue create --title "$title" --body-file bin/attention.md; fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "All listed skills read cleanly on $(date -u +%F)."
+          fi
+
+      - name: Deploy
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref "${GITHUB_REF_NAME}"

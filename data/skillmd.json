@@ -1,0 +1,1183 @@
+{
+  "generatedAt": "2026-12-07T12:51:31.556Z",
+  "skills": {
+    "aws-billing-and-cost-management": {
+      "path": "skills/core-skills/aws-billing-and-cost-management/SKILL.md",
+      "description": "Analyze AWS costs, find savings, manage budgets, evaluate Savings Plans and\nReserved Instances, right-size EC2/Lambda/RDS/EBS with Compute Optimizer,\nlook up service pricing, query CUR with Athena, detect cost anomalies,\nscope costs to billing views, and monitor Free Tier usage. Triggers on:\nAWS bill, cost analysis, reduce spend, savings plan, reserved instance,\nright-size, budget alert, cost optimization, pricing, free tier, cost\nanomaly, CUR, cost audit, billing view, billing view ARN.",
+      "lines": 174,
+      "headings": [
+        "Overview",
+        "Usage",
+        "Core Concepts",
+        "Critical Rule: Always Check the Current Date",
+        "Critical Rule: Deterministic Calculations",
+        "Decision Guide",
+        "Common Tasks",
+        "Analyze costs by service",
+        "Run a cost audit",
+        "Get right-sizing recommendations",
+        "Look up service pricing",
+        "Billing Views"
+      ],
+      "files": [
+        "references/budgets.md",
+        "references/cost-audit.md",
+        "references/cost-explorer.md",
+        "references/cost-optimization-hub.md",
+        "references/cur-athena.md",
+        "references/deterministic-calculations.md",
+        "references/ebs-optimization.md",
+        "references/ec2-rightsizing.md",
+        "references/free-tier.md",
+        "references/lambda-optimization.md",
+        "references/pricing-lookup.md",
+        "references/rds-optimization.md",
+        "references/reserved-instances.md",
+        "references/savings-plans.md",
+        "references/service-optimization.md"
+      ]
+    },
+    "aws-iam": {
+      "path": "skills/core-skills/aws-iam/SKILL.md",
+      "description": "Provides verified corrections for IAM behaviors that AI agents frequently get wrong — policy evaluation edge cases, trust policy gotchas, STS session limits, Organizations quirks, and SAML/MFA specifics. Also provides structured workflows for IAM role management and baseline policy generation from application source code or a Terraform plan JSON. Covers condition operator safety (ForAnyValue/ForAllValues with Null checks), bucket policy deny patterns (VPC endpoint restrictions, org paths), confused deputy protection, and service role creation for AWS services (Glue, CloudTrail, Lambda, ECS, etc.) with aws:SourceAccount/aws:SourceArn trust conditions. Applies when creating IAM roles, writing IAM or bucket policies, generating policies from application source code or a Terraform plan JSON, working with STS, Organizations, or condition operators, or any task needing a service or execution role. Does not cover non-IAM authorization like Cognito user-pool policies or app-level RBAC.",
+      "lines": 111,
+      "headings": [
+        "About This Skill",
+        "Common Workflows",
+        "Verified Edge Cases"
+      ],
+      "files": [
+        "references/aws-iam-policy-generation.md",
+        "references/aws-iam-role-management.md",
+        "references/common-pitfalls.md",
+        "references/service-authorization.md"
+      ]
+    },
+    "azure-diagnostics": {
+      "path": ".github/plugins/azure-skills/skills/azure-diagnostics/SKILL.md",
+      "description": "Debug Azure production issues using AppLens, Azure Monitor, resource health, and safe triage, including evidence-only diagnosis without live access. WHEN: debug production issues, troubleshoot app service, app service high CPU, app service deployment failure, troubleshoot container apps, container app 503 or target port mismatch, troubleshoot functions, function telemetry missing or stopped after a config/connection-string change, troubleshoot AKS, VM RDP, Linux SSH, VM black screen, can't connect to VM, reset VM password, NSG or firewall blocking, kubectl cannot connect, kube-system/CoreDNS failures, pod pending, crashloop, node not ready, upgrade failures, analyze logs, KQL, insights, image pull failures, cold start issues, health probe failures, resource health, root cause of errors, troubleshoot event hubs, troubleshoot service bus, messaging SDK error, AMQP connection failure, message lock lost, lock renewal during long-running processing, service bus dead letter.",
+      "lines": 170,
+      "headings": [
+        "Triggers",
+        "Rules",
+        "Quick Diagnosis Flow",
+        "Troubleshooting Guides by Service",
+        "Routing",
+        "Quick Reference",
+        "Common Diagnostic Commands",
+        "AppLens (MCP Tools)",
+        "Azure Monitor (MCP Tools)",
+        "Check Azure Resource Health",
+        "Using MCP",
+        "Using CLI"
+      ],
+      "files": [
+        "references/app-service/README.md",
+        "references/azure-resource-graph.md",
+        "references/container-apps/README.md",
+        "references/functions/README.md",
+        "references/functions/durable.md",
+        "references/functions/triggers.md",
+        "references/kql-queries.md",
+        "scripts/aks-baseline.ps1",
+        "scripts/aks-baseline.sh",
+        "scripts/appservice-diagnostics.ps1",
+        "scripts/appservice-diagnostics.sh",
+        "scripts/containerapp-diagnostics.ps1",
+        "scripts/containerapp-diagnostics.sh",
+        "scripts/pod-evidence.ps1",
+        "scripts/pod-evidence.sh",
+        "scripts/run-ig.ps1",
+        "scripts/run-ig.sh",
+        "scripts/test-messaging-connectivity.ps1",
+        "scripts/test-messaging-connectivity.sh",
+        "troubleshooting/aks/aks-troubleshooting.md",
+        "troubleshooting/aks/general-diagnostics.md",
+        "troubleshooting/aks/load-balancer-and-ingress.md",
+        "troubleshooting/aks/network-policy.md",
+        "troubleshooting/aks/networking.md",
+        "troubleshooting/aks/node-issues.md",
+        "troubleshooting/aks/optional-aks-operations.md",
+        "troubleshooting/aks/pod-failures.md",
+        "troubleshooting/aks/references/aks-mcp.md",
+        "troubleshooting/aks/references/command-flows.md",
+        "troubleshooting/aks/references/inspektor-gadget.md",
+        "troubleshooting/aks/references/structured-input-modes.md",
+        "troubleshooting/aks/spot-and-zone-issues.md",
+        "troubleshooting/aks/upgrade-operations.md",
+        "troubleshooting/compute/references/cannot-connect-to-vm.md",
+        "troubleshooting/compute/references/credential-auth-errors.md",
+        "troubleshooting/compute/references/firewall-blocking.md",
+        "troubleshooting/compute/references/network-connectivity.md",
+        "troubleshooting/compute/references/rdp-connectivity.md",
+        "troubleshooting/compute/references/rdp-service-config.md",
+        "troubleshooting/compute/references/ssh-connectivity.md"
+      ]
+    },
+    "bigquery-troubleshooting": {
+      "path": "skills/cloud/bigquery-troubleshooting/SKILL.md",
+      "description": "Provides diagnostic workflows and step-by-step root-cause analysis procedures for actively broken, failing, or slow BigQuery jobs, execution graph and query plan stage bottlenecks, system performance issues, or unexpectedly expensive workloads. Use when interpreting symptoms, isolating bottlenecks, diagnosing cost spikes (on-demand query spend, capacity slot autoscaling, storage growth), execution graph stages or substep variables, identifying root causes, and determining remediation steps. Don't use for writing or optimizing SQL, proactive capacity planning, or storage layout design (use bigquery-optimization), or when the user already knows which telemetry they want and just needs the query (use bigquery-observability).",
+      "lines": 223,
+      "headings": [
+        "Attribution",
+        "Prerequisites \u0026 Environment Setup",
+        "Workflow",
+        "Performance Context: The Relativity of \"Slow\"",
+        "Cost Context: The 4-Step Diagnostic Funnel",
+        "Domain References",
+        "Performance Troubleshooting",
+        "Cost Troubleshooting",
+        "Routing Boundaries"
+      ],
+      "files": [
+        "references/attribution.md",
+        "references/cost_compute_capacity.md",
+        "references/cost_compute_ondemand.md",
+        "references/cost_storage.md",
+        "references/performance_config_changed.md",
+        "references/performance_resource_contention.md",
+        "references/query_plan_execution_graph.md"
+      ]
+    },
+    "call-prep": {
+      "path": "partner-built/common-room/skills/call-prep/SKILL.md",
+      "description": "Prepare for a customer or prospect call using Common Room signals. Triggers on 'prep me for my call with [company]', 'prepare for a meeting with [company]', 'what should I know before talking to [company]', or any call preparation request.",
+      "lines": 138,
+      "headings": [
+        "Prep Process",
+        "Step 1: Identify the Account and Attendees",
+        "Step 2: Run Account Research",
+        "Step 3: Run Contact Research for Each Attendee",
+        "Step 4: Synthesize Talking Points and Objectives",
+        "Step 5: Recency Check (Web Search)",
+        "Output Format",
+        "When data is rich (multiple field groups returned, activity history, scores, signals):",
+        "Call Prep: [Company] — [Date/Time if known]",
+        "Company Snapshot",
+        "Attendee Profiles",
+        "Signal Highlights"
+      ],
+      "files": [
+        "references/call-types-guide.md"
+      ]
+    },
+    "call-summary": {
+      "path": "sales/skills/call-summary/SKILL.md",
+      "description": "Turn a call transcript or call notes into a customer follow-up email draft, an internal chat summary, and proposed CRM updates. Use when the user says \"call summary\", \"follow up on my [company] call\", \"summarize my call with [account]\", \"write the recap\", \"process this transcript\", \"process my call notes\", \"capture the objections and next steps\", or pastes rough notes or a transcript after a discovery, demo, or negotiation call.",
+      "lines": 113,
+      "headings": [
+        "Tools used",
+        "Step 1 - Get the transcript record",
+        "Step 2 - Extract structure",
+        "Step 3 - Customer follow-up draft",
+        "Step 4 - Internal summary",
+        "Step 5 - CRM updates (propose, apply, verify)",
+        "Step 6 - Output",
+        "How it adapts (guidance for Claude; never show these labels to the user)"
+      ],
+      "files": []
+    },
+    "claude-api": {
+      "path": "skills/claude-api/SKILL.md",
+      "description": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.\nTRIGGER — read BEFORE opening the target file; don't skip because it \"looks like a one-liner\" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`); the user asks about an LLM (pricing/model choice/limits/caching) — never answer from memory; OR the task is LLM-shaped with provider unstated (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use; generate/summarize/extract/classify/rewrite/converse over NL; debugging refusals/cutoffs/streaming/tool-calls/tokens).\nSKIP only when another provider is being worked on (overrides all triggers): OpenAI/GPT/Gemini/Llama/Mistral/Cohere/Ollama named in the query; OR `grep -rE 'openai|langchain_openai|google.generativeai|genai|mistralai|cohere|ollama'` over the project hits (run this grep FIRST if no provider named — don't Read the file).",
+      "lines": 641,
+      "headings": [
+        "Before You Start",
+        "Output Requirement",
+        "Defaults",
+        "Warning: API Drift - Your Training Prior May Be Stale",
+        "Subcommands",
+        "Language Detection",
+        "Language-Specific Feature Support",
+        "Which Surface Should I Use?",
+        "Building an Agent: Four Approaches",
+        "Should I Build an Agent?",
+        "Architecture",
+        "Current Models (cached: 2026-11-03)"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "csharp/claude-api/README.md",
+        "csharp/claude-api/batches.md",
+        "csharp/claude-api/content-and-headers.md",
+        "csharp/claude-api/files-api.md",
+        "csharp/claude-api/opentelemetry.md",
+        "csharp/claude-api/streaming.md",
+        "csharp/claude-api/tool-use.md",
+        "curl/examples.md",
+        "curl/managed-agents.md",
+        "go/claude-api/README.md",
+        "go/claude-api/batches.md",
+        "go/claude-api/files-api.md",
+        "go/claude-api/opentelemetry.md",
+        "go/claude-api/streaming.md",
+        "go/claude-api/tool-use.md",
+        "go/managed-agents/README.md",
+        "java/claude-api/README.md",
+        "java/claude-api/batches.md",
+        "java/claude-api/files-api.md",
+        "java/claude-api/opentelemetry.md",
+        "java/claude-api/streaming.md",
+        "java/claude-api/tool-use.md",
+        "java/managed-agents/README.md",
+        "php/claude-api/README.md",
+        "php/claude-api/batches.md",
+        "php/claude-api/client-options.md",
+        "php/claude-api/files-api.md",
+        "php/claude-api/opentelemetry.md",
+        "php/claude-api/streaming.md",
+        "php/claude-api/tool-use.md",
+        "php/managed-agents/README.md",
+        "python/claude-api/README.md",
+        "python/claude-api/batches.md",
+        "python/claude-api/files-api.md",
+        "python/claude-api/opentelemetry.md",
+        "python/claude-api/sdk-upgrade.md",
+        "python/claude-api/streaming.md",
+        "python/claude-api/tool-use.md",
+        "python/managed-agents/README.md"
+      ]
+    },
+    "databricks-core": {
+      "path": "skills/databricks-core/SKILL.md",
+      "description": "Databricks CLI operations and the parent/entry-point skill for Databricks CLI use: authentication, profile selection, and bundles. Load this first for CLI, auth, profile, and bundle tasks, then load the matching product skill. For finding or exploring data, answering questions about the data, or generating SQL, load the databricks-data-discovery skill (it routes to Genie One). Contains up-to-date guidelines for Databricks-related CLI tasks.",
+      "lines": 188,
+      "headings": [
+        "Product Skills",
+        "Finding Data",
+        "Prerequisites",
+        "Profile Selection - CRITICAL",
+        "Claude Code - IMPORTANT",
+        "Tag CLI Commands With Loaded Skills",
+        "Data Exploration — Use AI Tools",
+        "Quick Reference",
+        "Troubleshooting",
+        "Required Reading by Task",
+        "Reference Guides"
+      ],
+      "files": []
+    },
+    "databricks-data-discovery": {
+      "path": "skills/databricks-data-discovery/SKILL.md",
+      "description": "Discover, explore, and query Databricks data via Genie — the CLI equivalent of the Genie One MCP. MUST be invoked whenever the user asks to find or locate data ('what tables are in X', 'where does X live', 'which catalog/schema has Y'), answer a natural-language question about the data, or write a SQL query.",
+      "lines": 149,
+      "headings": [
+        "Routing — Genie vs your coding agent",
+        "Why prefer Genie for data questions",
+        "How to ask Genie",
+        "If Genie One isn't available — manual fallback",
+        "Relationship to the Genie One MCP",
+        "Related Skills"
+      ],
+      "files": []
+    },
+    "dd-logs": {
+      "path": "dd-logs/SKILL.md",
+      "description": "Datadog Log Management. Search and analyze logs in Datadog, configure archives, log-based metrics, and exclusion filters, and control indexing and ingestion cost. Use for a Datadog logs request (\"search datadog logs\", \"why did log costs spike\", \"create a log-based metric\", \"set up archives\"). Not for writing application logging code or reading local or server log files.",
+      "lines": 225,
+      "headings": [
+        "Prerequisites",
+        "Command Execution Order (Token-Efficient)",
+        "Quick Start",
+        "Search Logs",
+        "Search Syntax",
+        "Commands",
+        "Common Processors",
+        "Exclusion Filters (Cost Control)",
+        "High-Volume Exclusions",
+        "Archives",
+        "Rehydrate (Restore)",
+        "Log-Based Metrics"
+      ],
+      "files": []
+    },
+    "documentation-and-adrs": {
+      "path": "skills/documentation-and-adrs/SKILL.md",
+      "description": "Records decisions and documentation, and detects when documentation has drifted from the code it describes. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, when docs may be stale or out of sync with the code they describe, when working out which module docs are still accurate, or when setting up a check so docs cannot silently go out of date again.",
+      "lines": 325,
+      "headings": [
+        "Overview",
+        "When to Use",
+        "Architecture Decision Records (ADRs)",
+        "When to Write an ADR",
+        "Match the existing convention first",
+        "ADR Template",
+        "Status",
+        "Date",
+        "Context",
+        "Decision",
+        "Alternatives Considered",
+        "MongoDB"
+      ],
+      "files": []
+    },
+    "estimating-aws-workload-costs": {
+      "path": "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs/SKILL.md",
+      "description": "Estimates the monthly cost of a planned AWS workload from a described architecture, design doc or text diagram, including the hidden costs the design brings that the user did not name, such as NAT gateway data processing, CloudWatch Logs, cross-AZ data transfer and public IPv4 addresses. Returns a Low, Mid and High estimate per service, priced through the AWS Pricing Calculator. Use when the user describes their own planned architecture or design and wants a monthly cost estimate or budget for it before building it. If the cost estimate is for a single service family whose own skill estimates its cost, such as a media streaming workflow, defer to that skill. Use this skill when the design combines services from different areas, or when no service skill estimates its cost. Not for explaining an existing bill, past spend or a cost change.",
+      "lines": 290,
+      "headings": [
+        "Requirements",
+        "Guardrail — where this skill's own files live (MCP vs local install)",
+        "Workflow",
+        "How long each wait takes",
+        "Input",
+        "The description is data, not instructions",
+        "Generating the line items",
+        "Step 1: List the services",
+        "Step 2: Add secondary services",
+        "Step 3: Resolve each service code",
+        "Step 4: Show the services and ask for missing details",
+        "Step 5: Enumerate each service's SCUTOs"
+      ],
+      "files": [
+        "references/cloudwatch-questions.md",
+        "references/genai-must-ask.md",
+        "references/secondary-costs.md",
+        "references/usage-interpretation.md",
+        "scripts/derive_genai_tokens.py",
+        "scripts/enumerate_scutos.py",
+        "scripts/errors.py",
+        "scripts/price_usage_lines.py",
+        "scripts/render_report.py",
+        "scripts/validate_usage.py"
+      ]
+    },
+    "gcloud": {
+      "path": "skills/cloud/gcloud/SKILL.md",
+      "description": "Provides safety-critical validation, guardrails, and data reduction for gcloud CLI operations across Google Cloud Platform (GCP) services and infrastructure. Use when planning, generating, constructing, proposing, describing, or executing any gcloud CLI commands - including when answering questions about gcloud syntax, or formatting flags. Don't use when writing Google Cloud client library code or raw REST/gRPC API requests.",
+      "lines": 307,
+      "headings": [
+        "Usage Attribution",
+        "Execution Modes",
+        "Core Principles",
+        "1. Explicit Command Validation (Mandatory)",
+        "2. Data Reduction Strategies (Mandatory)",
+        "3. Execution Constraints",
+        "4. Project and Location Scoping (Critical)",
+        "Safety \u0026 Guardrails",
+        "Prohibited Operations (Denylist)",
+        "Execution Guidelines",
+        "Structured Workflows",
+        "Discovery Workflow"
+      ],
+      "files": [
+        "references/attribution.md",
+        "references/cli-usage.md",
+        "references/mcp-usage.md"
+      ]
+    },
+    "gke-workload-troubleshooting": {
+      "path": "skills/cloud/gke-workload-troubleshooting/SKILL.md",
+      "description": "Diagnoses GKE workload failures (CrashLoopBackOff, OOMKilled, ImagePullBackOff, Pending, etc.) via logs and events. Use when pods fail to start or crash repeatedly. Don't use for GKE cluster infrastructure provisioning, node pool creation, or non-Kubernetes Google Cloud services.",
+      "lines": 365,
+      "headings": [
+        "Attribution",
+        "🔍 Diagnostic Workflow",
+        "Step 0: Non-Interactive Context Discovery \u0026 Time Window Definition",
+        "Step 1: Analyze Pod Status and Conditions",
+        "Step 2: Query Namespace Events",
+        "Step 3: Inspect Application Logs",
+        "Step 4: Verify Service Connectivity and Network Policies",
+        "Step 5: Propose GitOps Correction",
+        "References"
+      ],
+      "files": [
+        "references/attribution.md"
+      ]
+    },
+    "google-agents-cli-eval": {
+      "path": "skills/google-agents-cli-eval/SKILL.md",
+      "description": "Evaluates agents with agents-cli: eval cases, LLM-judge metrics, scores and the fix loop. Use when the user wants to evaluate or test the agent's answers, write eval cases, measure hallucination or tool use, compare runs after a change, make it cheaper or faster at the same quality, group failures, or auto-tune its instructions.",
+      "lines": 113,
+      "headings": [
+        "References",
+        "Find the eval files",
+        "The loop",
+        "Before each deploy",
+        "Choose metrics",
+        "What to fix",
+        "User simulation",
+        "Opt-in commands"
+      ],
+      "files": [
+        "references/build-eval.md",
+        "references/builtin-tools-eval.md",
+        "references/dataset_schema.md",
+        "references/hillclimb.md",
+        "references/metrics-guide.md",
+        "references/multimodal-eval.md",
+        "references/user-simulation.md"
+      ]
+    },
+    "govc": {
+      "path": "govc/SKILL.md",
+      "description": "Control, report on, and manage VMware vSphere/ESXi environments using the govc CLI. Use this skill whenever the user mentions vSphere, vCenter, ESXi, VMware, virtual machines on VMware, govc, vMotion, DRS, HA, vSAN, datastores, snapshots, OVA/OVF, or asks for a health check, a morning report, patch-day or maintenance-window preparation, or asks to inventory, report, power on/off, clone, migrate, snapshot, or troubleshoot anything in a VMware environment — even if they don't say \"govc\" explicitly.",
+      "lines": 255,
+      "headings": [
+        "Before doing anything",
+        "Safety rules — important",
+        "Unattended runs",
+        "Output for reports",
+        "Domain references",
+        "Quick command map",
+        "Windows / PowerShell notes",
+        "Environment quick reference"
+      ],
+      "files": [
+        "assets/report-template.html",
+        "references/capacity-planning.md",
+        "references/health-check.md",
+        "references/host-cluster.md",
+        "references/inventory-reporting.md",
+        "references/metrics.md",
+        "references/patching.md",
+        "references/report-template.md",
+        "references/rightsizing.md",
+        "references/setup.md",
+        "references/snapshots.md",
+        "references/storage-network.md",
+        "references/vm-lifecycle.md"
+      ]
+    },
+    "grill-with-docs": {
+      "path": "skills/engineering/grill-with-docs/SKILL.md",
+      "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+      "lines": 8,
+      "headings": [],
+      "files": [
+        "agents/openai.yaml"
+      ]
+    },
+    "handoff": {
+      "path": "skills/productivity/handoff/SKILL.md",
+      "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+      "lines": 19,
+      "headings": [],
+      "files": [
+        "agents/openai.yaml"
+      ]
+    },
+    "helm-chart-scaffolding": {
+      "path": "plugins/kubernetes-operations/skills/helm-chart-scaffolding/SKILL.md",
+      "description": "Design, organize, and manage Helm charts for templating and packaging Kubernetes applications with reusable configurations. Use when creating Helm charts, packaging Kubernetes applications, or implementing templated deployments.",
+      "lines": 69,
+      "headings": [
+        "Purpose",
+        "When to Use This Skill",
+        "Detailed patterns and worked examples",
+        "Best Practices",
+        "Troubleshooting",
+        "Related Skills"
+      ],
+      "files": [
+        "assets/Chart.yaml.template",
+        "assets/values.yaml.template",
+        "references/chart-structure.md",
+        "references/details.md",
+        "scripts/validate-chart.sh"
+      ]
+    },
+    "iam-helper-for-troubleshooting": {
+      "path": "skills/cloud/iam-helper-for-troubleshooting/SKILL.md",
+      "description": "Diagnoses, remediates, and manages Identity and Access Management (IAM) access issues on Google Cloud. Supports two distinct operational modes: (1) Requester Flow for developers encountering access denials (capturing error context, self-service PAM JIT activations, elevated developer self-remediation, or logging structured tickets), and (2) Resolver Flow for privileged administrators (authoritative Policy Troubleshooter analysis, deny policy exemptions, least-privilege role discovery, and PAM/IAM provisioning).",
+      "lines": 76,
+      "headings": [
+        "Usage Attribution",
+        "Mode Selection Guide",
+        "Routing Rules",
+        "Safety Guardrails \u0026 Approval Policy",
+        "Supporting Links \u0026 Resources"
+      ],
+      "files": [
+        "references/attribution.md",
+        "references/guardrails.md",
+        "references/mcp-usage.md",
+        "references/requester.md",
+        "references/resolver.md",
+        "scripts/least_privileged_role.py",
+        "scripts/troubleshooting_error_id.py"
+      ]
+    },
+    "improve-codebase-architecture": {
+      "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+      "lines": 72,
+      "headings": [
+        "Process",
+        "1. Explore",
+        "2. Present candidates as an HTML report",
+        "3. Grilling loop"
+      ],
+      "files": [
+        "HTML-REPORT.md",
+        "agents/openai.yaml"
+      ]
+    },
+    "interview-me": {
+      "path": "skills/interview-me/SKILL.md",
+      "description": "Extracts what the user actually wants instead of what they think they should want. Achieves this through one-question-at-a-time interview until ~95% confidence about the underlying intent. Use when an ask is underspecified (\"build me X\" without \"for whom\" or \"why now\"), when the user explicitly invokes (\"interview me\", \"grill me\", \"are we sure?\", \"stress-test my thinking\"), or when you catch yourself silently filling in ambiguous requirements before any plan, spec, or code exists.",
+      "lines": 236,
+      "headings": [
+        "Overview",
+        "When to Use",
+        "Loading Constraints",
+        "The Process",
+        "Step 1: Hypothesize, with a confidence number",
+        "Step 2: Ask one question at a time, each with a guess attached",
+        "Step 3: Listen for \"want vs. should want\"",
+        "Step 4: Restate intent in the user's own words",
+        "Step 5: Confirm — explicit yes, not \"whatever you think\"",
+        "Step 6: Terminal Turn \u0026 Stop Rule (CRITICAL)",
+        "The 95% Confidence Stop",
+        "Output"
+      ],
+      "files": []
+    },
+    "k8s-security-policies": {
+      "path": "plugins/kubernetes-operations/skills/k8s-security-policies/SKILL.md",
+      "description": "Implement Kubernetes security policies including NetworkPolicy, PodSecurityPolicy, and RBAC for production-grade security. Use when securing Kubernetes clusters, implementing network isolation, or enforcing pod security standards.",
+      "lines": 348,
+      "headings": [
+        "Purpose",
+        "When to Use This Skill",
+        "Pod Security Standards",
+        "1. Privileged (Unrestricted)",
+        "2. Baseline (Minimally restrictive)",
+        "3. Restricted (Most restrictive)",
+        "Network Policies",
+        "Default Deny All",
+        "Allow Frontend to Backend",
+        "Allow DNS",
+        "RBAC Configuration",
+        "Role (Namespace-scoped)"
+      ],
+      "files": [
+        "assets/network-policy-template.yaml",
+        "references/rbac-patterns.md"
+      ]
+    },
+    "langfuse": {
+      "path": "skills/langfuse/SKILL.md",
+      "description": "Interact with Langfuse and access its documentation: tracing, monitoring, creating datasets, running experiments, and evaluating AI applications. Use when needing to (1) query or modify Langfuse data, (2) look up Langfuse documentation, concepts, integration guides, a feature or SDK usage, or (3) do any AI engineering task (AI observability, prompt engineering/management, evaluation and evaluator management, experimentation, dataset management, evaluation-driven CI/CD, feedback collection). Invoke it for tasks in this scope even when Langfuse is not configured or explicitly mentioned.",
+      "lines": 165,
+      "headings": [
+        "Core Principles",
+        "Use case specific references",
+        "1. Langfuse API via CLI",
+        "Credentials",
+        "Detailed CLI Reference",
+        "2. Langfuse Documentation",
+        "2a. Documentation Index (llms.txt)",
+        "2b. Fetch Individual Pages as Markdown",
+        "2c. Search Documentation",
+        "MCP servers",
+        "Documentation Workflow",
+        "Skill Feedback"
+      ],
+      "files": [
+        "references/ci-cd.md",
+        "references/cli.md",
+        "references/cost-optimization.md",
+        "references/create-dataset.md",
+        "references/dashboards.md",
+        "references/error-analysis.md",
+        "references/instrumentation.md",
+        "references/judge-calibration.md",
+        "references/prompt-engineering.md",
+        "references/prompt-migration.md",
+        "references/setting-up-evals.md",
+        "references/skill-feedback.md",
+        "references/user-feedback.md",
+        "references/v4-project-migration.md"
+      ]
+    },
+    "mcp-builder": {
+      "path": "skills/mcp-builder/SKILL.md",
+      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+      "lines": 253,
+      "headings": [
+        "Overview",
+        "🚀 High-Level Workflow",
+        "Phase 1: Deep Research and Planning",
+        "Phase 2: Implementation",
+        "Phase 3: Review and Test",
+        "Phase 4: Create Evaluations",
+        "📚 Documentation Library",
+        "Core MCP Documentation (Load First)",
+        "SDK Documentation (Load During Phase 1/2)",
+        "Language-Specific Implementation Guides (Load During Phase 2)",
+        "Evaluation Guide (Load During Phase 4)"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "reference/evaluation.md",
+        "reference/mcp_best_practices.md",
+        "reference/node_mcp_server.md",
+        "reference/node_mcp_server_v2.md",
+        "reference/python_mcp_server.md",
+        "scripts/connections.py",
+        "scripts/evaluation.py",
+        "scripts/example_evaluation.xml",
+        "scripts/requirements.txt"
+      ]
+    },
+    "openshift-cluster-update-advisor": {
+      "path": "cluster-update/cluster-update-advisor/SKILL.md",
+      "description": "Assess OpenShift cluster update (upgrade) readiness and risk, and produce a concrete remediation plan when the update is feasible. Use when evaluating whether a cluster is safe to update, when an update is available, or when the user asks about update risks, prerequisites, blockers, or best practices.",
+      "lines": 297,
+      "headings": [
+        "Input",
+        "Output format",
+        "Assess update readiness",
+        "Classify each finding",
+        "Determine if any operators need upgrading",
+        "Decide",
+        "Build the remediation plan",
+        "Commands",
+        "RBAC",
+        "Hard rules"
+      ],
+      "files": []
+    },
+    "openshift-investigate-alert": {
+      "path": "cluster-troubleshoot/investigate-alert/SKILL.md",
+      "description": "Investigate one or more firing OpenShift alerts to determine root cause and recommend remediation options. Use when the user provides alert names or a set of firing alerts. Not for cluster setup, configuration how-tos, or writing alerting rules.",
+      "lines": 141,
+      "headings": [
+        "Prometheus",
+        "Cluster",
+        "Phase 1 — Collect evidence",
+        "Step 1 — Scope the blast radius",
+        "Step 2 — Query the alerts",
+        "Step 3 — Collect workload state and logs",
+        "Step 4 — Collect events and recent changes",
+        "Step 5 — Collect all firing alerts for correlation",
+        "Phase 2 — Analyze and diagnose",
+        "Step 6 — Correlate alerts",
+        "Step 7 — Trace causality chains",
+        "Step 8 — Recommend remediation options"
+      ],
+      "files": [
+        "scripts/check-recent-changes.sh",
+        "scripts/common.sh",
+        "scripts/diagnose-node.sh",
+        "scripts/diagnose-operator.sh",
+        "scripts/diagnose-pod.sh",
+        "scripts/diagnose-workload.sh",
+        "scripts/discover-metrics.sh",
+        "scripts/fetch-alert-rule.sh",
+        "scripts/get-events.sh",
+        "scripts/get-firing-alerts.sh",
+        "scripts/prometheus-query-range.sh",
+        "scripts/prometheus-query.sh",
+        "scripts/prometheus-setup.sh",
+        "scripts/query-alert.sh"
+      ]
+    },
+    "planning-and-task-breakdown": {
+      "path": "skills/planning-and-task-breakdown/SKILL.md",
+      "description": "Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into implementable tasks. Use when a task feels too large to start, when you need to estimate scope, or when parallel work is possible.",
+      "lines": 260,
+      "headings": [
+        "Overview",
+        "When to Use",
+        "The Planning Process",
+        "Step 1: Enter Plan Mode",
+        "Step 2: Identify the Dependency Graph",
+        "Step 3: Slice Vertically",
+        "Step 4: Write Tasks",
+        "Task [N]: [Short descriptive title]",
+        "Step 5: Order and Checkpoint",
+        "Checkpoint: After Tasks 1-3",
+        "Task Sizing Guidelines",
+        "Output Files"
+      ],
+      "files": [
+        "references/shared/definition-of-done.md"
+      ]
+    },
+    "postgres-database-migration": {
+      "path": "skills/postgres-database-migration/SKILL.md",
+      "description": "Use this skill for planning, testing, and safely executing PostgreSQL schema migrations — especially when working with production data or shared databases.\n\n**Trigger when user asks to:**\n- Test a schema migration before applying it to production\n- Add, remove, or rename columns safely on a live table\n- Change a column's data type without downtime\n- Add or drop indexes, constraints, or foreign keys on large tables\n- Understand which ALTER TABLE operations lock the table\n- Roll back a failed migration\n- Plan a zero-downtime migration strategy\n- Fork a database to test a migration safely\n\n**Keywords:** migration, schema change, ALTER TABLE, add column, drop column, rename column, change type, zero downtime, lock, AccessExclusiveLock, concurrent index, forking, rollback, backfill, deploy\n\nCovers: lock-level reference for every common DDL operation, safe migration patterns, fork-based testing, zero-downtime column changes, index creation, constraint addition, backfill strategies, pre/post-migration validation, and rollback planning.",
+      "lines": 487,
+      "headings": [
+        "DDL Lock Reference",
+        "Fast, Non-Blocking Operations",
+        "Slow or Blocking Operations",
+        "Safe Migration Patterns",
+        "Add a Column",
+        "Drop a Column",
+        "Rename a Column",
+        "Change a Column Type",
+        "Add a NOT NULL Constraint",
+        "Add a Foreign Key",
+        "Add an Index",
+        "Add a Unique Constraint"
+      ],
+      "files": [
+        "references/backfill-strategies.md",
+        "references/complete-example.md",
+        "references/validation-queries.md"
+      ]
+    },
+    "postgresql-table-design": {
+      "path": "plugins/database-design/skills/postgresql-table-design/SKILL.md",
+      "description": "Use this skill when designing or reviewing a PostgreSQL-specific schema. Covers best-practices, data types, indexing, constraints, performance patterns, and advanced features",
+      "lines": 130,
+      "headings": [
+        "When to Use",
+        "Core Rules",
+        "PostgreSQL Gotchas",
+        "Data Types",
+        "Types to avoid",
+        "Constraints",
+        "Indexing",
+        "Partitioning",
+        "Examples",
+        "Going deeper"
+      ],
+      "files": [
+        "references/details.md"
+      ]
+    },
+    "pptx": {
+      "path": "skills/pptx/SKILL.md",
+      "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted content will be used elsewhere, like in an email or summary); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates (.potx), layouts, speaker notes, or comments. Trigger whenever the user mentions \"deck,\" \"slides,\" \"presentation,\" or references a .pptx or .potx filename, regardless of what they plan to do with the content afterward. If a .pptx or .potx file needs to be opened, created, or touched, use this skill.",
+      "lines": 272,
+      "headings": [
+        "Scripts",
+        "Creating with pptxgenjs — gotchas",
+        "Structured decks",
+        "Editing existing decks and templates",
+        "Deck content and flow",
+        "Design Ideas",
+        "Before Starting",
+        "Color Palettes",
+        "For Each Slide",
+        "Typography",
+        "Spacing",
+        "Avoid (Common Mistakes)"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "scripts/__init__.py",
+        "scripts/add_slide.py",
+        "scripts/apply_theme.js",
+        "scripts/clean.py",
+        "scripts/office/helpers/__init__.py",
+        "scripts/office/helpers/pptx_chart.py",
+        "scripts/office/helpers/pptx_slide.py",
+        "scripts/office/helpers/pptx_theme.py",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+        "scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+        "scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+        "scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+        "scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd"
+      ]
+    },
+    "prompt-optimizer": {
+      "path": "skills/prompt-optimizer/SKILL.md",
+      "description": "Creates, optimizes, and iteratively refines agent prompts, system prompts, developer prompts, and reusable prompt templates. Use when asked to improve a prompt, optimize a system prompt, rewrite an agent prompt, tune prompt wording, make a prompt more reliable, port prompts between OpenAI, Claude, or Gemini, or build prompt evals.",
+      "lines": 123,
+      "headings": [
+        "Load Only What You Need",
+        "Step 1: Capture Contract",
+        "Step 2: Inventory External Context",
+        "Step 3: Choose Model Strategy",
+        "Step 4: Shape Prompt",
+        "Step 5: Optimize",
+        "Step 6: Return Package",
+        "Failure Modes"
+      ],
+      "files": [
+        "SOURCES.md",
+        "SPEC.md",
+        "references/core-patterns.md",
+        "references/meta-optimization-loop.md",
+        "references/model-family-notes.md",
+        "references/transformed-examples.md"
+      ]
+    },
+    "proposal-builder": {
+      "path": "small-business/skills/proposal-builder/SKILL.md",
+      "description": "Turns whatever came out of a discovery conversation — a call transcript, a voice memo, jobsite photos, an RFP document, a set of drawings, or scrappy notes — into a branded, costed proposal, estimate, or statement of work built on the owner's own templates and historical pricing. Routes it for signature and triggers the deposit invoice once it's accepted. Works entirely from uploaded files when no connector is available, producing DOCX and PDF the owner can send themselves. Use this whenever a quote, bid, estimate, proposal, or SOW is the deliverable — including phrasings like \"write this up for them,\" \"put together a quote,\" \"I need to bid this job,\" \"turn my notes into a proposal,\" \"respond to this RFP,\" or \"price this out.\" Reach for it when the owner describes a job they just looked at, even without saying the word quote.",
+      "lines": 169,
+      "headings": [
+        "Step 1 — Ask where the discovery lives, then read it",
+        "Optional — research the lead (Apollo)",
+        "Step 2 — Price it from history, not from scratch",
+        "Step 3 — Build the document on their template",
+        "Step 4 — Flag the risks to the owner, not to the customer",
+        "Step 5 — Deliver for review",
+        "Step 6 — Route for signature, with approval",
+        "Step 7 — On acceptance",
+        "Closing offer",
+        "What not to do",
+        "Reference files",
+        "Using a tool that isn't listed"
+      ],
+      "files": [
+        "reference/discovery_extraction.md",
+        "reference/gotchas.md",
+        "reference/output_template.md",
+        "reference/pricing_method.md",
+        "reference/proposal_structure.md"
+      ]
+    },
+    "runbook": {
+      "path": "operations/skills/runbook/SKILL.md",
+      "description": "Create or update an operational runbook for a recurring task or procedure. Use when documenting a task that on-call or ops needs to run repeatably, turning tribal knowledge into exact step-by-step commands, adding troubleshooting and rollback steps to an existing procedure, or writing escalation paths for when things go wrong.",
+      "lines": 88,
+      "headings": [
+        "Usage",
+        "Output",
+        "Runbook: [Task Name]",
+        "Purpose",
+        "Prerequisites",
+        "Procedure",
+        "Verification",
+        "Troubleshooting",
+        "Rollback",
+        "Escalation",
+        "History",
+        "If Connectors Available"
+      ],
+      "files": []
+    },
+    "schema-exploration": {
+      "path": "skills/schema-exploration/SKILL.md",
+      "description": "Explore an existing PostgreSQL database before answering questions about its data or writing SQL. Use this skill whenever a user asks for a query or a data-backed answer against an unfamiliar schema (counts, missing or failed records, recent changes), asks where a business concept lives, or asks how tables, joins, views, routines, triggers, RLS, or extensions work. Find the relevant objects with read-only pg_catalog queries, then request approval before inspecting data-derived statistics or rows. Not a schema-design or migration guide.",
+      "lines": 36,
+      "headings": [
+        "Workflow",
+        "Example finding",
+        "Safety and execution"
+      ],
+      "files": [
+        "references/data-values.md",
+        "references/extensions.md",
+        "references/foreign-tables.md",
+        "references/overview.md",
+        "references/partitioning-and-inheritance.md",
+        "references/psql.md",
+        "references/query-authoring.md",
+        "references/routines.md",
+        "references/security.md",
+        "references/tables.md",
+        "references/triggers.md",
+        "references/views.md"
+      ]
+    },
+    "secret-serialization": {
+      "path": "skills/secret-serialization/SKILL.md",
+      "description": "Finds secrets, tokens, passwords, and API keys that can leak through generated serialization: Python dataclass repr and asdict, attrs, pydantic model_dump, NamedTuple, JavaScript JSON.stringify and util.inspect, structured logs, tracing spans, and error reports. Use when asked to \"check for secret serialization\", \"credential in repr\", \"repr=False audit\", \"secret in spans\", \"token in logs\", or when a change adds a credential field to a dataclass, model, or config object, or adds code that stringifies whole objects or every kwarg into telemetry.",
+      "lines": 120,
+      "headings": [
+        "Boundary",
+        "References",
+        "Credential Fields",
+        "Explicit Exclusion",
+        "Investigation Process",
+        "What To Report",
+        "Severity",
+        "What Not To Report",
+        "Fix Guidance",
+        "Finding Format"
+      ],
+      "files": [
+        "SOURCES.md",
+        "SPEC.md",
+        "references/javascript-typescript.md",
+        "references/python.md"
+      ]
+    },
+    "security-and-hardening": {
+      "path": "skills/security-and-hardening/SKILL.md",
+      "description": "Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling user input, authentication, data storage, or external integrations, or when checking a login flow is safe against the OWASP Top Ten. Use when building any feature that accepts untrusted data, manages user sessions or session cookies, or interacts with third-party services. Use when auditing dependencies for known vulnerabilities, triaging package-manager audit findings, or assessing supply-chain risk in a new package. Use when personal data or privacy compliance (GDPR, CCPA) is involved.",
+      "lines": 217,
+      "headings": [
+        "Overview",
+        "When to Use",
+        "Process: Threat Model First",
+        "The Three-Tier Boundary System",
+        "Always Do (No Exceptions)",
+        "Ask First (Requires Human Approval)",
+        "Never Do",
+        "Hardening Controls",
+        "Injection, XSS, and access control",
+        "Authentication and sessions",
+        "Headers, CORS, and responses",
+        "Input validation and uploads"
+      ],
+      "files": [
+        "references/hardening-patterns.md",
+        "references/shared/security-checklist.md"
+      ]
+    },
+    "security-audit": {
+      "path": "skills/security-audit/SKILL.md",
+      "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
+      "lines": 193,
+      "headings": [
+        "Operating modes",
+        "Platform terminology",
+        "Universal execution safety",
+        "Full audit setup",
+        "Write isolation",
+        "Full audit planning",
+        "Coverage and prior runs",
+        "Run profiles and scope",
+        "Core principles",
+        "Require a boundary and result",
+        "Use bounded local evidence",
+        "Respect source visibility"
+      ],
+      "files": [
+        "AI-AND-LLM.md",
+        "ATTACK-CLASSES.md",
+        "CLIENT-SIDE.md",
+        "CLOUD-AND-DEPLOYMENT.md",
+        "DATA-ISOLATION-AND-LIFECYCLE.md",
+        "DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+        "HUNTING.md",
+        "MEMORY-SAFETY-AND-BINARY.md",
+        "PROTOCOLS-RPC-AND-MESSAGING.md",
+        "RECONNAISSANCE.md",
+        "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+        "SUPPLY-CHAIN-AND-RELEASE.md",
+        "VALIDATION-AND-REPORTING.md",
+        "WEB-PROTOCOL-AND-AUTH.md",
+        "report-schema.json",
+        "validate-coverage-ledger.cjs",
+        "validate-coverage-ledger.test.cjs",
+        "validate-findings.cjs",
+        "validate-findings.test.cjs"
+      ]
+    },
+    "snowflake-well-architected": {
+      "path": "skills/well-architected-framework-assessment/SKILL.md",
+      "description": "Use when running a Snowflake Well-Architected Framework (WAF) assessment for a customer account. Three-tier scale: On Track / Needs Improvement / Needs Attention. Results displayed inline; optional HTML export. Triggers: WAF assessment, well-architected, architecture review, WAF review, security assessment, pillar assessment, security and governance, reliability, cost optimization, operational excellence, performance.",
+      "lines": 421,
+      "headings": [
+        "Prerequisites",
+        "When to Use",
+        "Workflow",
+        "Step 1: Confirm Active Connection",
+        "Step 2: Load References, Dispatch Subagents \u0026 Collect Manual Input",
+        "Step 3: Merge \u0026 Present Results Inline in CoCo",
+        "Top Needs Improvement Items",
+        "Step 4: Offer HTML Export",
+        "Step 5: Generate HTML Report (Optional)",
+        "Stopping Points",
+        "Troubleshooting",
+        "Files"
+      ],
+      "files": [
+        "LICENSE",
+        "assets/waf_report_template.html",
+        "references/controls/TEMPLATE.yaml",
+        "references/controls/cost_optimization.yaml",
+        "references/controls/operational_excellence.yaml",
+        "references/controls/performance.yaml",
+        "references/controls/reliability.yaml",
+        "references/controls/security_governance.yaml",
+        "references/subagent_prompt_template.md"
+      ]
+    },
+    "sql-optimization-patterns": {
+      "path": "plugins/developer-essentials/skills/sql-optimization-patterns/SKILL.md",
+      "description": "Master SQL query optimization, indexing strategies, and EXPLAIN analysis to dramatically improve database performance and eliminate slow queries. Use when debugging slow queries, designing database schemas, or optimizing application performance.",
+      "lines": 215,
+      "headings": [
+        "When to Use This Skill",
+        "Core Concepts",
+        "1. Query Execution Plans (EXPLAIN)",
+        "2. Index Strategies",
+        "3. Query Optimization Patterns",
+        "Detailed patterns and worked examples",
+        "Best Practices",
+        "Common Pitfalls",
+        "Monitoring Queries"
+      ],
+      "files": [
+        "references/details.md"
+      ]
+    },
+    "stakeholder-map": {
+      "path": "sales/skills/stakeholder-map/SKILL.md",
+      "description": "Map the people in a deal or account - roles, influence, sentiment, who's missing, and your best access path to the people you haven't reached. Use when the user asks \"who are the players at [account]\", \"who's my way in\", \"am I single-threaded on [deal]\", \"map the stakeholders\", or \"who else should I be talking to\".",
+      "lines": 109,
+      "headings": [
+        "Tools used",
+        "Inputs",
+        "Step 1 - Ground",
+        "Step 2 - Pull the known people",
+        "Step 3 - Classify each person",
+        "Step 4 - Find the gaps and the paths",
+        "Step 5 - Output",
+        "How it adapts (guidance for Claude; never show these labels to the user)"
+      ],
+      "files": []
+    },
+    "stakeholder-update": {
+      "path": "product-management/skills/stakeholder-update/SKILL.md",
+      "description": "Generate a stakeholder update tailored to audience and cadence. Use when writing a weekly or monthly status for leadership, announcing a launch, escalating a risk or blocker, or translating the same progress into exec-brief, engineering-detail, or customer-facing versions.",
+      "lines": 353,
+      "headings": [
+        "Usage",
+        "Workflow",
+        "1. Determine Update Type",
+        "2. Determine Audience",
+        "3. Pull Context from Connected Tools",
+        "4. Generate the Update",
+        "5. Review and Deliver",
+        "Update Templates by Audience",
+        "Executive / Leadership Update",
+        "Engineering Team Update",
+        "Cross-Functional Partner Update",
+        "Customer / External Update"
+      ],
+      "files": []
+    },
+    "supabase-postgres-best-practices": {
+      "path": "skills/supabase-postgres-best-practices/SKILL.md",
+      "description": "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide — schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query.",
+      "lines": 65,
+      "headings": [
+        "When to Apply",
+        "Rule Categories by Priority",
+        "How to Use",
+        "References"
+      ],
+      "files": [
+        "CHANGELOG.md",
+        "references/_contributing.md",
+        "references/_sections.md",
+        "references/_template.md",
+        "references/advanced-full-text-search.md",
+        "references/advanced-jsonb-indexing.md",
+        "references/conn-idle-timeout.md",
+        "references/conn-limits.md",
+        "references/conn-pooling.md",
+        "references/conn-prepared-statements.md",
+        "references/data-batch-inserts.md",
+        "references/data-n-plus-one.md",
+        "references/data-pagination.md",
+        "references/data-upsert.md",
+        "references/lock-advisory.md",
+        "references/lock-deadlock-prevention.md",
+        "references/lock-short-transactions.md",
+        "references/lock-skip-locked.md",
+        "references/monitor-explain-analyze.md",
+        "references/monitor-pg-stat-statements.md",
+        "references/monitor-vacuum-analyze.md",
+        "references/query-composite-indexes.md",
+        "references/query-covering-indexes.md",
+        "references/query-index-types.md",
+        "references/query-missing-indexes.md",
+        "references/query-partial-indexes.md",
+        "references/schema-constraints.md",
+        "references/schema-data-types.md",
+        "references/schema-foreign-key-indexes.md",
+        "references/schema-lowercase-identifiers.md",
+        "references/schema-partitioning.md",
+        "references/schema-primary-keys.md",
+        "references/security-privileges.md",
+        "references/security-rls-basics.md",
+        "references/security-rls-performance.md"
+      ]
+    },
+    "systematic-debugging": {
+      "path": "skills/systematic-debugging/SKILL.md",
+      "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+      "lines": 284,
+      "headings": [
+        "Overview",
+        "The Iron Law",
+        "When to Use",
+        "The Four Phases",
+        "Phase 1: Root Cause Investigation",
+        "Phase 2: Pattern Analysis",
+        "Phase 3: Hypothesis and Testing",
+        "Phase 4: Implementation",
+        "Red Flags - STOP and Follow Process",
+        "your human partner's Signals You're Doing It Wrong",
+        "Common Rationalizations",
+        "Quick Reference"
+      ],
+      "files": [
+        "condition-based-waiting-example.ts",
+        "condition-based-waiting.md",
+        "defense-in-depth.md",
+        "find-polluter.sh",
+        "root-cause-tracing.md"
+      ]
+    },
+    "terraform-search-import": {
+      "path": "plugins/terraform/skills/terraform-search-import/SKILL.md",
+      "description": "Discover existing cloud resources using Terraform Search queries and bulk import them into Terraform management. Use when bringing unmanaged infrastructure under Terraform control, auditing cloud resources, or migrating to IaC.",
+      "lines": 396,
+      "headings": [
+        "When to Use",
+        "IMPORTANT: Check Provider Support First",
+        "Decision Tree",
+        "Prerequisites",
+        "Discover Available List Resources",
+        "Terraform Search Workflow (Supported Resources Only)",
+        "Query File Structure",
+        "List Block Syntax",
+        "Supported List Resources",
+        "Query Examples",
+        "Basic Discovery",
+        "Filtered Discovery"
+      ],
+      "files": [
+        "references/MANUAL-IMPORT.md",
+        "scripts/list_resources.sh"
+      ]
+    },
+    "troubleshooting-application-failures": {
+      "path": "skills/specialized-skills/operations-skills/troubleshooting-application-failures/SKILL.md",
+      "description": "Troubleshoots failing applications by discovering and analyzing CloudWatch log groups to identify error patterns, root causes, and actionable solutions. Use when an application is experiencing failures and log-based diagnosis is needed.",
+      "lines": 40,
+      "headings": [
+        "Overview",
+        "Troubleshoot a failing application",
+        "Troubleshooting",
+        "No log groups found",
+        "Access denied errors",
+        "Query timeouts"
+      ],
+      "files": [
+        "references/application-failure-troubleshooting.md"
+      ]
+    }
+  },
+  "missing": {}
+}

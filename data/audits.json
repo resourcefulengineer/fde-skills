@@ -1,0 +1,2981 @@
+{
+  "generatedAt": "2026-12-07T12:51:39.542Z",
+  "skills": {
+    "aws-billing-and-cost-management": {
+      "skillsSh": "https://www.skills.sh/aws/agent-toolkit-for-aws/aws-billing-and-cost-management",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/aws/agent-toolkit-for-aws/aws-billing-and-cost-management/security/agent-trust-hub",
+          "date": "Nov 27, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "DYNAMIC_EXECUTION",
+              "title": "dynamic execution"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/aws/agent-toolkit-for-aws/aws-billing-and-cost-management/security/socket",
+          "date": "Nov 28, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/aws/agent-toolkit-for-aws/aws-billing-and-cost-management/security/snyk",
+          "date": "Nov 27, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W012",
+              "title": "Unverifiable external dependency detected (runtime URL that controls agent)."
+            },
+            {
+              "code": "W013",
+              "title": "Attempt to modify system services in skill instructions."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-11-27T15:19:10Z",
+        "sha": "aad38c7"
+      },
+      "reads": {
+        "commands": [
+          "aws"
+        ],
+        "domains": [
+          "amazon.com",
+          "calculator.aws",
+          "wellarchitectedlabs.com"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 13
+    },
+    "aws-iam": {
+      "skillsSh": "https://www.skills.sh/aws/agent-toolkit-for-aws/aws-iam",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/aws/agent-toolkit-for-aws/aws-iam/security/agent-trust-hub",
+          "date": "Oct 19, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            },
+            {
+              "code": "REMOTE_CODE_EXECUTION",
+              "title": "remote code execution"
+            },
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/aws/agent-toolkit-for-aws/aws-iam/security/socket",
+          "date": "Oct 19, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/aws/agent-toolkit-for-aws/aws-iam/security/snyk",
+          "date": "Oct 19, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-10-19T08:38:23Z",
+        "sha": "1bed6fb"
+      },
+      "reads": {
+        "commands": [
+          "curl",
+          "jq",
+          "uvx",
+          "aws",
+          "terraform",
+          "chmod",
+          "rm",
+          "umask"
+        ],
+        "domains": [
+          "amazon.com",
+          "amazonaws.com",
+          "astral.sh",
+          "github.com"
+        ],
+        "env": [
+          "AWS_ACCOUNT_ID",
+          "AWS_DEFAULT_REGION",
+          "AWS_REGION"
+        ],
+        "sensitive": [
+          ".env files"
+        ],
+        "risky": [
+          "terraform apply/destroy"
+        ]
+      },
+      "filesRead": 5
+    },
+    "azure-diagnostics": {
+      "skillsSh": "https://www.skills.sh/microsoft/azure-skills/azure-diagnostics",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/microsoft/azure-skills/azure-diagnostics/security/agent-trust-hub",
+          "date": "Nov 20, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            },
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            },
+            {
+              "code": "PRIVILEGE_ESCALATION",
+              "title": "privilege escalation"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/microsoft/azure-skills/azure-diagnostics/security/socket",
+          "date": "Nov 21, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/microsoft/azure-skills/azure-diagnostics/security/snyk",
+          "date": "Nov 20, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            },
+            {
+              "code": "W012",
+              "title": "Unverifiable external dependency detected (runtime URL that controls agent)."
+            },
+            {
+              "code": "W013",
+              "title": "Attempt to modify system services in skill instructions."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-11-20T17:30:29Z",
+        "sha": "7847020"
+      },
+      "reads": {
+        "commands": [
+          "az",
+          "project",
+          "where",
+          "take",
+          "curl",
+          "docker",
+          "func",
+          "join",
+          "order",
+          "resources"
+        ],
+        "domains": [
+          "azurecontainerapps.io",
+          "azurewebsites.net",
+          "microsoft.com"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 13
+    },
+    "bigquery-troubleshooting": {
+      "skillsSh": "https://www.skills.sh/google/skills/bigquery-troubleshooting",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/google/skills/bigquery-troubleshooting/security/agent-trust-hub",
+          "date": "Nov 25, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            },
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "DATA_EXFILTRATION",
+              "title": "data exfiltration"
+            },
+            {
+              "code": "PRIVILEGE_ESCALATION",
+              "title": "privilege escalation"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/google/skills/bigquery-troubleshooting/security/socket",
+          "date": "Nov 25, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/google/skills/bigquery-troubleshooting/security/snyk",
+          "date": "Nov 25, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W013",
+              "title": "Attempt to modify system services in skill instructions."
+            }
+          ],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-11-24T23:17:26Z",
+        "sha": "a6782da"
+      },
+      "reads": {
+        "commands": [
+          "gcloud",
+          "npx"
+        ],
+        "domains": [
+          "google.com"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 8
+    },
+    "call-prep": {
+      "skillsSh": "https://www.skills.sh/anthropics/knowledge-work-plugins/call-prep",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/call-prep/security/agent-trust-hub",
+          "date": "Oct 23, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            },
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            }
+          ],
+          "version": "older"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/call-prep/security/socket",
+          "date": "Oct 22, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "older"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/call-prep/security/snyk",
+          "date": "Oct 22, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "older"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-12-01T22:07:10Z",
+        "sha": "7c79abd"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 2
+    },
+    "call-summary": {
+      "skillsSh": "https://www.skills.sh/anthropics/knowledge-work-plugins/call-summary",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/call-summary/security/agent-trust-hub",
+          "date": "Oct 23, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/call-summary/security/socket",
+          "date": "Oct 22, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/call-summary/security/snyk",
+          "date": "Oct 22, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-10-21T22:32:20Z",
+        "sha": "2d97716"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 1
+    },
+    "claude-api": {
+      "skillsSh": "https://www.skills.sh/anthropics/skills/claude-api",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/skills/claude-api/security/agent-trust-hub",
+          "date": "Dec 5, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/skills/claude-api/security/socket",
+          "date": "Dec 6, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Fail",
+          "url": "https://www.skills.sh/anthropics/skills/claude-api/security/snyk",
+          "date": "Dec 5, 2026",
+          "risk": "HIGH",
+          "findings": [
+            {
+              "code": "W007",
+              "title": "Insecure credential handling detected in skill instructions."
+            },
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            },
+            {
+              "code": "W013",
+              "title": "Attempt to modify system services in skill instructions."
+            }
+          ],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-12-04T17:28:56Z",
+        "sha": "c82f95b"
+      },
+      "reads": {
+        "commands": [
+          "curl",
+          "jq",
+          "dotnet",
+          "go",
+          "length"
+        ],
+        "domains": [
+          "amazon.com",
+          "anthropic.com",
+          "claude.com",
+          "github.com",
+          "google.com"
+        ],
+        "env": [
+          "ANTHROPIC_API_KEY"
+        ],
+        "sensitive": [
+          "~/.config"
+        ],
+        "risky": []
+      },
+      "filesRead": 13
+    },
+    "databricks-core": {
+      "skillsSh": "https://www.skills.sh/databricks/databricks-agent-skills/databricks-core",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/databricks/databricks-agent-skills/databricks-core/security/agent-trust-hub",
+          "date": "Dec 4, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "CREDENTIALS_UNSAFE",
+              "title": "credentials unsafe"
+            },
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            },
+            {
+              "code": "REMOTE_CODE_EXECUTION",
+              "title": "remote code execution"
+            },
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "PRIVILEGE_ESCALATION",
+              "title": "privilege escalation"
+            },
+            {
+              "code": "PERSISTENCE",
+              "title": "persistence"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            },
+            {
+              "code": "DYNAMIC_EXECUTION",
+              "title": "dynamic execution"
+            }
+          ],
+          "version": "unknown"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/databricks/databricks-agent-skills/databricks-core/security/socket",
+          "date": "Dec 6, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "unknown"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Fail",
+          "url": "https://www.skills.sh/databricks/databricks-agent-skills/databricks-core/security/snyk",
+          "date": "Dec 4, 2026",
+          "risk": "HIGH",
+          "findings": [
+            {
+              "code": "W007",
+              "title": "Insecure credential handling detected in skill instructions."
+            },
+            {
+              "code": "W013",
+              "title": "Attempt to modify system services in skill instructions."
+            }
+          ],
+          "version": "unknown"
+        }
+      ],
+      "skillMdChanged": null,
+      "reads": {
+        "commands": [
+          "databricks"
+        ],
+        "domains": [
+          "databricks.com"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 1
+    },
+    "databricks-data-discovery": {
+      "skillsSh": "https://www.skills.sh/databricks/databricks-agent-skills/databricks-data-discovery",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/databricks/databricks-agent-skills/databricks-data-discovery/security/agent-trust-hub",
+          "date": "Nov 27, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "unknown"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/databricks/databricks-agent-skills/databricks-data-discovery/security/socket",
+          "date": "Nov 27, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "unknown"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/databricks/databricks-agent-skills/databricks-data-discovery/security/snyk",
+          "date": "Nov 27, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "unknown"
+        }
+      ],
+      "skillMdChanged": null,
+      "reads": {
+        "commands": [
+          "databricks"
+        ],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 1
+    },
+    "dd-logs": {
+      "skillsSh": "https://www.skills.sh/datadog-labs/agent-skills/dd-logs",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/datadog-labs/agent-skills/dd-logs/security/agent-trust-hub",
+          "date": "Nov 22, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/datadog-labs/agent-skills/dd-logs/security/socket",
+          "date": "Nov 23, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/datadog-labs/agent-skills/dd-logs/security/snyk",
+          "date": "Nov 22, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            },
+            {
+              "code": "W013",
+              "title": "Attempt to modify system services in skill instructions."
+            }
+          ],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-11-20T16:56:37Z",
+        "sha": "eb33339"
+      },
+      "reads": {
+        "commands": [
+          "pup",
+          "jq"
+        ],
+        "domains": [
+          "datadoghq.com",
+          "github.com"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 1
+    },
+    "documentation-and-adrs": {
+      "skillsSh": "https://www.skills.sh/addyosmani/agent-skills/documentation-and-adrs",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/addyosmani/agent-skills/documentation-and-adrs/security/agent-trust-hub",
+          "date": "Dec 3, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/addyosmani/agent-skills/documentation-and-adrs/security/socket",
+          "date": "Dec 4, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/addyosmani/agent-skills/documentation-and-adrs/security/snyk",
+          "date": "Dec 3, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-12-02T07:33:58Z",
+        "sha": "3ae8214"
+      },
+      "reads": {
+        "commands": [
+          "elif",
+          "grep"
+        ],
+        "domains": [],
+        "env": [],
+        "sensitive": [
+          ".env files"
+        ],
+        "risky": []
+      },
+      "filesRead": 1
+    },
+    "estimating-aws-workload-costs": {
+      "skillsSh": "https://www.skills.sh/aws/agent-toolkit-for-aws/estimating-aws-workload-costs",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/aws/agent-toolkit-for-aws/estimating-aws-workload-costs/security/agent-trust-hub",
+          "date": "Nov 27, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/aws/agent-toolkit-for-aws/estimating-aws-workload-costs/security/socket",
+          "date": "Nov 27, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/aws/agent-toolkit-for-aws/estimating-aws-workload-costs/security/snyk",
+          "date": "Nov 27, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-11-27T15:19:10Z",
+        "sha": "aad38c7"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [
+          "agent history"
+        ],
+        "risky": []
+      },
+      "filesRead": 11
+    },
+    "gcloud": {
+      "skillsSh": "https://www.skills.sh/google/skills/gcloud",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/google/skills/gcloud/security/agent-trust-hub",
+          "date": "Dec 4, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "DATA_EXFILTRATION",
+              "title": "data exfiltration"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            },
+            {
+              "code": "PRIVILEGE_ESCALATION",
+              "title": "privilege escalation"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/google/skills/gcloud/security/socket",
+          "date": "Dec 5, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Fail",
+          "url": "https://www.skills.sh/google/skills/gcloud/security/snyk",
+          "date": "Dec 4, 2026",
+          "risk": "HIGH",
+          "findings": [
+            {
+              "code": "W007",
+              "title": "Insecure credential handling detected in skill instructions."
+            },
+            {
+              "code": "W013",
+              "title": "Attempt to modify system services in skill instructions."
+            }
+          ],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-12-03T15:28:54Z",
+        "sha": "e96bf84"
+      },
+      "reads": {
+        "commands": [
+          "gcloud"
+        ],
+        "domains": [
+          "google.com",
+          "googleapis.com"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": [
+          "Deletes GCP resources"
+        ]
+      },
+      "filesRead": 4
+    },
+    "gke-workload-troubleshooting": {
+      "skillsSh": "https://www.skills.sh/google/skills/gke-workload-troubleshooting",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/google/skills/gke-workload-troubleshooting/security/agent-trust-hub",
+          "date": "Dec 3, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/google/skills/gke-workload-troubleshooting/security/socket",
+          "date": "Dec 6, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Fail",
+          "url": "https://www.skills.sh/google/skills/gke-workload-troubleshooting/security/snyk",
+          "date": "Dec 3, 2026",
+          "risk": "HIGH",
+          "findings": [
+            {
+              "code": "W007",
+              "title": "Insecure credential handling detected in skill instructions."
+            },
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            },
+            {
+              "code": "W013",
+              "title": "Attempt to modify system services in skill instructions."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-12-03T15:28:54Z",
+        "sha": "e96bf84"
+      },
+      "reads": {
+        "commands": [
+          "kubectl",
+          "gcloud"
+        ],
+        "domains": [
+          "google.com"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 2
+    },
+    "google-agents-cli-eval": {
+      "skillsSh": "https://www.skills.sh/google/agents-cli/google-agents-cli-eval",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/google/agents-cli/google-agents-cli-eval/security/agent-trust-hub",
+          "date": "Dec 2, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "DYNAMIC_EXECUTION",
+              "title": "dynamic execution"
+            },
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/google/agents-cli/google-agents-cli-eval/security/socket",
+          "date": "Dec 3, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/google/agents-cli/google-agents-cli-eval/security/snyk",
+          "date": "Dec 2, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-12-02T14:04:26Z",
+        "sha": "75e3caa"
+      },
+      "reads": {
+        "commands": [
+          "agents-cli",
+          "orders"
+        ],
+        "domains": [
+          "github.com"
+        ],
+        "env": [],
+        "sensitive": [
+          ".env files",
+          "shell history"
+        ],
+        "risky": []
+      },
+      "filesRead": 8
+    },
+    "govc": {
+      "skillsSh": "https://www.skills.sh/vchaindz/claude-vsphere-skill/govc",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/vchaindz/claude-vsphere-skill/govc/security/agent-trust-hub",
+          "date": "Oct 27, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            },
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            },
+            {
+              "code": "CREDENTIALS_UNSAFE",
+              "title": "credentials unsafe"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/vchaindz/claude-vsphere-skill/govc/security/socket",
+          "date": "Oct 27, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/vchaindz/claude-vsphere-skill/govc/security/snyk",
+          "date": "Oct 27, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-09-24T07:19:46Z",
+        "sha": "7a3889c"
+      },
+      "reads": {
+        "commands": [
+          "govc",
+          "jq",
+          "xargs",
+          "tr",
+          "printf",
+          "sort",
+          "Select-Object",
+          "vms",
+          "setx",
+          "awk",
+          "Out-File",
+          "add",
+          "foreach",
+          "go"
+        ],
+        "domains": [
+          "github.com"
+        ],
+        "env": [
+          "GOVC_TLS_KNOWN_HOSTS"
+        ],
+        "sensitive": [],
+        "risky": [
+          "Uses sudo"
+        ]
+      },
+      "filesRead": 13
+    },
+    "grill-with-docs": {
+      "skillsSh": "https://www.skills.sh/mattpocock/skills/grill-with-docs",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/mattpocock/skills/grill-with-docs/security/agent-trust-hub",
+          "date": "Sep 14, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "NO_CODE",
+              "title": "no code"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/mattpocock/skills/grill-with-docs/security/socket",
+          "date": "Sep 14, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/mattpocock/skills/grill-with-docs/security/snyk",
+          "date": "Sep 14, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-08-15T20:48:40Z",
+        "sha": "447ca70"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 1
+    },
+    "handoff": {
+      "skillsSh": "https://www.skills.sh/mattpocock/skills/handoff",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/mattpocock/skills/handoff/security/agent-trust-hub",
+          "date": "Dec 5, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            },
+            {
+              "code": "NO_CODE",
+              "title": "no code"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/mattpocock/skills/handoff/security/socket",
+          "date": "Dec 6, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/mattpocock/skills/handoff/security/snyk",
+          "date": "Dec 5, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-12-05T07:40:37Z",
+        "sha": "4536c43"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 1
+    },
+    "helm-chart-scaffolding": {
+      "skillsSh": "https://www.skills.sh/wshobson/agents/helm-chart-scaffolding",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/wshobson/agents/helm-chart-scaffolding/security/agent-trust-hub",
+          "date": "Sep 14, 2026",
+          "risk": "SAFE",
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/wshobson/agents/helm-chart-scaffolding/security/socket",
+          "date": "Sep 14, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/wshobson/agents/helm-chart-scaffolding/security/snyk",
+          "date": "Sep 14, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-05-22T12:18:21Z",
+        "sha": "be57c0b"
+      },
+      "reads": {
+        "commands": [
+          "helm",
+          "aws",
+          "kubectl"
+        ],
+        "domains": [
+          "bitnami.com",
+          "github.com",
+          "helm.sh",
+          "json-schema.org"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 4
+    },
+    "iam-helper-for-troubleshooting": {
+      "skillsSh": "https://www.skills.sh/google/skills/iam-helper-for-troubleshooting",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/google/skills/iam-helper-for-troubleshooting/security/agent-trust-hub",
+          "date": "Dec 3, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "CREDENTIALS_UNSAFE",
+              "title": "credentials unsafe"
+            },
+            {
+              "code": "PRIVILEGE_ESCALATION",
+              "title": "privilege escalation"
+            },
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/google/skills/iam-helper-for-troubleshooting/security/socket",
+          "date": "Dec 3, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Fail",
+          "url": "https://www.skills.sh/google/skills/iam-helper-for-troubleshooting/security/snyk",
+          "date": "Dec 3, 2026",
+          "risk": "CRITICAL",
+          "findings": [
+            {
+              "code": "E004",
+              "title": "Prompt injection detected in skill instructions."
+            },
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            },
+            {
+              "code": "W013",
+              "title": "Attempt to modify system services in skill instructions."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-12-03T15:28:54Z",
+        "sha": "e96bf84"
+      },
+      "reads": {
+        "commands": [
+          "gcloud",
+          "python3"
+        ],
+        "domains": [
+          "google.com",
+          "googleapis.com"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": [
+          "Deletes GCP resources"
+        ]
+      },
+      "filesRead": 8
+    },
+    "improve-codebase-architecture": {
+      "skillsSh": "https://www.skills.sh/mattpocock/skills/improve-codebase-architecture",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/mattpocock/skills/improve-codebase-architecture/security/agent-trust-hub",
+          "date": "Dec 4, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/mattpocock/skills/improve-codebase-architecture/security/socket",
+          "date": "Dec 5, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Fail",
+          "url": "https://www.skills.sh/mattpocock/skills/improve-codebase-architecture/security/snyk",
+          "date": "Dec 4, 2026",
+          "risk": "CRITICAL",
+          "findings": [
+            {
+              "code": "E004",
+              "title": "Prompt injection detected in skill instructions."
+            },
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-12-04T08:49:22Z",
+        "sha": "1429e4d"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [
+          "jsdelivr.net",
+          "tailwindcss.com"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 2
+    },
+    "interview-me": {
+      "skillsSh": "https://www.skills.sh/addyosmani/agent-skills/interview-me",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/addyosmani/agent-skills/interview-me/security/agent-trust-hub",
+          "date": "Sep 21, 2026",
+          "risk": "SAFE",
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/addyosmani/agent-skills/interview-me/security/socket",
+          "date": "Sep 21, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/addyosmani/agent-skills/interview-me/security/snyk",
+          "date": "Sep 21, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-08-19T18:22:16Z",
+        "sha": "1d32b88"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 1
+    },
+    "k8s-security-policies": {
+      "skillsSh": "https://www.skills.sh/wshobson/agents/k8s-security-policies",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/wshobson/agents/k8s-security-policies/security/agent-trust-hub",
+          "date": "Sep 15, 2026",
+          "risk": "SAFE",
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/wshobson/agents/k8s-security-policies/security/socket",
+          "date": "Sep 15, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/wshobson/agents/k8s-security-policies/security/snyk",
+          "date": "Sep 15, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-03-07T15:53:17Z",
+        "sha": "47a5dbc"
+      },
+      "reads": {
+        "commands": [
+          "kubectl",
+          "grep"
+        ],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 2
+    },
+    "langfuse": {
+      "skillsSh": "https://www.skills.sh/langfuse/skills/langfuse",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/langfuse/skills/langfuse/security/agent-trust-hub",
+          "date": "Dec 4, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/langfuse/skills/langfuse/security/socket",
+          "date": "Dec 5, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/langfuse/skills/langfuse/security/snyk",
+          "date": "Dec 4, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            },
+            {
+              "code": "W013",
+              "title": "Attempt to modify system services in skill instructions."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-12-04T13:07:15Z",
+        "sha": "29a440e"
+      },
+      "reads": {
+        "commands": [
+          "langfuse",
+          "curl",
+          "npx",
+          "bunx",
+          "npm"
+        ],
+        "domains": [
+          "github.com",
+          "langfuse.com"
+        ],
+        "env": [
+          "LANGFUSE_BASE_URL",
+          "LANGFUSE_HOST",
+          "LANGFUSE_PUBLIC_KEY",
+          "LANGFUSE_SECRET_KEY"
+        ],
+        "sensitive": [
+          ".env files"
+        ],
+        "risky": []
+      },
+      "filesRead": 13
+    },
+    "mcp-builder": {
+      "skillsSh": "https://www.skills.sh/anthropics/skills/mcp-builder",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/skills/mcp-builder/security/agent-trust-hub",
+          "date": "Oct 28, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            },
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/skills/mcp-builder/security/socket",
+          "date": "Oct 28, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/anthropics/skills/mcp-builder/security/snyk",
+          "date": "Oct 28, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-10-28T19:20:38Z",
+        "sha": "ca45fc4"
+      },
+      "reads": {
+        "commands": [
+          "npm",
+          "python",
+          "pip",
+          "npx",
+          "grep"
+        ],
+        "domains": [
+          "github.com",
+          "githubusercontent.com",
+          "modelcontextprotocol.io"
+        ],
+        "env": [
+          "API_BASE_URL",
+          "API_KEY",
+          "API_URL",
+          "EXAMPLE_API_KEY"
+        ],
+        "sensitive": [],
+        "risky": [
+          "Recursive delete (rm -rf)"
+        ]
+      },
+      "filesRead": 8
+    },
+    "openshift-cluster-update-advisor": {
+      "skillsSh": "https://www.skills.sh/openshift/agentic-skills/cluster-update-advisor",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/openshift/agentic-skills/cluster-update-advisor/security/agent-trust-hub",
+          "date": "May 14, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "PROMPT_INJECTION",
+              "title": "prompt injection"
+            }
+          ],
+          "version": "older"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/openshift/agentic-skills/cluster-update-advisor/security/socket",
+          "date": "May 14, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "older"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/openshift/agentic-skills/cluster-update-advisor/security/snyk",
+          "date": "May 14, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "older"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-11-11T12:04:45Z",
+        "sha": "33cac5a"
+      },
+      "reads": {
+        "commands": [
+          "oc"
+        ],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 1
+    },
+    "openshift-investigate-alert": {
+      "skillsSh": "https://www.skills.sh/openshift/agentic-skills/investigate-alert",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/openshift/agentic-skills/investigate-alert/security/agent-trust-hub",
+          "date": "Sep 25, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "older"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/openshift/agentic-skills/investigate-alert/security/socket",
+          "date": "Sep 25, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "older"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/openshift/agentic-skills/investigate-alert/security/snyk",
+          "date": "Sep 25, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "older"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-10-15T11:21:21Z",
+        "sha": "da30117"
+      },
+      "reads": {
+        "commands": [
+          "bash"
+        ],
+        "domains": [],
+        "env": [
+          "THANOS_URL",
+          "TOKEN"
+        ],
+        "sensitive": [
+          "shell history"
+        ],
+        "risky": []
+      },
+      "filesRead": 13
+    },
+    "planning-and-task-breakdown": {
+      "skillsSh": "https://www.skills.sh/addyosmani/agent-skills/planning-and-task-breakdown",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/addyosmani/agent-skills/planning-and-task-breakdown/security/agent-trust-hub",
+          "date": "Nov 24, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/addyosmani/agent-skills/planning-and-task-breakdown/security/socket",
+          "date": "Nov 25, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/addyosmani/agent-skills/planning-and-task-breakdown/security/snyk",
+          "date": "Nov 24, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-11-14T18:55:31Z",
+        "sha": "df50a6d"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 2
+    },
+    "postgres-database-migration": {
+      "skillsSh": "https://www.skills.sh/timescale/pg-aiguide/postgres-database-migration",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/timescale/pg-aiguide/postgres-database-migration/security/agent-trust-hub",
+          "date": "Sep 4, 2026",
+          "risk": "SAFE",
+          "findings": [],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/timescale/pg-aiguide/postgres-database-migration/security/socket",
+          "date": "Sep 4, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/timescale/pg-aiguide/postgres-database-migration/security/snyk",
+          "date": "Sep 4, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-09-04T18:29:27Z",
+        "sha": "64c743b"
+      },
+      "reads": {
+        "commands": [
+          "createdb",
+          "pg_dump",
+          "pg_restore"
+        ],
+        "domains": [
+          "neon.tech",
+          "pgdog.dev"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": [
+          "Destructive SQL"
+        ]
+      },
+      "filesRead": 4
+    },
+    "postgresql-table-design": {
+      "skillsSh": "https://www.skills.sh/wshobson/agents/postgresql-table-design",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/wshobson/agents/postgresql-table-design/security/agent-trust-hub",
+          "date": "Sep 14, 2026",
+          "risk": "SAFE",
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/wshobson/agents/postgresql-table-design/security/socket",
+          "date": "Sep 14, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/wshobson/agents/postgresql-table-design/security/snyk",
+          "date": "Sep 14, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-09-01T22:28:17Z",
+        "sha": "c80732d"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 2
+    },
+    "pptx": {
+      "skillsSh": "https://www.skills.sh/anthropics/skills/pptx",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/skills/pptx/security/agent-trust-hub",
+          "date": "Nov 16, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "DYNAMIC_EXECUTION",
+              "title": "dynamic execution"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/skills/pptx/security/socket",
+          "date": "Nov 16, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Fail",
+          "url": "https://www.skills.sh/anthropics/skills/pptx/security/snyk",
+          "date": "Nov 16, 2026",
+          "risk": "CRITICAL",
+          "findings": [
+            {
+              "code": "E004",
+              "title": "Prompt injection detected in skill instructions."
+            },
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-11-16T14:22:47Z",
+        "sha": "e4bb5d9"
+      },
+      "reads": {
+        "commands": [
+          "python",
+          "rm",
+          "grep",
+          "ipsum",
+          "lorem",
+          "ls",
+          "pdftoppm",
+          "prints",
+          "python3",
+          "zip"
+        ],
+        "domains": [
+          "openxmlformats.org"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 9
+    },
+    "prompt-optimizer": {
+      "skillsSh": "https://www.skills.sh/getsentry/skills/prompt-optimizer",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/getsentry/skills/prompt-optimizer/security/agent-trust-hub",
+          "date": "Sep 15, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            },
+            {
+              "code": "EXTERNAL_DOWNLOADS",
+              "title": "external downloads"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/getsentry/skills/prompt-optimizer/security/socket",
+          "date": "Sep 15, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/getsentry/skills/prompt-optimizer/security/snyk",
+          "date": "Sep 15, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-05-04T17:40:37Z",
+        "sha": "c190d36"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [
+          "agents.md",
+          "arxiv.org",
+          "claude.com",
+          "dspy.ai",
+          "google.dev",
+          "openai.com"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 7
+    },
+    "proposal-builder": {
+      "skillsSh": "https://www.skills.sh/anthropics/knowledge-work-plugins/proposal-builder",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/proposal-builder/security/agent-trust-hub",
+          "date": "Sep 15, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/proposal-builder/security/socket",
+          "date": "Sep 15, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/proposal-builder/security/snyk",
+          "date": "Sep 15, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            },
+            {
+              "code": "W009",
+              "title": "Direct money access capability detected (payment gateways, crypto, banking)."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-09-15T15:58:57Z",
+        "sha": "84d8efd"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 6
+    },
+    "runbook": {
+      "skillsSh": "https://www.skills.sh/anthropics/knowledge-work-plugins/runbook",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/runbook/security/agent-trust-hub",
+          "date": "Sep 14, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            },
+            {
+              "code": "NO_CODE",
+              "title": "no code"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/runbook/security/socket",
+          "date": "Sep 14, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/runbook/security/snyk",
+          "date": "Sep 14, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-03-13T15:57:57Z",
+        "sha": "2d6f7e2"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 1
+    },
+    "schema-exploration": {
+      "skillsSh": "https://www.skills.sh/timescale/pg-aiguide/schema-exploration",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/timescale/pg-aiguide/schema-exploration/security/agent-trust-hub",
+          "date": "Sep 25, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            },
+            {
+              "code": "DYNAMIC_EXECUTION",
+              "title": "dynamic execution"
+            },
+            {
+              "code": "DATA_EXFILTRATION",
+              "title": "data exfiltration"
+            },
+            {
+              "code": "METADATA_POISONING",
+              "title": "metadata poisoning"
+            }
+          ],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/timescale/pg-aiguide/schema-exploration/security/socket",
+          "date": "Sep 25, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/timescale/pg-aiguide/schema-exploration/security/snyk",
+          "date": "Sep 25, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-09-25T14:01:30Z",
+        "sha": "2209242"
+      },
+      "reads": {
+        "commands": [
+          "psql"
+        ],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 13
+    },
+    "secret-serialization": {
+      "skillsSh": "https://www.skills.sh/getsentry/skills/secret-serialization",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/getsentry/skills/secret-serialization/security/agent-trust-hub",
+          "date": "Sep 29, 2026",
+          "risk": "SAFE",
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/getsentry/skills/secret-serialization/security/socket",
+          "date": "Sep 29, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/getsentry/skills/secret-serialization/security/snyk",
+          "date": "Sep 29, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-09-28T22:51:45Z",
+        "sha": "473d259"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [
+          "example.invalid"
+        ],
+        "env": [
+          "RPC_SHARED_SECRET",
+          "WEBHOOK_SECRET"
+        ],
+        "sensitive": [
+          ".env files"
+        ],
+        "risky": []
+      },
+      "filesRead": 5
+    },
+    "security-and-hardening": {
+      "skillsSh": "https://www.skills.sh/addyosmani/agent-skills/security-and-hardening",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/addyosmani/agent-skills/security-and-hardening/security/agent-trust-hub",
+          "date": "Nov 24, 2026",
+          "risk": "SAFE",
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/addyosmani/agent-skills/security-and-hardening/security/socket",
+          "date": "Nov 25, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/addyosmani/agent-skills/security-and-hardening/security/snyk",
+          "date": "Nov 24, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-11-14T18:55:31Z",
+        "sha": "df50a6d"
+      },
+      "reads": {
+        "commands": [
+          "api_key",
+          "git",
+          "secret"
+        ],
+        "domains": [
+          "github.com",
+          "npmjs.com",
+          "owasp.org",
+          "pnpm.io",
+          "yarnpkg.com",
+          "yourdomain.com"
+        ],
+        "env": [
+          "SESSION_SECRET",
+          "STRIPE_API_KEY"
+        ],
+        "sensitive": [
+          ".env files"
+        ],
+        "risky": []
+      },
+      "filesRead": 3
+    },
+    "security-audit": {
+      "skillsSh": "https://www.skills.sh/cloudflare/security-audit-skill/security-audit",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/cloudflare/security-audit-skill/security-audit/security/agent-trust-hub",
+          "date": "Sep 15, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "DYNAMIC_EXECUTION",
+              "title": "dynamic execution"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/cloudflare/security-audit-skill/security-audit/security/socket",
+          "date": "Sep 15, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/cloudflare/security-audit-skill/security-audit/security/snyk",
+          "date": "Sep 15, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-09-14T19:28:54Z",
+        "sha": "c1c8a8c"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [
+          ".env files",
+          "password stores"
+        ],
+        "risky": [
+          "Uses sudo"
+        ]
+      },
+      "filesRead": 13
+    },
+    "snowflake-well-architected": {
+      "skillsSh": "https://www.skills.sh/snowflake-labs/coco-skills/well-architected-framework-assessment",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/snowflake-labs/coco-skills/well-architected-framework-assessment/security/agent-trust-hub",
+          "date": "Sep 8, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "PRIVILEGE_ESCALATION",
+              "title": "privilege escalation"
+            },
+            {
+              "code": "DATA_EXFILTRATION",
+              "title": "data exfiltration"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/snowflake-labs/coco-skills/well-architected-framework-assessment/security/socket",
+          "date": "Sep 8, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/snowflake-labs/coco-skills/well-architected-framework-assessment/security/snyk",
+          "date": "Sep 8, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-07-08T21:34:44Z",
+        "sha": "b732ce1"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 2
+    },
+    "sql-optimization-patterns": {
+      "skillsSh": "https://www.skills.sh/wshobson/agents/sql-optimization-patterns",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/wshobson/agents/sql-optimization-patterns/security/agent-trust-hub",
+          "date": "Oct 31, 2026",
+          "risk": "SAFE",
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/wshobson/agents/sql-optimization-patterns/security/socket",
+          "date": "Oct 31, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/wshobson/agents/sql-optimization-patterns/security/snyk",
+          "date": "Oct 31, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-05-22T12:18:21Z",
+        "sha": "be57c0b"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 2
+    },
+    "stakeholder-map": {
+      "skillsSh": "https://www.skills.sh/anthropics/knowledge-work-plugins/stakeholder-map",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/stakeholder-map/security/agent-trust-hub",
+          "date": "Oct 23, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/stakeholder-map/security/socket",
+          "date": "Oct 22, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/stakeholder-map/security/snyk",
+          "date": "Oct 22, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-10-21T22:32:20Z",
+        "sha": "2d97716"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 1
+    },
+    "stakeholder-update": {
+      "skillsSh": "https://www.skills.sh/anthropics/knowledge-work-plugins/stakeholder-update",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/stakeholder-update/security/agent-trust-hub",
+          "date": "Sep 14, 2026",
+          "risk": "SAFE",
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/stakeholder-update/security/socket",
+          "date": "Sep 14, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/anthropics/knowledge-work-plugins/stakeholder-update/security/snyk",
+          "date": "Sep 14, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-03-13T15:57:57Z",
+        "sha": "2d6f7e2"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 1
+    },
+    "supabase-postgres-best-practices": {
+      "skillsSh": "https://www.skills.sh/supabase/agent-skills/supabase-postgres-best-practices",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/supabase/agent-skills/supabase-postgres-best-practices/security/agent-trust-hub",
+          "date": "Sep 15, 2026",
+          "risk": "SAFE",
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/supabase/agent-skills/supabase-postgres-best-practices/security/socket",
+          "date": "Sep 15, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/supabase/agent-skills/supabase-postgres-best-practices/security/snyk",
+          "date": "Sep 15, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-07-30T11:44:23Z",
+        "sha": "3291216"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [
+          "github.com",
+          "postgresql.org",
+          "supabase.com"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 13
+    },
+    "systematic-debugging": {
+      "skillsSh": "https://www.skills.sh/obra/superpowers/systematic-debugging",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/obra/superpowers/systematic-debugging/security/agent-trust-hub",
+          "date": "Nov 4, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            },
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/obra/superpowers/systematic-debugging/security/socket",
+          "date": "Nov 5, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/obra/superpowers/systematic-debugging/security/snyk",
+          "date": "Nov 4, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-10-10T00:28:04Z",
+        "sha": "bb92a77"
+      },
+      "reads": {
+        "commands": [
+          "security",
+          "bash",
+          "codesign",
+          "grep",
+          "npm",
+          "printenv"
+        ],
+        "domains": [],
+        "env": [],
+        "sensitive": [
+          "password stores"
+        ],
+        "risky": []
+      },
+      "filesRead": 6
+    },
+    "terraform-search-import": {
+      "skillsSh": "https://www.skills.sh/hashicorp/agent-skills/terraform-search-import",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/hashicorp/agent-skills/terraform-search-import/security/agent-trust-hub",
+          "date": "Sep 15, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/hashicorp/agent-skills/terraform-search-import/security/socket",
+          "date": "Sep 15, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "current"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/hashicorp/agent-skills/terraform-search-import/security/snyk",
+          "date": "Sep 15, 2026",
+          "risk": "LOW",
+          "findings": [],
+          "version": "current"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-08-10T15:37:46Z",
+        "sha": "4451cec"
+      },
+      "reads": {
+        "commands": [
+          "terraform",
+          "aws",
+          "cat",
+          "jq",
+          "id",
+          "import",
+          "name",
+          "resource",
+          "to",
+          "to_entries"
+        ],
+        "domains": [
+          "hashicorp.com"
+        ],
+        "env": [],
+        "sensitive": [],
+        "risky": [
+          "terraform apply/destroy"
+        ]
+      },
+      "filesRead": 3
+    },
+    "troubleshooting-application-failures": {
+      "skillsSh": "https://www.skills.sh/aws/agent-toolkit-for-aws/troubleshooting-application-failures",
+      "listed": true,
+      "audits": [
+        {
+          "auditor": "Gen Agent Trust Hub",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/aws/agent-toolkit-for-aws/troubleshooting-application-failures/security/agent-trust-hub",
+          "date": "Oct 22, 2026",
+          "risk": "SAFE",
+          "findings": [
+            {
+              "code": "INDIRECT_PROMPT_INJECTION",
+              "title": "indirect prompt injection"
+            },
+            {
+              "code": "COMMAND_EXECUTION",
+              "title": "command execution"
+            }
+          ],
+          "version": "current"
+        },
+        {
+          "auditor": "Socket",
+          "verdict": "Pass",
+          "url": "https://www.skills.sh/aws/agent-toolkit-for-aws/troubleshooting-application-failures/security/socket",
+          "date": "Oct 20, 2026",
+          "risk": null,
+          "findings": [],
+          "version": "same-day"
+        },
+        {
+          "auditor": "Snyk",
+          "verdict": "Warn",
+          "url": "https://www.skills.sh/aws/agent-toolkit-for-aws/troubleshooting-application-failures/security/snyk",
+          "date": "Oct 20, 2026",
+          "risk": "MEDIUM",
+          "findings": [
+            {
+              "code": "W011",
+              "title": "Third-party content exposure detected (indirect prompt injection risk)."
+            }
+          ],
+          "version": "same-day"
+        }
+      ],
+      "skillMdChanged": {
+        "date": "2026-10-20T16:04:27Z",
+        "sha": "b310d1c"
+      },
+      "reads": {
+        "commands": [],
+        "domains": [],
+        "env": [],
+        "sensitive": [],
+        "risky": []
+      },
+      "filesRead": 2
+    }
+  }
+}

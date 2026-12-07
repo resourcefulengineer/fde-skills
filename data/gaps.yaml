@@ -1,0 +1,7 @@
+# Where our search of skills.sh and GitHub (2026-12-06) found nothing, or almost nothing.
+- { id: pii, name: "Customer data before it reaches a model", note: "We found no skill that lists the fields you send and flags personal data, including free-text notes. Secret and code scanners exist." }
+- { id: onprem, name: "On-prem estates", note: "Almost nothing: one vSphere skill and two OpenShift skills, each with one or two installs. Nothing for bare-metal Linux, Ansible or air-gapped sites." }
+- { id: k8s, name: "Debugging any Kubernetes cluster", note: "Vendor-neutral skills exist for writing manifests and policies. For debugging, we found only GKE-specific ones." }
+- { id: snowflake, name: "Snowflake", note: "Two vendor skills, about 30 installs each, no licence stated." }
+- { id: model-cost, name: "Model cost for a workload", note: "We found nothing that works out tokens times price for the customer's real volume." }
+- { id: sow, name: "Scoping a services engagement", note: "Proposal skills target sales. We found nothing that scopes delivery: what is in, what is out, what each gap costs." }
