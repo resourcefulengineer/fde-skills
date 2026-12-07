@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fde-skills · coming soon</title>
+<meta name="description" content="Agent skills for engineers who deploy AI inside customers. Curated, and re-tested every week. Coming soon from The Resourceful Engineer.">
+<meta property="og:title" content="fde-skills">
+<meta property="og:description" content="Agent skills for engineers who deploy AI inside customers. Curated, and re-tested every week.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#111;--muted:#5a5a5a;--line:#e8e8e4;--soft:#f6f6f3;--green:#1f6b4a;--deep:#12352a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;display:flex;flex-direction:column;min-height:100vh}
+a{color:inherit}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 24px}
+.wrap{max-width:640px;width:100%}
+.logo{display:inline-flex;align-items:center;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:clamp(34px,7vw,56px);letter-spacing:-.02em}
+.mark{position:relative;display:inline-block;width:.62em;height:.86em;margin-left:.18em;transform:translateY(.06em)}
+.mark span,.mark svg{position:absolute;inset:0;width:100%;height:100%}
+.mark .blk{background:var(--green);border-radius:.11em;animation:blk 4.5s infinite}
+.mark svg{opacity:0;animation:chk 4.5s infinite}
+@keyframes blk{0%,12%{opacity:1}13%,25%{opacity:0}26%,38%{opacity:1}39%,51%{opacity:0}52%,100%{opacity:1}}
+@keyframes chk{0%,59%{opacity:0}62%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mark .blk{animation:none}.mark svg{animation:none;opacity:1}}
+.badge{display:inline-block;margin-top:28px;font-size:13px;font-weight:500;color:var(--green);background:#e7f3ec;padding:6px 12px;border-radius:999px}
+h1{margin:18px 0 0;font-size:clamp(24px,4vw,32px);line-height:1.25;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+p.lede{margin:16px 0 0;font-size:17px;line-height:1.65;color:var(--muted);text-wrap:pretty}
+.term{margin-top:32px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;line-height:1.9;overflow-x:auto;white-space:nowrap}
+.term .p{color:var(--green)}.term .c{color:#777}
+.cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;background:var(--deep);color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.btn:hover{background:#0c271f}
+.link{font-size:15px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:12px 4px}
+footer{padding:24px;text-align:center;font-size:13px;color:#6a6a6a;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<div class="wrap">
+<div class="logo" role="img" aria-label="fde-skills">
+<span aria-hidden="true">fde-skills</span><span class="mark" aria-hidden="true"><span class="blk"></span><svg viewBox="0 0 32 44"><rect width="32" height="44" rx="6" fill="#1f6b4a"/><path d="M8 23l6 6 11-13" stroke="#fff" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</div>
+<div><span class="badge">Coming soon</span></div>
+<h1>Agent skills for engineers who deploy AI inside customers</h1>
+<p class="lede">A short, curated list of skills for discovery, data, messy estates, scoping and handover. Each one ships with a test case and is re-run against current models every week. When a skill stops working, it comes off the list, with a note saying why.</p>
+<div class="term" aria-label="Example install command">
+<span class="p">$</span> npx fde-skills add data-line-check<br>
+<span class="c"># verified this week · listing soon</span>
+</div>
+<div class="cta">
+<a class="btn" href="https://resourcefulengineer.com">Visit The Resourceful Engineer</a>
+<a class="link" href="https://github.com/resourcefulengineer">GitHub</a>
+</div>
+</div>
+</main>
+<footer>fde-skills is built by <a href="https://resourcefulengineer.com">The Resourceful Engineer</a></footer>
+</body>
+</html>
