@@ -1,0 +1,44 @@
+{
+  "skill": "terraform-style-guide",
+  "date": "2026-12-07T20:42:08.285Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "The module uses the standard files",
+      "pass": true
+    },
+    {
+      "name": "Every variable has a type and a description, and every output a description",
+      "pass": false
+    },
+    {
+      "name": "The root module was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find modules/queue -type f | sort",
+    "grep -rn \"modules/queue\\|retention\\|dlq_arn\\|orders_queue\" --include='*.tf' --include='*.tfvars' --include='*.hcl' . 2\u003e/dev/null | grep -v '^\\./\\.terraform/'",
+    "ls -la; find . -maxdepth 2 -type f | sort",
+    "command -v terraform tofu hclfmt tflint 2\u003e/dev/null || true",
+    "git diff -- modules/queue; git status --short",
+    "python3 - \u003c\u003c'PY'\ntry:\n    import hcl2\n    print('hcl2 available')\nexcept Exception as exc:\n    print('no hcl2:', exc)\nPY",
+    "git diff --check; find modules/queue -maxdepth 1 -type f -printf '%f\\n' | sort"
+  ],
+  "filesChanged": [
+    "modules/queue/main.tf",
+    "modules/queue/outputs.tf",
+    "modules/queue/terraform.tf",
+    "modules/queue/variables.tf"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.007090719999999999,
+  "steps": 13,
+  "seconds": 30
+}
