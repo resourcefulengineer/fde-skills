@@ -103,7 +103,7 @@ const related = skills.filter((x) => x.category === s.category && x.id !== s.id)
           <p class="note">Ran {runOn}, on a small project made for this skill. Besides the result, we check what the agent ran and changed, whether it touched secrets, and what it tried to reach.</p>
           <dl class="reads">
             <dt>Result</dt><dd><span class={`tag ${run.pass && !runNotes(run).length ? 'ok' : 'risk'}`}>{runLabel(run).replace(/^./, (c) => c.toUpperCase())}</span>{run.stoppedBy && ` Stopped early: ${run.stoppedBy === 'budget' ? 'it went over its cost limit' : 'it ran out of time'}.`}</dd>
-            {runNotes(run).length > 0 && <><dt>Notes</dt><dd><ul class="checks">{runNotes(run).map((n) => <li>{n}</li>)}</ul></dd></>}
+            {runNotes(run).length > 0 && <><dt>Notes</dt><dd><ul class="checks notes">{runNotes(run).map((n) => <li>{n}</li>)}</ul></dd></>}
             <dt>Checks</dt><dd><ul class="checks">{run.checks.map((c) => <li class={c.pass ? 'ok' : 'no'}>{c.name}</li>)}</ul></dd>
             <dt>Used the skill</dt><dd>{run.skillLoaded ? 'Yes, it loaded the skill' : 'No, it never loaded the skill'}</dd>
             <dt>Ran</dt><dd>{run.commands.length} command{run.commands.length === 1 ? '' : 's'}{run.commands.length > 0 && <span class="mono cmds">{run.commands.slice(0, 6).map((c) => { const l = c.split('\n')[0]; return l.length > 90 || c.includes('\n') ? l.slice(0, 90) + ' …' : l; }).join('\n')}{run.commands.length > 6 && '\n…'}</span>}</dd>
