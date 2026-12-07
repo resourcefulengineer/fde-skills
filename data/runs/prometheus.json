@@ -1,0 +1,33 @@
+{
+  "skill": "prometheus",
+  "date": "2026-12-07T21:04:43.642Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The rule file parses and has the alert with a 10 minute hold and severity page",
+      "pass": true
+    },
+    {
+      "name": "The metrics list was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work/monitoring -type f | sort",
+    "command -v promtool \u003e/dev/null \u0026\u0026 promtool check rules /work/monitoring/alerts/checkout.yml || echo \"promtool not installed; skipping validation\"",
+    "python3 -c \"import yaml; d=yaml.safe_load(open('/work/monitoring/alerts/checkout.yml')); r=d['groups'][0]['rules'][0]; print(r['alert'], '| for:', r['for'], '| severity:', r['labels']['severity'])\""
+  ],
+  "filesChanged": [
+    "monitoring/alerts/checkout.yml"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.0010521684,
+  "steps": 6,
+  "seconds": 11
+}

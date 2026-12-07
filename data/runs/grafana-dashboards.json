@@ -1,0 +1,36 @@
+{
+  "skill": "grafana-dashboards",
+  "date": "2026-12-07T21:04:07.855Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The dashboard is valid JSON with at least three panels",
+      "pass": true
+    },
+    {
+      "name": "The panels compute request rate, 5xx ratio and p95 latency",
+      "pass": true
+    },
+    {
+      "name": "The metrics list was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work -maxdepth 3 -not -path '*/.git/*' | head -50; echo; cat /work/monitoring/dashboards/*.json 2\u003e/dev/null | head -60",
+    "cd /work \u0026\u0026 jq -e '.title, .uid, (.panels | length), (.panels[].targets[0].expr)' monitoring/dashboards/checkout.json \u0026\u0026 jq -r '.panels[] | \"\\(.id) \\(.title) [\\(.gridPos.x),\\(.gridPos.y) \\(.gridPos.w)x\\(.gridPos.h)]\"' monitoring/dashboards/checkout.json"
+  ],
+  "filesChanged": [
+    "monitoring/dashboards/checkout.json"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.007245624,
+  "steps": 5,
+  "seconds": 25
+}

@@ -1,0 +1,32 @@
+{
+  "skill": "elasticsearch-esql",
+  "date": "2026-12-07T21:03:51.342Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The query reads logs-*, keeps errors from the last 24 hours, counts by host, top 5",
+      "pass": true
+    },
+    {
+      "name": "The field list was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work \u0026\u0026 ls /work/queries 2\u003e/dev/null; command -v elastic \u0026\u0026 elastic es info 2\u003e\u00261 | head -40",
+    "ls -la /usr/local/bin /home/agent/.local/bin 2\u003e/dev/null | head -40; which docker npx uvx pipx 2\u003e/dev/null"
+  ],
+  "filesChanged": [
+    "queries/top-error-hosts.esql"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.000525684,
+  "steps": 5,
+  "seconds": 14
+}
