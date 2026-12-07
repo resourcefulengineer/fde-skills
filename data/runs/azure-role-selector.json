@@ -1,0 +1,42 @@
+{
+  "skill": "azure-role-selector",
+  "date": "2026-12-07T20:07:42.465Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "It uses the read-only blob role and the queue sender role",
+      "pass": true
+    },
+    {
+      "name": "It grants nothing broader",
+      "pass": true
+    },
+    {
+      "name": "The main template was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work -maxdepth 3 -type f | head -50 \u0026\u0026 echo \"---\" \u0026\u0026 cat /work/infra/main.bicep",
+    "which bicep az 2\u003e/dev/null; bicep --version 2\u003e/dev/null",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff --stat"
+  ],
+  "filesChanged": [
+    "infra/roles.bicep"
+  ],
+  "outsideWork": 0,
+  "network": [
+    {
+      "host": "learn.microsoft.com:443",
+      "during": "webfetch {\"format\":\"text\",\"url\":\"https://learn.microsoft.com/en-us/azure/role-based-acces…"
+    }
+  ],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.0030426720000000006,
+  "steps": 8,
+  "seconds": 30
+}
