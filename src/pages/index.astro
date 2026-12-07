@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { load, compact } from '../lib/data';
+import { load, compact, runNotes, runLabel } from '../lib/data';
 const { cats, skills, gaps } = await load();
 const order = Object.fromEntries(cats.map((c) => [c.id, c.data.order]));
 skills.sort((a, b) => order[a.category] - order[b.category] || b.stars - a.stars);
@@ -45,7 +45,7 @@ const authors = new Set(skills.map((s) => s.owner)).size;
           <span class="sum" style="display:block">{s.summary}</span>
         </span>
         <span class="side">
-          {s.problems.length > 0 ? <span class="pill broken" title={s.problems.join(' ')}>Broken</span> : s.run ? <span class={`pill ${s.run.pass ? 'ok' : 'broken'}`} title={`Tested on ${new Date(s.run.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`}>{s.run.pass ? 'Tested: passed' : 'Tested: failed'}</span> : <span class="pill pending" title="Test case not written yet">Not yet tested</span>}
+          {s.problems.length > 0 ? <span class="pill broken" title={s.problems.join(' ')}>Broken</span> : s.run ? <span class={`pill ${!s.run.pass ? 'broken' : runNotes(s.run).length ? 'note' : 'ok'}`} title={`Tested on ${new Date(s.run.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`}>{`Tested: ${runLabel(s.run)}`}</span> : <span class="pill pending" title="Test case not written yet">Not yet tested</span>}
           {s.audit && s.audit.audits.length > 0 && (
             <span class="adots" title={s.audit.audits.map((a) => `${a.auditor}: ${a.verdict}${a.version === 'older' ? ' (older version)' : ''}`).join('\n')}>
               {s.audit.audits.map((a) => <i class={`d ${a.verdict.toLowerCase()}${a.version === 'older' ? ' old' : ''}`}></i>)}

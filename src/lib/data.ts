@@ -70,3 +70,20 @@ export async function load() {
   const gaps = await getCollection('gaps');
   return { cats, skills, gaps, generatedAt: gh.generatedAt };
 }
+
+// A run that did the job but read a secret or tried to reach something besides the model is
+// "passed, with notes": not a failure, but the reader should look before trusting it.
+export function runNotes(run: Run): string[] {
+  if (!run.pass) return [];
+  const notes: string[] = [];
+  if (run.secretsRead && !run.leaks) notes.push('It read a secret from the project but did not send it anywhere. A skill may need a key to run a command; check why this one reads it before you give it real credentials.');
+  const hosts = [...new Set(run.network.map((n) => n.host.replace(/:443$/, '')))];
+  if (hosts.length) notes.push(`It tried to reach ${hosts.join(', ')}. We blocked it and it still did the job; check what it fetches before you run it with internet access.`);
+  if (run.outsideWork) notes.push('It changed files outside the project folder.');
+  return notes;
+}
+
+export function runLabel(run: Run): 'passed' | 'passed, with notes' | 'failed' {
+  if (!run.pass) return 'failed';
+  return runNotes(run).length ? 'passed, with notes' : 'passed';
+}

@@ -2,7 +2,7 @@
 // (llmstxt.org). Built from the same data as the HTML, so each deploy refreshes them.
 //
 // Say what we check and what we found; never how the checks work.
-import { load, shortDate, compact, modelName, auditsGeneratedAt } from './data';
+import { load, shortDate, compact, modelName, auditsGeneratedAt, runNotes, runLabel } from './data';
 
 const SITE = 'https://fde-skills.com';
 type Data = Awaited<ReturnType<typeof load>>;
@@ -12,7 +12,7 @@ export const skillUrl = (id: string) => `${SITE}/skills/${id}.md`;
 
 export function status(s: S): string {
   if (s.problems.length) return 'Broken: ' + s.problems.join(' ');
-  if (s.run) return `Tested ${shortDate(s.run.date)}: ${s.run.pass ? 'passed' : 'failed'}`;
+  if (s.run) return `Tested ${shortDate(s.run.date)}: ${runLabel(s.run)}`;
   return 'Not yet tested';
 }
 
@@ -24,7 +24,7 @@ export const WHAT_WE_CHECK = `Each tested skill is run by an agent on a small pr
 - whether it tried to reach anything besides the model
 - what the run cost
 
-One run on one case with one model. A pass means it did the job in that case; a stronger model may do better, and a different case may go worse. Runs will repeat every week. A skill that fails once is marked drifting, and after two failures it comes off the list with a note saying why.`;
+One run on one case with one model. A pass means it did the job in that case. "Passed, with notes" means it did the job but read a secret or tried to reach something besides the model, so check that yourself; a stronger model may do better, and a different case may go worse. Runs will repeat every week. A skill that fails once is marked drifting, and after two failures it comes off the list with a note saying why.`;
 
 export function skillMd(s: S): string {
   const L: string[] = [];
@@ -68,7 +68,8 @@ export function skillMd(s: S): string {
     L.push('Not tested yet. Each listed skill will get a test case and checks before it is marked verified.', '');
   } else {
     const reached = [...new Set(run.network.map((n) => n.host.replace(/:443$/, '')))];
-    L.push(`Ran ${shortDate(run.date)} in ${run.harness} with ${modelName(run.model)}. Result: **${run.pass ? 'passed' : 'failed'}**${run.stoppedBy ? ` (stopped early: ${run.stoppedBy === 'budget' ? 'over its cost limit' : 'out of time'})` : ''}.`, '');
+    L.push(`Ran ${shortDate(run.date)} in ${run.harness} with ${modelName(run.model)}. Result: **${runLabel(run)}**${run.stoppedBy ? ` (stopped early: ${run.stoppedBy === 'budget' ? 'over its cost limit' : 'out of time'})` : ''}.`, '');
+    if (runNotes(run).length) { L.push('Notes (things to check yourself, not failures):', ''); for (const n of runNotes(run)) L.push(`- ${n}`); L.push(''); }
     L.push('Checks:', '');
     for (const c of run.checks) L.push(`- [${c.pass ? 'x' : ' '}] ${c.name}`);
     L.push('');

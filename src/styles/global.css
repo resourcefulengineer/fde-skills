@@ -74,6 +74,7 @@ p{text-wrap:pretty}
 .pill.pending{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
 .pill.pending::before{content:"";width:6px;height:6px;border-radius:50%;background:#b9b9b2}
 .pill.broken{background:#fbe9e5;color:#9a3422}
+.pill.note{background:var(--amber-soft);color:var(--amber)}
 .pill.ok{background:var(--green-soft);color:var(--green-ink)}
 .empty{padding:48px 0;text-align:center;color:var(--muted)}
 

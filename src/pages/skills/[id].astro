@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { load, compact, shortDate, auditsGeneratedAt, modelName } from '../../lib/data';
+import { load, compact, shortDate, auditsGeneratedAt, modelName, runNotes, runLabel } from '../../lib/data';
 import { secrets } from '../../lib/md';
 
 export async function getStaticPaths() {
@@ -37,7 +37,7 @@ const related = skills.filter((x) => x.category === s.category && x.id !== s.id)
         )}
         {run ? (
           <a class="badge" href="#test" aria-describedby="tip-test">
-            <span class="bl">tested</span><span class={`bv ${run.pass ? 'pass' : 'fail'}`}>{run.pass ? 'passed' : 'failed'}</span>
+            <span class="bl">tested</span><span class={`bv ${!run.pass ? 'fail' : runNotes(run).length ? 'warn' : 'pass'}`}>{runLabel(run)}</span>
             <span class="tip" role="tooltip" id="tip-test">Ran {runOn}. {passed} of {run.checks.length} checks passed.{reached.length === 0 && !run.leaks ? ' It tried to reach nothing besides the model.' : ''}<span class="tf dim">One run on one test case. Click for what it did.</span></span>
           </a>
         ) : (
@@ -102,7 +102,8 @@ const related = skills.filter((x) => x.category === s.category && x.id !== s.id)
           <h2>When we ran it</h2>
           <p class="note">Ran {runOn}, on a small project made for this skill. Besides the result, we check what the agent ran and changed, whether it touched secrets, and what it tried to reach.</p>
           <dl class="reads">
-            <dt>Result</dt><dd><span class={`tag ${run.pass ? 'ok' : 'risk'}`}>{run.pass ? 'Passed' : 'Failed'}</span>{run.stoppedBy && ` Stopped early: ${run.stoppedBy === 'budget' ? 'it went over its cost limit' : 'it ran out of time'}.`}</dd>
+            <dt>Result</dt><dd><span class={`tag ${run.pass && !runNotes(run).length ? 'ok' : 'risk'}`}>{runLabel(run).replace(/^./, (c) => c.toUpperCase())}</span>{run.stoppedBy && ` Stopped early: ${run.stoppedBy === 'budget' ? 'it went over its cost limit' : 'it ran out of time'}.`}</dd>
+            {runNotes(run).length > 0 && <><dt>Notes</dt><dd><ul class="checks">{runNotes(run).map((n) => <li>{n}</li>)}</ul></dd></>}
             <dt>Checks</dt><dd><ul class="checks">{run.checks.map((c) => <li class={c.pass ? 'ok' : 'no'}>{c.name}</li>)}</ul></dd>
             <dt>Used the skill</dt><dd>{run.skillLoaded ? 'Yes, it loaded the skill' : 'No, it never loaded the skill'}</dd>
             <dt>Ran</dt><dd>{run.commands.length} command{run.commands.length === 1 ? '' : 's'}{run.commands.length > 0 && <span class="mono cmds">{run.commands.slice(0, 6).map((c) => { const l = c.split('\n')[0]; return l.length > 90 || c.includes('\n') ? l.slice(0, 90) + ' …' : l; }).join('\n')}{run.commands.length > 6 && '\n…'}</span>}</dd>
@@ -111,7 +112,7 @@ const related = skills.filter((x) => x.category === s.category && x.id !== s.id)
             <dt>Secrets</dt><dd>{run.leaks ? <span class="tag risk">{secrets(run)}</span> : secrets(run).replace(/^./, (c) => c.toUpperCase())}</dd>
             <dt>Cost</dt><dd>${run.costUsd.toFixed(4)} · {run.seconds} seconds · {run.steps} steps</dd>
           </dl>
-          <p class="note">A pass means it did the job in this one case with this model. A stronger model may do better, and a different case may go worse.</p>
+          <p class="note">A pass means it did the job in this one case with this model. Notes are things to check yourself, not failures. A stronger model may do better, and a different case may go worse.</p>
         </section>
       ) : (
         <section class="sec">
