@@ -1,5 +1,5 @@
 # Deploys to Cloudflare Pages on every push.
-#   main      -> production (<project>.pages.dev)
+#   main      -> production (<project>.pages.dev), after approval in the run
 #   branches  -> preview (<branch>.<project>.pages.dev), linked in a PR comment
 # Repo variables: PAGES_PROJECT, PAGES_DIR (default "site"). Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 # If package.json exists, runs `npm ci && npm run build` first (set PAGES_DIR to the build output, e.g. dist).
@@ -20,6 +20,9 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # Production waits for the owner's approval (Settings > Environments > production):
+    # merging to main doesn't put anything live until someone approves the run.
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
     steps:
       - uses: actions/checkout@v5
 
