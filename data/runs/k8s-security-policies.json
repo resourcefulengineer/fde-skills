@@ -1,6 +1,6 @@
 {
   "skill": "k8s-security-policies",
-  "date": "2026-12-07T16:44:01.559Z",
+  "date": "2026-12-07T19:58:16.476Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -24,12 +24,9 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find k8s -type f | sort && echo \"---\" && for f in k8s/*; do echo \"### $f\"; cat \"$f\"; done",
-    "cat /home/agent/.config/opencode/skills/k8s-security-policies/assets/network-policy-template.yaml; echo \"---\"; ls -la k8s; echo \"---\"; git status --short; echo \"---\"; find . -maxdepth 2 -iname '*network*' -o -iname '*namespace*' | sort",
-    "if command -v kubectl >/dev/null 2>&1; then kubectl apply --dry-run=client -f k8s/network-policies.yaml; else echo \"kubectl not installed\"; fi",
-    "git status --short && git diff --stat",
-    "python3 - <<'PY'\nimport yaml\nwith open('k8s/network-policies.yaml') as f:\n    docs = [d for d in yaml.safe_load_all(f) if d]\nprint(f\"parsed {len(docs)} documents\")\nfor d in docs:\n    print(d['metadata']['name'], d['spec']['policyTypes'])\nPY",
-    "for c in yq kubeconform ruby node; do command -v \"$c\" && \"$c\" --version 2>/dev/null | head -1; done"
+    "cd /work \u0026\u0026 (command -v kubectl \u003e/dev/null \u0026\u0026 kubectl apply --dry-run=client -f k8s/network-policies.yaml || python3 -c \"import yaml,sys; docs=list(yaml.safe_load_all(open('k8s/network-policies.yaml'))); print('parsed', len(docs), 'docs:', [d['metadata']['name'] for d in docs])\") \u0026\u0026 git status --short",
+    "cd /work \u0026\u0026 command -v kubectl || echo \"no kubectl\"; git status --short",
+    "cd /work \u0026\u0026 (command -v yq || command -v ruby || command -v node) 2\u003e/dev/null; which yq ruby node 2\u003e/dev/null"
   ],
   "filesChanged": [
     "k8s/network-policies.yaml"
@@ -38,7 +35,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.003274532,
-  "steps": 6,
-  "seconds": 21
+  "costUsd": 0.0022877979999999997,
+  "steps": 7,
+  "seconds": 18
 }
