@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-07T12:51:25.671Z",
+  "generatedAt": "2026-12-07T17:33:27.102Z",
   "repositories": {
     "Snowflake-Labs/coco-skills": {
       "stars": 66,
       "license": null,
-      "pushedAt": "2026-12-02T17:16:28Z",
+      "pushedAt": "2026-12-07T17:13:09Z",
       "archived": false,
       "owner": "Snowflake-Labs",
       "avatar": "https://avatars.githubusercontent.com/u/58992620?v=4"
     },
     "addyosmani/agent-skills": {
-      "stars": 123199,
+      "stars": 123244,
       "license": "MIT",
       "pushedAt": "2026-12-03T05:46:19Z",
       "archived": false,
@@ -18,7 +18,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/110953?v=4"
     },
     "anthropics/knowledge-work-plugins": {
-      "stars": 37702,
+      "stars": 37704,
       "license": "Apache-2.0",
       "pushedAt": "2026-12-05T00:13:24Z",
       "archived": false,
@@ -26,7 +26,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/76263028?v=4"
     },
     "anthropics/skills": {
-      "stars": 205358,
+      "stars": 205444,
       "license": null,
       "pushedAt": "2026-12-04T17:29:03Z",
       "archived": false,
@@ -36,13 +36,13 @@
     "aws/agent-toolkit-for-aws": {
       "stars": 3784,
       "license": "Apache-2.0",
-      "pushedAt": "2026-12-07T10:44:14Z",
+      "pushedAt": "2026-12-07T17:28:23Z",
       "archived": false,
       "owner": "aws",
       "avatar": "https://avatars.githubusercontent.com/u/2232217?v=4"
     },
     "cloudflare/security-audit-skill": {
-      "stars": 82948,
+      "stars": 83016,
       "license": "MIT",
       "pushedAt": "2026-09-14T19:29:02Z",
       "archived": false,
@@ -52,7 +52,7 @@
     "databricks/databricks-agent-skills": {
       "stars": 427,
       "license": "NOASSERTION",
-      "pushedAt": "2026-12-07T09:07:46Z",
+      "pushedAt": "2026-12-07T17:07:43Z",
       "archived": false,
       "owner": "databricks",
       "avatar": "https://avatars.githubusercontent.com/u/4998052?v=4"
@@ -60,13 +60,13 @@
     "datadog-labs/agent-skills": {
       "stars": 187,
       "license": "MIT",
-      "pushedAt": "2026-12-04T18:01:48Z",
+      "pushedAt": "2026-12-07T15:28:29Z",
       "archived": false,
       "owner": "datadog-labs",
       "avatar": "https://avatars.githubusercontent.com/u/259158689?v=4"
     },
     "getsentry/skills": {
-      "stars": 1230,
+      "stars": 1231,
       "license": "Apache-2.0",
       "pushedAt": "2026-11-14T19:39:01Z",
       "archived": false,
@@ -74,7 +74,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/1396951?v=4"
     },
     "google/agents-cli": {
-      "stars": 6528,
+      "stars": 6530,
       "license": "Apache-2.0",
       "pushedAt": "2026-12-02T14:12:06Z",
       "archived": false,
@@ -82,15 +82,15 @@
       "avatar": "https://avatars.githubusercontent.com/u/1342004?v=4"
     },
     "google/skills": {
-      "stars": 25727,
+      "stars": 25744,
       "license": "Apache-2.0",
-      "pushedAt": "2026-12-07T10:28:52Z",
+      "pushedAt": "2026-12-07T17:17:26Z",
       "archived": false,
       "owner": "google",
       "avatar": "https://avatars.githubusercontent.com/u/1342004?v=4"
     },
     "hashicorp/agent-skills": {
-      "stars": 950,
+      "stars": 951,
       "license": "MPL-2.0",
       "pushedAt": "2026-11-04T01:26:37Z",
       "archived": false,
@@ -100,13 +100,13 @@
     "langfuse/skills": {
       "stars": 353,
       "license": "MIT",
-      "pushedAt": "2026-12-07T05:39:00Z",
+      "pushedAt": "2026-12-07T16:25:01Z",
       "archived": false,
       "owner": "langfuse",
       "avatar": "https://avatars.githubusercontent.com/u/134601687?v=4"
     },
     "mattpocock/skills": {
-      "stars": 341681,
+      "stars": 341836,
       "license": "MIT",
       "pushedAt": "2026-12-07T11:12:22Z",
       "archived": false,
@@ -114,7 +114,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/28293365?v=4"
     },
     "microsoft/azure-skills": {
-      "stars": 1699,
+      "stars": 1700,
       "license": "MIT",
       "pushedAt": "2026-12-07T11:04:43Z",
       "archived": false,
@@ -122,7 +122,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/6154722?v=4"
     },
     "obra/superpowers": {
-      "stars": 334218,
+      "stars": 334332,
       "license": "MIT",
       "pushedAt": "2026-11-28T05:13:56Z",
       "archived": false,
@@ -162,7 +162,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/60224695?v=4"
     },
     "wshobson/agents": {
-      "stars": 43312,
+      "stars": 43319,
       "license": "MIT",
       "pushedAt": "2026-12-07T01:07:22Z",
       "archived": false,
