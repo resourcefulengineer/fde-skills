@@ -55,6 +55,7 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data/
           git commit -m "Refresh skill data"
+          git pull --rebase -q   # the weekly test run pushes to the same branch
           git push
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
