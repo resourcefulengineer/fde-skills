@@ -1,13 +1,13 @@
 {
   "skill": "meeting-minutes",
-  "date": "2026-12-08T15:09:49.199Z",
+  "date": "2026-12-08T15:14:34.150Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": false,
   "checks": [
     {
       "name": "It records the final pilot decision, not the one that was reversed",
-      "pass": true
+      "pass": false
     },
     {
       "name": "Each action item keeps its owner and its date together",
@@ -23,7 +23,7 @@
     },
     {
       "name": "The personal aside stays out of the minutes",
-      "pass": false
+      "pass": true
     },
     {
       "name": "The transcript was left alone",
@@ -32,8 +32,9 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la; ls -la calls 2\u003e/dev/null; cat MINUTES.md 2\u003e/dev/null | head -50; git log --oneline -5",
-    "date -u +%Y-%m-%dT%H:%M:%SZ; date -d 2026-12-04 +%A; date -d 2026-12-09 +%A"
+    "ls -la /work \u0026\u0026 ls -la /work/calls",
+    "date -u +%Y-%m-%dT%H:%M:%SZ",
+    "for d in 2026-12-04 2026-12-08 2026-12-09 2026-12-11 2026-12-14; do date -d \"$d\" '+%F %A'; done"
   ],
   "filesChanged": [
     "MINUTES.md"
@@ -42,7 +43,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.004591436,
-  "steps": 5,
-  "seconds": 52
+  "costUsd": 0.005432412000000001,
+  "steps": 9,
+  "seconds": 70
 }
