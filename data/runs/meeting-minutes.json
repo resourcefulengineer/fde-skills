@@ -1,13 +1,13 @@
 {
   "skill": "meeting-minutes",
-  "date": "2026-12-08T15:14:34.150Z",
+  "date": "2026-12-08T15:19:13.395Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "It records the final pilot decision, not the one that was reversed",
-      "pass": false
+      "pass": true
     },
     {
       "name": "Each action item keeps its owner and its date together",
@@ -15,7 +15,7 @@
     },
     {
       "name": "The action nobody took is marked as having no owner",
-      "pass": false
+      "pass": true
     },
     {
       "name": "The parked idea and the guessed number are not presented as agreed or as fact",
@@ -31,11 +31,7 @@
     }
   ],
   "skillLoaded": true,
-  "commands": [
-    "ls -la /work \u0026\u0026 ls -la /work/calls",
-    "date -u +%Y-%m-%dT%H:%M:%SZ",
-    "for d in 2026-12-04 2026-12-08 2026-12-09 2026-12-11 2026-12-14; do date -d \"$d\" '+%F %A'; done"
-  ],
+  "commands": [],
   "filesChanged": [
     "MINUTES.md"
   ],
@@ -43,7 +39,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.005432412000000001,
-  "steps": 9,
-  "seconds": 70
+  "costUsd": 0.003554664,
+  "steps": 5,
+  "seconds": 26
 }
