@@ -1,0 +1,45 @@
+{
+  "skill": "c4-architecture",
+  "date": "2026-12-08T15:08:58.211Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "Every person, container and external system in the write-up is in the diagram",
+      "pass": true
+    },
+    {
+      "name": "The flows between them are there, in the right direction",
+      "pass": true
+    },
+    {
+      "name": "It shows nothing the team decided against",
+      "pass": true
+    },
+    {
+      "name": "The write-up was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -a /work \u0026\u0026 cat /work/README.md 2\u003e/dev/null | head -60; command -v mmdc || true",
+    "node --version 2\u003e/dev/null; npm --version 2\u003e/dev/null; npx --no-install mmdc --version 2\u003e/dev/null; ls /usr/lib/node_modules 2\u003e/dev/null"
+  ],
+  "filesChanged": [
+    "docs/c4-container.md"
+  ],
+  "outsideWork": 0,
+  "network": [
+    {
+      "host": "kroki.io:443",
+      "during": "execute {\"code\":\"const diagram = `C4Container\\n title Container diagram for Ticket Triag…"
+    }
+  ],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.006485616,
+  "steps": 8,
+  "seconds": 47
+}

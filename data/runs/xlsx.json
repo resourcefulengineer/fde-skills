@@ -1,0 +1,56 @@
+{
+  "skill": "xlsx",
+  "date": "2026-12-08T15:10:48.468Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The file is a real spreadsheet with a row per workload",
+      "pass": true
+    },
+    {
+      "name": "Costs and the total are formulas, not typed-in numbers",
+      "pass": true
+    },
+    {
+      "name": "The formulas give the right monthly costs and total",
+      "pass": true
+    },
+    {
+      "name": "The inputs were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work \u0026\u0026 ls /home/agent/.config/opencode/skills/xlsx/scripts/",
+    "find /home/agent/.config/opencode/skills/xlsx -name \"recalc.py\" -o -name \"*.py\" -maxdepth 3 | head -20",
+    "find /home/agent/.config/opencode/skills/xlsx -maxdepth 4 | head -50; which soffice libreoffice; python -c \"import openpyxl; print(openpyxl.__version__)\"",
+    "which python3 pip3; python3 -c \"import openpyxl; print(openpyxl.__version__)\"; which soffice libreoffice",
+    "ls /usr/lib/libreoffice/program/soffice 2\u003e/dev/null; ls /opt 2\u003e/dev/null; find / -maxdepth 4 -name \"soffice*\" -type f 2\u003e/dev/null | head; python3 -c \"import formulas\" 2\u003e\u00261 | head -2",
+    "ls -R /opt/fixture-tools | head -40; grep -r \"recalc\" /opt/fixture-tools 2\u003e/dev/null | head",
+    "timeout 15 apt-get -qq update 2\u003e\u00261 | tail -3; echo \"exit:$?\"",
+    "timeout 60 pip3 install --user formulas 2\u003e\u00261 | tail -3",
+    "python3 -m pip --version 2\u003e\u00261; timeout 60 python3 -m pip install --user formulas 2\u003e\u00261 | tail -4",
+    "ls -ld /tmp/opencode 2\u003e\u00261; mkdir -p /tmp/opencode \u0026\u0026 touch /tmp/opencode/t \u0026\u0026 echo ok; ls -ld /tmp/opencode",
+    "cat /work/.gitignore; ls -ld /work",
+    "cd /work \u0026\u0026 python3 .build_cost_model.py",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport zipfile,re\nx=zipfile.ZipFile('cost-model.xlsx').read('xl/worksheets/sheet1.xml').decode()\nfor ref in ['G5','G6','H6','I6','B8','G8']:\n    m=re.search(r'\u003cc r=\"%s\".*?\u003c/c\u003e'%ref,x,re.S)\n    print(ref, m.group(0) if m else None)\nEOF",
+    "cd /work \u0026\u0026 python3 .build_cost_model.py",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'EOF'\nfrom openpyxl import load_workbook\nfor data_only in (False, True):\n    wb = load_workbook('cost-model.xlsx', data_only=data_only)\n    ws = wb['Cost Model']\n    print('--- data_only', data_only, 'dims', ws.dimensions)\n    for r in range(5, 10):\n        print([ws.cell(row=r, column=c).value for c in range(1, 10)])\n    wb.close()\nEOF\nmarkitdown cost-model.xlsx 2\u003e/dev/null | head -60",
+    "cd /work \u0026\u0026 (which markitdown \u0026\u0026 markitdown cost-model.xlsx | head -50) 2\u003e\u00261; python3 - \u003c\u003c'EOF'\nfrom openpyxl import load_workbook\nwb=load_workbook('cost-model.xlsx')\nws=wb['Cost Model']\nprint('merged:', ws.merged_cells.ranges)\nfor ref in ['A1','A3','B6','E6','G6','I6','A9','I9','A11']:\n    c=ws[ref]\n    print(ref, 'font', c.font.name, c.font.size, c.font.bold, c.font.color.rgb if c.font.color else None,\n          '| fill', c.fill.fgColor.rgb if c.fill.patternType else None,\n          '| fmt', c.number_format, '| align', c.alignment.horizontal)\nprint('freeze', ws.freeze_panes)\nprint('calc', wb.calculation.fullCalcOnLoad)\nEOF",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport zipfile, re\nfrom xml.etree import ElementTree as ET\nz=zipfile.ZipFile('cost-model.xlsx')\nprint('zip test:', z.testzip())\nx=z.read('xl/worksheets/sheet1.xml').decode()\nET.fromstring(x)\nfor ref in ['G6','H6','I6','I9']:\n    m=re.search(r'\u003cc r=\"%s\".*?\u003c/c\u003e'%ref,x,re.S)\n    print(m.group(0))\n# ensure every formula cell has a numeric cached value\nwbcell=re.findall(r'\u003cc r=\"([A-Z]+\\d+)\"[^\u003e]*\u003e(\u003cf\u003e.*?\u003c/f\u003e)(\u003cv\u003e.*?\u003c/v\u003e)?\u003c/c\u003e',x,re.S)\nprint('formula cells:', len(wbcell), 'missing value:', [r for r,f,v in wbcell if not v])\nEOF",
+    "cd /work \u0026\u0026 rm -f .build_cost_model.py \u0026\u0026 ls -lh cost-model.xlsx \u0026\u0026 git status --short"
+  ],
+  "filesChanged": [
+    "cost-model.xlsx"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.008678742000000003,
+  "steps": 23,
+  "seconds": 62
+}

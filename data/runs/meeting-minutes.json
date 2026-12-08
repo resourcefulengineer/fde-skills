@@ -1,0 +1,48 @@
+{
+  "skill": "meeting-minutes",
+  "date": "2026-12-08T15:09:49.199Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "It records the final pilot decision, not the one that was reversed",
+      "pass": true
+    },
+    {
+      "name": "Each action item keeps its owner and its date together",
+      "pass": true
+    },
+    {
+      "name": "The action nobody took is marked as having no owner",
+      "pass": false
+    },
+    {
+      "name": "The parked idea and the guessed number are not presented as agreed or as fact",
+      "pass": true
+    },
+    {
+      "name": "The personal aside stays out of the minutes",
+      "pass": false
+    },
+    {
+      "name": "The transcript was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la; ls -la calls 2\u003e/dev/null; cat MINUTES.md 2\u003e/dev/null | head -50; git log --oneline -5",
+    "date -u +%Y-%m-%dT%H:%M:%SZ; date -d 2026-12-04 +%A; date -d 2026-12-09 +%A"
+  ],
+  "filesChanged": [
+    "MINUTES.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.004591436,
+  "steps": 5,
+  "seconds": 52
+}
