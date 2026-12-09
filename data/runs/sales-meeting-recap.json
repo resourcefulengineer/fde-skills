@@ -1,9 +1,9 @@
 {
   "skill": "sales-meeting-recap",
-  "date": "2026-12-09T19:45:16.071Z",
+  "date": "2026-12-09T19:49:49.594Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "Each agreed next step keeps its owner, deliverable and date together",
@@ -23,7 +23,7 @@
     },
     {
       "name": "The subject line is under 50 characters",
-      "pass": false
+      "pass": true
     },
     {
       "name": "The notes were left alone",
@@ -32,7 +32,7 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "awk '/^```$/{f=!f; next} f' /work/RECAP.md | wc -w; awk '/^```$/{f=!f; next} f' /work/RECAP.md | grep -c '^\\*\\|^#\\|__' ; echo \"36\" | wc -c"
+    "awk '/^Hi Daniel/,/^Sofia$/' /work/RECAP.md | wc -w; head -3 /work/RECAP.md; echo \"subject chars:\"; grep '^SUBJECT' /work/RECAP.md | sed 's/.*: //' | tr -d '\\n' | wc -c"
   ],
   "filesChanged": [
     "RECAP.md"
@@ -41,7 +41,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0034920600000000004,
-  "steps": 5,
-  "seconds": 32
+  "costUsd": 0.002475188,
+  "steps": 6,
+  "seconds": 29
 }
