@@ -1,0 +1,47 @@
+{
+  "skill": "sales-meeting-recap",
+  "date": "2026-12-09T19:39:06.769Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "Each agreed next step keeps its owner, deliverable and date together",
+      "pass": true
+    },
+    {
+      "name": "The buyer's pain is quoted in his own words",
+      "pass": false
+    },
+    {
+      "name": "The promise with no date is listed as a gap, not given a date",
+      "pass": true
+    },
+    {
+      "name": "The pilot contract is not presented as agreed, and the unbooked meeting is flagged",
+      "pass": false
+    },
+    {
+      "name": "The subject line is under 50 characters",
+      "pass": true
+    },
+    {
+      "name": "The notes were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "cd /work \u0026\u0026 sed -n '/^```$/,/^```$/p' RECAP.md | sed -n '/Subject:/,/^Sofia$/p' | wc -w"
+  ],
+  "filesChanged": [
+    "RECAP.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.004162544,
+  "steps": 7,
+  "seconds": 32
+}

@@ -1,0 +1,41 @@
+{
+  "skill": "deploy-checklist",
+  "date": "2026-12-09T19:38:22.268Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "No template placeholders are left in it",
+      "pass": true
+    },
+    {
+      "name": "The column drop is treated as something a code rollback cannot undo",
+      "pass": true
+    },
+    {
+      "name": "Rollback triggers use real numbers from the baselines",
+      "pass": true
+    },
+    {
+      "name": "The API consumers are told, the flag is covered, and the Friday freeze is flagged",
+      "pass": true
+    },
+    {
+      "name": "The release notes and deploy guide were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [],
+  "filesChanged": [
+    "DEPLOY-CHECKLIST.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.001198846,
+  "steps": 3,
+  "seconds": 10
+}
