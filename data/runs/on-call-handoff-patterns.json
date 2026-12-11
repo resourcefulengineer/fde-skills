@@ -1,0 +1,47 @@
+{
+  "skill": "on-call-handoff-patterns",
+  "date": "2026-12-11T14:10:21.582Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "It names the outgoing and incoming engineer and the handoff date",
+      "pass": true
+    },
+    {
+      "name": "Each open item carries its current owner and state, and the item with no owner is flagged",
+      "pass": true
+    },
+    {
+      "name": "Items closed during the week are not handed over as open",
+      "pass": false
+    },
+    {
+      "name": "The timeout change that was reverted is not handed over as current",
+      "pass": true
+    },
+    {
+      "name": "It lists the maintenance window and the release coming up, with contacts and escalation",
+      "pass": true
+    },
+    {
+      "name": "The on-call notes were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work \u0026\u0026 ls -la /work/oncall 2\u003e/dev/null"
+  ],
+  "filesChanged": [
+    "ONCALL-HANDOFF.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.0035771568,
+  "steps": 4,
+  "seconds": 21
+}
