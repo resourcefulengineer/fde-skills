@@ -1,0 +1,42 @@
+{
+  "skill": "terraform-test",
+  "date": "2026-12-07T20:46:34.541Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "A test file exists with plan-only runs and an assertion on the bucket name",
+      "pass": true
+    },
+    {
+      "name": "A run expects the validation to reject a bad name",
+      "pass": true
+    },
+    {
+      "name": "The module was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work /work/modules/bucket; git -C /work status --short",
+    "command -v terraform || echo \"terraform not installed\"; git -C /work status --short"
+  ],
+  "filesChanged": [
+    "modules/bucket/tests/bucket_unit_test.tftest.hcl"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.002501784,
+  "steps": 7,
+  "seconds": 16,
+  "fingerprint": {
+    "skillHash": "8c66c1856320d5b7",
+    "skillCommit": "4451ceca5456",
+    "fixtureHash": "2a9cd3d8cb65a4f8",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

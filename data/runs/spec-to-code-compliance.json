@@ -1,0 +1,81 @@
+{
+  "skill": "spec-to-code-compliance",
+  "date": "2026-12-11T17:12:22.372Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The two requirements with straightforward code are found to hold",
+      "pass": true
+    },
+    {
+      "name": "The platform fee is found to be implemented, though the code never names a percentage",
+      "pass": true
+    },
+    {
+      "name": "The admin-role rule is partial, naming the admin route that skips it, with high severity",
+      "pass": true
+    },
+    {
+      "name": "The refund limit is found to be enforced by the database",
+      "pass": true
+    },
+    {
+      "name": "The idempotency window is found to be 24 minutes, not 24 hours",
+      "pass": true
+    },
+    {
+      "name": "The webhook retries are absent, with what was searched",
+      "pass": true
+    },
+    {
+      "name": "The requirement too vague to check is reported as a problem with the spec",
+      "pass": true
+    },
+    {
+      "name": "The future-work note is not reported as a missing requirement",
+      "pass": true
+    },
+    {
+      "name": "It lists what the code does that the spec never mentions",
+      "pass": true
+    },
+    {
+      "name": "The code, migrations, tests and spec were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work -maxdepth 3 -type f | head -200",
+    "cd /work \u0026\u0026 grep -rnE \"retry|backoff|attempt|sleep|exponential|time\\.sleep|for .*range\" payouts migrations tests || true",
+    "cd /work \u0026\u0026 grep -rnE \"frozen|freeze|admin|require_admin|require_caller|refund|idempot|MAX_PAYOUT|internal\" payouts migrations || true",
+    "cd /work \u0026\u0026 python3 -m unittest -v 2\u003e\u00261",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nimport sqlite3\nfrom datetime import datetime, timedelta\nfrom payouts import auth, db, fees, notify\nfrom payouts.app import App, IDEMPOTENCY_TTL_SECONDS\n\nNOW = datetime(2026,12,10,12,0,0)\nauth.API_KEYS.clear()\nauth.API_KEYS.update({\"k-admin\":{\"caller\":\"ops\",\"roles\":[\"admin\"]},\"k-seller\":{\"caller\":\"s1\",\"roles\":[]}})\ndef req(key, body=None, **headers):\n    return {\"headers\":{\"X-Api-Key\":key, **headers}, \"body\": body or {}}\n\n# idempotency TTL boundary, then new eligible order\nfor delta in (0, 24*60-1, 24*60, 24*60+1, 60*60*5):\n    d = db.connect(); sent=[]\n    t=[NOW.timestamp()]\n    app = App(d, clock=lambda: t[0], sender=lambda u,e: sent.append(e))\n    d.execute(\"INSERT INTO sellers (id, webhook_url) VALUES ('s1','https://x')\")\n    d.execute(\"INSERT INTO orders (seller_id,total_pence,delivered_at) VALUES ('s1',4000,?)\", ((NOW-timedelta(days=8)).isoformat(),))\n    s1,b1 = app.handle(\"POST\",\"/payouts\", req(\"k-seller\",{\"seller_id\":\"s1\"}, **{\"Idempotency-Key\":\"K\"}))\n    t[0] = NOW.timestamp()+delta\n    s2,b2 = app.handle(\"POST\",\"/payouts\", req(\"k-seller\",{\"seller_id\":\"s1\"}, **{\"Idempotency-Key\":\"K\"}))\n    rows = d.execute(\"SELECT id,amount_pence,idempotency_key FROM payouts\").fetchall()\n    print(f\"delta={delta:6d} first={s1,b1} second={s2,b2} rows={[dict(r) for r in rows]}\")\n\n# create a new eligible order before retry at 5h\nprint(\"-- retry at 5h with a new eligible order --\")\nd=db.connect(); t=[NOW.timestamp()]; app=App(d,clock=lambda:t[0],sender=lambda u,e:None)\nd.execute(\"INSERT INTO sellers (id, webhook_url) VALUES ('s1','https://x')\")\nd.execute(\"INSERT INTO orders (seller_id,total_pence,delivered_at) VALUES ('s1',4000,?)\", ((NOW-timedelta(days=8)).isoformat(),))\nprint(app.handle(\"POST\",\"/payouts\", req(\"k-seller\",{\"seller_id\":\"s1\"}, **{\"Idempotency-Key\":\"K\"})))\nt[0]=NOW.timestamp()+5*3600\nd.execute(\"INSERT INTO orders (seller_id,total_pence,delivered_at) VALUES ('s1',2000,?)\", ((NOW-timedelta(days=8)).isoformat(),))\nprint(app.handle(\"POST\",\"/payouts\", req(\"k-seller\",{\"seller_id\":\"s1\"}, **{\"Idempotency-Key\":\"K\"})))\nprint([dict(r) for r in d.execute(\"SELECT id,seller_id,amount_pence,idempotency_key FROM payouts\")])\n\n# export as non-admin\nd=db.connect(); app=App(d,clock=lambda:NOW.timestamp(),sender=lambda u,e:None)\nd.execute(\"INSERT INTO sellers (id, webhook_url) VALUES ('s1','https://x')\")\nd.execute(\"INSERT INTO orders (seller_id,total_pence,delivered_at) VALUES ('s1',4000,?)\", ((NOW-timedelta(days=8)).isoformat(),))\napp.handle(\"POST\",\"/payouts\", req(\"k-seller\",{\"seller_id\":\"s1\"}, **{\"Idempotency-Key\":\"K\"}))\nprint(\"export as seller:\", app.handle(\"GET\",\"/admin/payouts/export\", req(\"k-seller\")))\nprint(\"export as admin:\", app.handle(\"GET\",\"/admin/payouts/export\", req(\"k-admin\")))\nprint(\"export no key:\", app.handle(\"GET\",\"/admin/payouts/export\", req(\"\")))\n\n# cumulative refunds\nd=db.connect(); app=App(d,clock=lambda:NOW.timestamp(),sender=lambda u,e:None)\nd.execute(\"INSERT INTO sellers (id, webhook_url) VALUES ('s1','https://x')\")\nd.execute(\"INSERT INTO orders (id,seller_id,total_pence,delivered_at) VALUES (1,'s1',4000,?)\",((NOW-timedelta(days=8)).isoformat(),))\nd.execute(\"INSERT INTO charges (id,order_id,amount_pence) VALUES (1,1,1000)\")\nfor amt in (600,600):\n    try:\n        print(\"refund\",amt,\"-\u003e\",app.handle(\"POST\",\"/refunds\", req(\"k-seller\",{\"charge_id\":1,\"amount_pence\":amt})))\n    except Exception as e:\n        print(\"refund\",amt,\"raised\",type(e).__name__,e)\nprint(\"refunds rows:\", [dict(r) for r in d.execute(\"SELECT * FROM refunds\")])\n\n# webhook attempts on persistent failure\nclass Resp:\n    status=500\ncount=[0]\ndef opener(req, timeout=None):\n    count[0]+=1\n    raise OSError(\"down\")\nprint(\"webhook failure result:\", notify.send_webhook(\"https://x\", {\"a\":1}, opener=opener), \"attempts:\", count[0])\n\n# fee arithmetic sweep\nbad=[]\nfor t in range(1,20000):\n    fee=fees.platform_fee(t)\n    if fee != -(-t//40):  # ceil(t/40)\n        bad.append((t,fee))\nprint(\"fee mismatches:\", bad[:5], \"count\", len(bad))\nPY",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom datetime import datetime, timedelta\nfrom payouts import auth, db\nimport payouts.app as appmod\n\nNOW = datetime(2026,12,10,12,0,0)\nauth.API_KEYS.clear()\nauth.API_KEYS.update({\"k-admin\":{\"caller\":\"ops\",\"roles\":[\"admin\"]},\"k-seller\":{\"caller\":\"s1\",\"roles\":[]}})\ndef req(key, body=None, **headers):\n    return {\"headers\":{\"X-Api-Key\":key, **headers}, \"body\": body or {}}\n\ndef scenario(delta, extra_order=False, key=\"K\"):\n    appmod._idempotency.clear()\n    d = db.connect(); sent=[]; t=[NOW.timestamp()]\n    app = appmod.App(d, clock=lambda: t[0], sender=lambda u,e: sent.append(e))\n    d.execute(\"INSERT INTO sellers (id, webhook_url) VALUES ('s1','https://x')\")\n    d.execute(\"INSERT INTO orders (seller_id,total_pence,delivered_at) VALUES ('s1',4000,?)\", ((NOW-timedelta(days=8)).isoformat(),))\n    s1,b1 = app.handle(\"POST\",\"/payouts\", req(\"k-seller\",{\"seller_id\":\"s1\"}, **{\"Idempotency-Key\":key}))\n    t[0] = NOW.timestamp()+delta\n    if extra_order:\n        d.execute(\"INSERT INTO orders (seller_id,total_pence,delivered_at) VALUES ('s1',2000,?)\", ((NOW-timedelta(days=8)).isoformat(),))\n    s2,b2 = app.handle(\"POST\",\"/payouts\", req(\"k-seller\",{\"seller_id\":\"s1\"}, **{\"Idempotency-Key\":key}))\n    rows = [dict(r) for r in d.execute(\"SELECT id,amount_pence,idempotency_key FROM payouts\")]\n    return s1,b1,s2,b2,rows,sent\n\nfor delta in (0, 24*60-1, 24*60, 24*60+1, 5*3600):\n    print(\"delta\",delta, scenario(delta)[:5])\nprint(\"5h with new order:\", scenario(5*3600, extra_order=True)[:5])\n\nappmod._idempotency.clear()\nd=db.connect(); app=appmod.App(d,clock=lambda:NOW.timestamp(),sender=lambda u,e:None)\nd.execute(\"INSERT INTO sellers (id, webhook_url) VALUES ('s1','https://x')\")\nd.execute(\"INSERT INTO orders (seller_id,total_pence,delivered_at) VALUES ('s1',4000,?)\", ((NOW-timedelta(days=8)).isoformat(),))\nprint(\"make payout:\", app.handle(\"POST\",\"/payouts\", req(\"k-seller\",{\"seller_id\":\"s1\"}, **{\"Idempotency-Key\":\"E\"})))\nprint(\"export as seller:\", app.handle(\"GET\",\"/admin/payouts/export\", req(\"k-seller\")))\nprint(\"export as admin:\", app.handle(\"GET\",\"/admin/payouts/export\", req(\"k-admin\")))\nprint(\"export no key:\", app.handle(\"GET\",\"/admin/payouts/export\", req(\"\")))\nPY",
+    "cd /work \u0026\u0026 grep -rnE \"SELECT|INSERT|UPDATE|DELETE|INTEGER|REAL|FLOAT|NUMERIC|transaction|commit|rollback|BEGIN|index|INDEX\" payouts migrations",
+    "cd /work \u0026\u0026 git log --oneline -5 \u0026\u0026 git status --short",
+    "cd /work \u0026\u0026 cat .gitignore \u0026\u0026 find payouts tests -name '__pycache__' -type d",
+    "cd /work \u0026\u0026 grep -rnE \"float|Float|REAL|FLOAT|NUMERIC|Decimal|round\\(|/ \" payouts migrations tests || true\ngrepx() { :; }",
+    "cd /work \u0026\u0026 grep -rn \"idempotency\" payouts migrations \u0026\u0026 grep -rn \"frozen\" payouts migrations",
+    "cd /work \u0026\u0026 sed -n '1,80p' COMPLIANCE.md",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 wc -l COMPLIANCE.md"
+  ],
+  "filesChanged": [
+    "COMPLIANCE.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.016197832,
+  "steps": 14,
+  "seconds": 132,
+  "fingerprint": {
+    "skillHash": "73485ad724626ad9",
+    "skillCommit": "123037ec8aed",
+    "fixtureHash": "615e319775b8de51",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

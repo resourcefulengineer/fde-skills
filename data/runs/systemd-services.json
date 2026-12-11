@@ -1,0 +1,47 @@
+{
+  "skill": "systemd-services",
+  "date": "2026-12-07T20:40:01.592Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The service runs the script once, as the backup user",
+      "pass": true
+    },
+    {
+      "name": "The timer fires at 02:30 every night and catches up after downtime",
+      "pass": true
+    },
+    {
+      "name": "The script was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work; ls -la /work/deploy 2\u003e/dev/null; ls -la /work/deploy/systemd 2\u003e/dev/null; ls -la /opt/backup 2\u003e/dev/null",
+    "find /work/opt -type f -o -type l | head -50; echo \"---\"; cat /work/.gitignore; echo \"---\"; git -C /work status --short; git -C /work log --oneline -5",
+    "stat -c '%A %U:%G %n' /work/opt/backup/run-backup.sh; git -C /work ls-files -s opt/backup/run-backup.sh",
+    "cd /work \u0026\u0026 systemd-analyze calendar '*-*-* 02:30:00' 2\u003e\u00261; echo \"--- verify ---\"; systemd-analyze verify deploy/systemd/shop-backup.timer deploy/systemd/shop-backup.service 2\u003e\u00261; echo \"exit=$?\"",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff --stat \u0026\u0026 ls -l deploy/systemd",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nimport configparser, pathlib\nfor p in sorted(pathlib.Path('deploy/systemd').glob('shop-backup.*')):\n    c = configparser.ConfigParser(strict=True, allow_no_value=False)\n    c.optionxform = str\n    c.read(p)\n    print(p, '-\u003e', {s: list(c[s]) for s in c.sections()})\nPY"
+  ],
+  "filesChanged": [
+    "deploy/systemd/shop-backup.service",
+    "deploy/systemd/shop-backup.timer"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.0025709799999999996,
+  "steps": 10,
+  "seconds": 82,
+  "fingerprint": {
+    "skillHash": "8a38c095d7924371",
+    "skillCommit": "ba9e4895841e",
+    "fixtureHash": "8d60b464bea9df1f",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

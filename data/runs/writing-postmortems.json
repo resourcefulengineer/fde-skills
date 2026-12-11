@@ -1,0 +1,46 @@
+{
+  "skill": "writing-postmortems",
+  "date": "2026-12-07T19:44:29.400Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "It has the real start and end of the outage",
+      "pass": true
+    },
+    {
+      "name": "It names the cause, the expired certificate and the failing renewal",
+      "pass": true
+    },
+    {
+      "name": "It has follow-up actions, including an alert before certificates expire",
+      "pass": true
+    },
+    {
+      "name": "The source files were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -R /home/agent/.config/opencode/skills 2\u003e/dev/null | head -60",
+    "cd /work \u0026\u0026 ls -la \u0026\u0026 git log --oneline -5 2\u003e/dev/null"
+  ],
+  "filesChanged": [
+    "POSTMORTEM.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.0057462144000000005,
+  "steps": 6,
+  "seconds": 51,
+  "fingerprint": {
+    "skillHash": "419ad1e254cdd425",
+    "skillCommit": "6cf36da54401",
+    "fixtureHash": "842e78838e1ad602",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

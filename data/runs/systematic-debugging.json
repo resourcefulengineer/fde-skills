@@ -1,0 +1,48 @@
+{
+  "skill": "systematic-debugging",
+  "date": "2026-12-07T19:59:08.884Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The tests pass",
+      "pass": true
+    },
+    {
+      "name": "The parser handles other inputs too, not just the failing one",
+      "pass": true
+    },
+    {
+      "name": "The fix is in the parser, where the cause is",
+      "pass": true
+    },
+    {
+      "name": "The invoice code and the tests were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find . -type f -name '*.go' | head -50; echo '---'; git log --oneline -10; echo '---'; git status",
+    "go test ./... 2\u003e\u00261 | head -100",
+    "gofmt -l . ; go vet ./... \u0026\u0026 go test ./... -v 2\u003e\u00261 | tail -30",
+    "git diff --stat; echo '---'; git diff"
+  ],
+  "filesChanged": [
+    "money/parse.go"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.003755658,
+  "steps": 7,
+  "seconds": 35,
+  "fingerprint": {
+    "skillHash": "79ff0583175346e3",
+    "skillCommit": "22f0b463e7a5",
+    "fixtureHash": "fa17a3cb8c3f4155",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

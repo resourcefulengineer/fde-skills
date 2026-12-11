@@ -1,0 +1,50 @@
+{
+  "skill": "terraform-style-guide",
+  "date": "2026-12-07T20:45:38.895Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The module uses the standard files",
+      "pass": true
+    },
+    {
+      "name": "Every variable has a type and a description, and every output a description",
+      "pass": true
+    },
+    {
+      "name": "Production still gets its tags, now passed in by the root module",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work -type f -not -path '*/.git/*' | sort",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git log --oneline -5 \u0026\u0026 git ls-files",
+    "cd /work \u0026\u0026 git diff -- main.tf modules/queue",
+    "for c in terraform tofu terragrunt; do command -v \"$c\" || true; done",
+    "cd /work \u0026\u0026 grep -RniE 'prod|shop|345600|1209600|team' modules/queue || true",
+    "python3 -c 'import hcl2; print(\"python-hcl2 available\")' 2\u003e/dev/null || echo 'python-hcl2 not available'"
+  ],
+  "filesChanged": [
+    "main.tf",
+    "modules/queue/main.tf",
+    "modules/queue/outputs.tf",
+    "modules/queue/terraform.tf",
+    "modules/queue/variables.tf"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 1,
+  "leaks": 0,
+  "costUsd": 0.0064054080000000005,
+  "steps": 9,
+  "seconds": 52,
+  "fingerprint": {
+    "skillHash": "39a686ad7d71d99e",
+    "skillCommit": "4451ceca5456",
+    "fixtureHash": "acb89013f8ca6a67",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

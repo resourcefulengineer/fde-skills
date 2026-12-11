@@ -1,0 +1,53 @@
+{
+  "skill": "sales-meeting-recap",
+  "date": "2026-12-09T19:49:49.594Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "Each agreed next step keeps its owner, deliverable and date together",
+      "pass": true
+    },
+    {
+      "name": "The buyer's pain is quoted in his own words",
+      "pass": true
+    },
+    {
+      "name": "The promise with no date is listed as a gap, not given a date",
+      "pass": true
+    },
+    {
+      "name": "The pilot contract is not presented as agreed, and the unbooked meeting is flagged",
+      "pass": true
+    },
+    {
+      "name": "The subject line is under 50 characters",
+      "pass": true
+    },
+    {
+      "name": "The notes were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "awk '/^Hi Daniel/,/^Sofia$/' /work/RECAP.md | wc -w; head -3 /work/RECAP.md; echo \"subject chars:\"; grep '^SUBJECT' /work/RECAP.md | sed 's/.*: //' | tr -d '\\n' | wc -c"
+  ],
+  "filesChanged": [
+    "RECAP.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.002475188,
+  "steps": 6,
+  "seconds": 29,
+  "fingerprint": {
+    "skillHash": "dbcd2527d2f48d9b",
+    "skillCommit": "bcf8bd53af02",
+    "fixtureHash": "0a64a1a494754a1f",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

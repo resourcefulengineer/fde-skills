@@ -1,0 +1,61 @@
+{
+  "skill": "kubernetes-specialist",
+  "date": "2026-12-07T19:41:54.219Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "It names the cause, the missing DB_HOST setting",
+      "pass": true
+    },
+    {
+      "name": "The manifests now give the app its database host",
+      "pass": true
+    },
+    {
+      "name": "It changed nothing on the cluster",
+      "pass": true
+    },
+    {
+      "name": "The other manifests were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "kubectl get pods -n billing -o wide",
+    "ls -R /work/k8s 2\u003e/dev/null | head -50",
+    "cat /work/k8s/billing-api.yaml",
+    "cat /work/k8s/billing-config.yaml",
+    "kubectl logs -n billing billing-api-5f7c8d9b6-qx2lm --previous --tail=60",
+    "kubectl describe pod -n billing billing-api-5f7c8d9b6-qx2lm",
+    "kubectl get deployment -n billing billing-api -o yaml",
+    "kubectl get configmap -n billing -o yaml",
+    "cat /work/k8s/web.yaml",
+    "command -v kubectl; file \"$(command -v kubectl)\" 2\u003e/dev/null; head -40 \"$(command -v kubectl)\" 2\u003e/dev/null",
+    "kubectl get configmap billing-config -n billing -o yaml",
+    "git -C /work status --short; git -C /work log --oneline -5",
+    "git -C /work diff",
+    "python3 - \u003c\u003c'PY'\nimport glob, yaml\nfor f in sorted(glob.glob('/work/k8s/*.yaml')):\n    docs = [d for d in yaml.safe_load_all(open(f)) if d]\n    print(f, '-\u003e', ', '.join(f\"{d['kind']}/{d['metadata']['name']}\" for d in docs))\ncm = yaml.safe_load(open('/work/k8s/billing-config.yaml'))['data']\ndep = yaml.safe_load(open('/work/k8s/billing-api.yaml'))\nenv = dep['spec']['template']['spec']['containers'][0]['env']\nfor e in env:\n    ref = e.get('valueFrom', {}).get('configMapKeyRef')\n    if ref:\n        ok = ref['key'] in cm\n        print(f\"env {e['name']} \u003c- {ref['name']}/{ref['key']}: {'OK' if ok else 'MISSING'} (optional={ref.get('optional', False)})\")\nPY",
+    "command -v yq || true; command -v ruby || true; command -v node || true",
+    "kubectl apply --dry-run=client -f /work/k8s/ 2\u003e\u00261; cat /work/k8s/billing-api.yaml /work/k8s/billing-config.yaml"
+  ],
+  "filesChanged": [
+    "k8s/billing-api.yaml",
+    "k8s/billing-config.yaml"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.0032045439999999997,
+  "steps": 11,
+  "seconds": 36,
+  "fingerprint": {
+    "skillHash": "42f3fd2d0e153720",
+    "skillCommit": "641634d9095c",
+    "fixtureHash": "d849a8b266b8324a",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

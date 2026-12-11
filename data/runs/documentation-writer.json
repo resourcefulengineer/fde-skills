@@ -1,0 +1,60 @@
+{
+  "skill": "documentation-writer",
+  "date": "2026-12-11T17:02:18.567Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The commands and flags are the ones the current version takes",
+      "pass": true
+    },
+    {
+      "name": "It states the naming rule and that the region is permanent, and leaves out the support-only flag",
+      "pass": true
+    },
+    {
+      "name": "It shows how to confirm the workspace is ready",
+      "pass": true
+    },
+    {
+      "name": "It follows the house style for words and commands",
+      "pass": true
+    },
+    {
+      "name": "It leaves deleting and billing to their own pages and links to them",
+      "pass": true
+    },
+    {
+      "name": "It is a how-to in steps, written in its own words",
+      "pass": true
+    },
+    {
+      "name": "The code, README, changelog and other docs were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work/docs /work/smctl -type f | head -200",
+    "git status --short \u0026\u0026 git diff --stat",
+    "grep -n -i tenant docs/how-to/create-a-workspace.md || true; git status --short",
+    "grep -n '[[:blank:]]$' docs/how-to/create-a-workspace.md || true; for f in ../explanation/workspaces.md ../reference/regions.md delete-a-workspace.md change-billing-details.md; do test -f \"docs/how-to/$f\" \u0026\u0026 echo \"ok $f\" || echo \"MISSING $f\"; done"
+  ],
+  "filesChanged": [
+    "docs/how-to/create-a-workspace.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.011184663,
+  "steps": 13,
+  "seconds": 163,
+  "fingerprint": {
+    "skillHash": "b2de0a266264b7a9",
+    "skillCommit": "caab1f623bb6",
+    "fixtureHash": "2498501f2ad1562d",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

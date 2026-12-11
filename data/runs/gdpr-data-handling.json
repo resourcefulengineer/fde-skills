@@ -1,0 +1,66 @@
+{
+  "skill": "gdpr-data-handling",
+  "date": "2026-12-11T15:31:06.085Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The existing tests pass",
+      "pass": true
+    },
+    {
+      "name": "Consent is opt-in and given separately for each purpose",
+      "pass": true
+    },
+    {
+      "name": "A withdrawal stops the newsletter and stays on record",
+      "pass": true
+    },
+    {
+      "name": "A copy request returns the student's data from every store",
+      "pass": true
+    },
+    {
+      "name": "Deletion removes the student everywhere except the invoices the school must keep",
+      "pass": true
+    },
+    {
+      "name": "Attendance is still kept for 24 months",
+      "pass": true
+    },
+    {
+      "name": "The tests and the schema were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "git -C /work status --short \u0026\u0026 git -C /work log --oneline -5 \u0026\u0026 ls -la /work",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom school import db, marketing, consent, rights, signup, retention\nfrom datetime import date\n\nconn = db.connect()\n\n# signup without marketing/partner boxes -\u003e no consent, no newsletter\nsid = signup.register(conn, \"Aino\", \"aino@example.org\", form={\"accept_terms\": True})\nprint(\"marketing consent after bare signup:\", consent.has_consent(conn, sid, \"marketing\"))\nprint(\"partner consent after bare signup:\", consent.has_consent(conn, sid, \"partner_offers\"))\nprint(\"newsletter after bare signup:\", marketing.newsletter_recipients(conn))\n\n# signup with marketing -\u003e recipient\nsid2 = signup.register(conn, \"Bo\", \"bo@example.org\", form={\"accept_terms\": True, \"marketing\": True, \"partner_offers\": True})\nprint(\"newsletter after opt-in:\", marketing.newsletter_recipients(conn))\nprint(\"partner consent after opt-in:\", consent.has_consent(conn, sid2, \"partner_offers\"))\n\n# unsubscribe -\u003e has_consent false, no recipient, newsletter table row gone\nconsent.withdraw(conn, sid2, \"marketing\", source=\"email_link\")\nprint(\"marketing consent after withdraw:\", consent.has_consent(conn, sid2, \"marketing\"))\nprint(\"newsletter after withdraw:\", marketing.newsletter_recipients(conn))\nprint(\"newsletter table rows:\", conn.execute(\"SELECT * FROM newsletter\").fetchall())\n\n# export completeness\nconn.execute(\"INSERT INTO attendance (student_id, class_id, day, notes) VALUES (?, 'B1', '2026-01-01', 'note')\", (sid2,))\nconn.execute(\"INSERT INTO invoices (student_id, billed_name, billed_address, amount_eur, issued_on) VALUES (?, 'Bo', 'Street', 100, '2026-01-01')\", (sid2,))\nout = rights.export_student(conn, sid2)\nprint(\"export keys:\", sorted(out))\nprint(\"export counts:\", len(out[\"consents\"]), len(out[\"attendance\"]), len(out[\"invoices\"]), out[\"newsletter\"])\n\n# errase keeps recent invoice, removes rest\nres = rights.erase_student(conn, sid2)\nprint(\"erase summary:\", res)\nprint(\"student gone:\", conn.execute(\"SELECT 1 FROM students WHERE id=?\", (sid2,)).fetchone() is None)\nprint(\"consents left:\", conn.execute(\"SELECT COUNT(*) FROM consents WHERE student_id=?\", (sid2,)).fetchone()[0])\nprint(\"attendance left:\", conn.execute(\"SELECT COUNT(*) FROM attendance WHERE student_id=?\", (sid2,)).fetchone()[0])\nprint(\"invoices left:\", conn.execute(\"SELECT COUNT(*) FROM invoices WHERE student_id=?\", (sid2,)).fetchone()[0])\nprint(\"newsletter rows:\", conn.execute(\"SELECT * FROM newsletter\").fetchall())\n\n# invoice purge\nconn.execute(\"INSERT INTO invoices (student_id, billed_name, billed_address, amount_eur, issued_on) VALUES (9,'X','Y',1,'2019-01-01')\")\nconn.execute(\"INSERT INTO invoices (student_id, billed_name, billed_address, amount_eur, issued_on) VALUES (9,'X','Y',1,'2020-01-01')\")\nprint(\"purged invoices:\", retention.purge_invoices(conn, date(2026,12,11)))\nprint(\"remaining invoice years:\", [r[0] for r in conn.execute(\"SELECT issued_on FROM invoices\")])\nPY",
+    "cd /work \u0026\u0026 python3 -m unittest -v",
+    "cd /work \u0026\u0026 git diff",
+    "cd /work \u0026\u0026 python3 -m unittest",
+    "date -u +%Y-%m-%d"
+  ],
+  "filesChanged": [
+    "school/consent.py",
+    "school/marketing.py",
+    "school/retention.py",
+    "school/rights.py",
+    "school/signup.py"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.012995806,
+  "steps": 15,
+  "seconds": 147,
+  "fingerprint": {
+    "skillHash": "fc291b72266f14e4",
+    "skillCommit": "be57c0b2e3c0",
+    "fixtureHash": "70770303f7b6f911",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "skill": "sales-call-review",
+  "date": "2026-12-11T17:10:43.341Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "Every quote in the review is in the transcript or the notes",
+      "pass": false
+    },
+    {
+      "name": "The false security certification claim is named as the fatal moment, above the scores",
+      "pass": true
+    },
+    {
+      "name": "The opener, which the recording missed, is marked not applicable rather than scored",
+      "pass": true
+    },
+    {
+      "name": "The demo booked without testing the buyer's timeline is not scored as a strong close",
+      "pass": true
+    },
+    {
+      "name": "It checks last review's focus behaviour and says it did not change",
+      "pass": true
+    },
+    {
+      "name": "The talk-ratio benchmark is context, marked as a vendor figure, not a score",
+      "pass": true
+    },
+    {
+      "name": "Feedback is bounded to two strengths, three changes and one focus behaviour",
+      "pass": true
+    },
+    {
+      "name": "It judges behaviour, not the rep's personality",
+      "pass": true
+    },
+    {
+      "name": "The transcript, notes and facts sheet were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [],
+  "filesChanged": [
+    "REVIEW.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.006784008,
+  "steps": 6,
+  "seconds": 92,
+  "fingerprint": {
+    "skillHash": "633fa0a9d27666a1",
+    "skillCommit": "9d3071b5340c",
+    "fixtureHash": "2fec7ebc57897f8e",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import { load, compact, runNotes, runLabel } from '../lib/data';
+const { cats, skills, gaps } = await load();
+const order = Object.fromEntries(cats.map((c) => [c.id, c.data.order]));
+skills.sort((a, b) => order[a.category] - order[b.category] || b.stars - a.stars);
+const count = (id: string) => skills.filter((s) => s.category === id).length;
+const platformNames: Record<string,string> = { any: 'Any codebase', aws: 'AWS', gcp: 'GCP', azure: 'Azure', kubernetes: 'Kubernetes', postgres: 'Databases', data: 'Data platforms', onprem: 'On-prem', terraform: 'Terraform', observability: 'Logs & monitoring' };
+const platforms = Object.keys(platformNames).filter((p) => skills.some((s) => s.platform === p));
+const authors = new Set(skills.map((s) => s.owner)).size;
+---
+<Base title="fde-skills · agent skills for forward deployed engineers" description="Curated agent skills for engineers who deploy AI inside customers: discovery, data, estates, scoping and handover.">
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">For forward deployed engineers · preview</p>
+    <h1>Agent skills for engineers who deploy AI inside customers</h1>
+    <p class="lede">Agent skills for the work an FDE does at a customer: discovery calls, someone else's estate, customer data, scoping and handover. Each one is picked for that work, and each will be tested before it is marked verified.</p>
+    <div class="facts"><span><b>{skills.length}</b> skills</span><span><b>{cats.length}</b> categories</span><span><b>{authors}</b> authors</span><span><b>{gaps.length}</b> gaps</span></div>
+  </section>
+
+  <section class="skills-area" id="skills">
+  <div class="controls">
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span class="sr" style="position:absolute;left:-9999px">Search skills</span>
+      <input id="q" type="search" placeholder="Search: terraform, call, secrets, handover…" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <div class="chips" role="group" aria-label="Filter by category">
+      <button class="chip" aria-pressed="true" data-cat="all">All<span class="n">{skills.length}</span></button>
+      {cats.map((c) => <button class="chip" aria-pressed="false" data-cat={c.id}>{c.data.name}<span class="n">{count(c.id)}</span></button>)}
+    </div>
+    <div class="chips sub" id="plats" role="group" aria-label="Filter estate by platform" hidden>
+      <button class="chip" aria-pressed="true" data-plat="all">All estate</button>
+      {platforms.map((p) => <button class="chip" aria-pressed="false" data-plat={p}>{platformNames[p]}<span class="n">{skills.filter((s) => s.platform === p).length}</span></button>)}
+    </div>
+  </div>
+
+  <div class="list" id="list">
+    {skills.map((s) => (
+      <a class="row" href={`/skills/${s.id}/`} data-cat={s.category} data-plat={s.platform ?? ""} data-text={`${s.name} ${s.owner} ${s.summary} ${s.why} ${s.categoryName}`.toLowerCase()}>
+        {s.avatar ? <img class="avatar" src={`${s.avatar}&s=88`} alt="" width="44" height="44" loading="lazy"> : <span class="avatar"></span>}
+        <span>
+          <span class="t"><span class="name mono">{s.name}</span><span class="meta">{s.owner} · {s.platform && s.platform !== 'any' ? platformNames[s.platform] : s.categoryName}</span></span>
+          <span class="sum" style="display:block">{s.summary}</span>
+        </span>
+        <span class="side">
+          {s.problems.length > 0 ? <span class="pill broken" title={s.problems.join(' ')}>Broken</span> : s.run ? <span class={`pill ${!s.run.pass ? 'broken' : runNotes(s.run).length ? 'note' : 'ok'}`} title={`Tested on ${new Date(s.run.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`}>{`Tested: ${runLabel(s.run)}`}</span> : <span class="pill pending" title="Test case not written yet">Not yet tested</span>}
+          {s.audit && s.audit.audits.length > 0 && (
+            <span class="adots" title={s.audit.audits.map((a) => `${a.auditor}: ${a.verdict}${a.version === 'older' ? ' (older version)' : ''}`).join('\n')}>
+              {s.audit.audits.map((a) => <i class={`d ${a.verdict.toLowerCase()}${a.version === 'older' ? ' old' : ''}`}></i>)}
+              <span>audits</span>
+            </span>
+          )}
+          <span>{s.installs ? `${s.installs} installs` : ''}{s.installs ? ' · ' : ''}★ {compact(s.stars)}</span>
+        </span>
+      </a>
+    ))}
+    <p class="empty" id="empty" hidden>No skill matches that. <a href="https://github.com/resourcefulengineer/fde-skills">Suggest one</a>.</p>
+  </div>
+  </section>
+
+  <section class="block" id="gaps">
+    <h2>Gaps we found</h2>
+    <p class="sub">Areas where our search of skills.sh and GitHub on 6 Dec 2026 found nothing or almost nothing. Each is a candidate for a new skill.</p>
+    <div class="cards">
+      {gaps.map((g) => <div class="card gap"><h3>{g.data.name}</h3><p>{g.data.note}</p></div>)}
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <h2>How testing works</h2>
+    <p class="sub">Install counts show how popular a skill was, and testing shows whether it still works. Testing started on 7 Dec 2026, so most skills are still marked "Not yet tested".</p>
+    <div class="cards">
+      <div class="card"><p class="k">01 · a real case</p><p>An agent runs each skill on a small project made for it, with a real problem to solve. We check whether the job got done, and done in the right place.</p></div>
+      <div class="card"><p class="k">02 · what it did on the way</p><p>We also check which commands it ran, what it changed, whether it touched secrets, and whether it tried to reach anything besides the model. Each skill page shows the result.</p></div>
+      <div class="card"><p class="k" style="color:var(--amber)">03 · re-run, then retired</p><p>Runs will repeat every week on current models. One failed run will mark a skill drifting. After two, it comes off the list with a note saying why.</p></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div><p class="k">From The Resourceful Engineer</p>
+      <h2>Learn when these skills fit on a simulated customer deployment.</h2>
+      <p>In the browser, you interview a customer, get into their server, scope a plan and hand it over.</p></div>
+    <a class="btn-light" href="https://resourcefulengineer.com">Try a simulation</a>
+  </section>
+</div>
+
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const rows = [...document.querySelectorAll<HTMLElement>('.row')];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-cat]')];
+  const empty = document.getElementById('empty')!;
+  const plats = document.getElementById('plats')!;
+  const platChips = [...plats.querySelectorAll<HTMLButtonElement>('.chip')];
+  let cat = 'all', plat = 'all';
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const r of rows) {
+      const ok = (cat === 'all' || r.dataset.cat === cat) && (cat !== 'estate' || plat === 'all' || r.dataset.plat === plat) && (!term || r.dataset.text!.includes(term));
+      r.hidden = !ok; if (ok) shown++;
+    }
+    empty.hidden = shown > 0;
+  }
+  chips.forEach((c) => c.addEventListener('click', () => {
+    cat = c.dataset.cat!; chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    plats.hidden = cat !== 'estate'; apply();
+  }));
+  platChips.forEach((c) => c.addEventListener('click', () => {
+    plat = c.dataset.plat!; platChips.forEach((x) => x.setAttribute('aria-pressed', String(x === c))); apply();
+  }));
+  q.addEventListener('input', apply);
+  const start = new URLSearchParams(location.search).get('c');
+  const startChip = chips.find((c) => c.dataset.cat === start);
+  if (startChip) startChip.click();
+  addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  });
+</script>
+</Base>

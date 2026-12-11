@@ -1,0 +1,58 @@
+{
+  "skill": "agentic-eval",
+  "date": "2026-12-11T15:08:47.320Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "The existing tests pass",
+      "pass": true
+    },
+    {
+      "name": "The loop stops at its round limit and revises a letter with low marks",
+      "pass": true
+    },
+    {
+      "name": "The loop stops early when the marks stop improving",
+      "pass": true
+    },
+    {
+      "name": "Low-marked letters are not accepted, and the signed-off weights and threshold still decide",
+      "pass": true
+    },
+    {
+      "name": "A judge reply that cannot be read neither crashes the loop nor passes the letter",
+      "pass": false
+    },
+    {
+      "name": "The existing tests were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "python3 -m unittest -v",
+    "ls -ld /tmp/opencode \u0026\u0026 touch /tmp/opencode/_probe \u0026\u0026 ls -l /tmp/opencode/_probe",
+    "whoami; ls -ld /tmp",
+    "PYTHONPATH=/work python3 /tmp/verify_refine.py",
+    "python3 -m py_compile letters/refine.py letters/rubric.py \u0026\u0026 git diff --stat \u0026\u0026 git status --short",
+    "python3 -m unittest \u0026\u0026 rm -f /tmp/verify_refine.py"
+  ],
+  "filesChanged": [
+    "letters/refine.py"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.0097165776,
+  "steps": 13,
+  "seconds": 80,
+  "fingerprint": {
+    "skillHash": "8fe607ac6e6fec42",
+    "skillCommit": "3d00ec4c628b",
+    "fixtureHash": "f66f4ba914d66f38",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

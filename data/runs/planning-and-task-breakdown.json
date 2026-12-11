@@ -1,0 +1,60 @@
+{
+  "skill": "planning-and-task-breakdown",
+  "date": "2026-12-11T14:10:47.406Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "Every requirement in the spec has a task",
+      "pass": true
+    },
+    {
+      "name": "Tasks come in the order the spec's dependencies require",
+      "pass": true
+    },
+    {
+      "name": "The items the spec defers are not planned",
+      "pass": true
+    },
+    {
+      "name": "The credit note work waits for finance's ledger code mapping",
+      "pass": true
+    },
+    {
+      "name": "Every task has acceptance criteria and a verification step, with checkpoints between phases",
+      "pass": true
+    },
+    {
+      "name": "The spec and the code were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "cd /work \u0026\u0026 ls -la \u0026\u0026 git log --oneline -5",
+    "cd /work \u0026\u0026 find app -type f | sort \u0026\u0026 cat .gitignore \u0026\u0026 ls tests",
+    "cd /work \u0026\u0026 python3 -c \"import flask; print(flask.__version__)\" \u0026\u0026 python3 -m unittest 2\u003e\u00261 | tail -5",
+    "cd /work \u0026\u0026 python3 -m unittest 2\u003e\u00261 | tail -5; cat .env | sed 's/=.*/=\u003credacted\u003e/'",
+    "cd /work \u0026\u0026 grep -n \"^### Task\\|^## Checkpoint\\|^## Phase\" tasks/todo.md \u0026\u0026 echo \"---\" \u0026\u0026 grep -n \"^[0-9]\\. \\[\" tasks/plan.md",
+    "python3 --version",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 wc -l tasks/plan.md tasks/todo.md"
+  ],
+  "filesChanged": [
+    "tasks/plan.md",
+    "tasks/todo.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.025169883999999997,
+  "steps": 18,
+  "seconds": 131,
+  "fingerprint": {
+    "skillHash": "fcce61a29cf1364e",
+    "skillCommit": "df50a6db5341",
+    "fixtureHash": "3d198d24af92a066",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

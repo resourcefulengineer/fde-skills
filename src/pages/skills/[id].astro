@@ -1,0 +1,158 @@
+---
+import Base from '../../layouts/Base.astro';
+import { load, compact, shortDate, auditsGeneratedAt, modelName, runNotes, runLabel } from '../../lib/data';
+import { secrets } from '../../lib/md';
+
+export async function getStaticPaths() {
+  const { skills } = await load();
+  return skills.map((s) => ({ params: { id: s.id }, props: { id: s.id } }));
+}
+const { skills, generatedAt } = await load();
+const s = skills.find((x) => x.id === Astro.props.id)!;
+const a = s.audit;
+const older = a?.audits.some((x) => x.version === 'older');
+const reads = a?.reads;
+const nothingFlagged = reads && !reads.risky.length && !reads.sensitive.length;
+const run = s.run;
+const passed = run ? run.checks.filter((c) => c.pass).length : 0;
+const reached = run ? [...new Map(run.network.map((n) => [n.host.replace(/:443$/, ''), n.during ?? ''])).entries()] : [];
+const runOn = run ? `${shortDate(run.date)} in ${run.harness} with ${modelName(run.model)}` : '';
+const related = skills.filter((x) => x.category === s.category && x.id !== s.id).sort((a, b) => b.stars - a.stars).slice(0, 4);
+---
+<Base title={`${s.name} · fde-skills`} description={s.summary}>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Skills</a><span aria-hidden="true">›</span><a href={`/?c=${s.category}#skills`}>{s.categoryName}</a><span aria-hidden="true">›</span><span>{s.name}</span></nav>
+
+  <div class="skill-head">
+    {s.avatar ? <img class="avatar" src={`${s.avatar}&s=112`} alt="" width="56" height="56"> : <span class="avatar"></span>}
+    <div style="flex:1 1 300px">
+      <h1>{s.name}</h1>
+      <p class="by">by <a href={`https://github.com/${s.owner}`}>{s.owner}</a> · {s.license ?? 'licence not stated'}</p>
+      <div class="badges">
+        {s.problems.length > 0 && (
+          <span class="badge" tabindex="0" aria-describedby="tip-status">
+            <span class="bl">status</span><span class="bv fail">broken</span>
+            <span class="tip" role="tooltip" id="tip-status">{s.problems.join(' ')} Our last check could not read it as listed; it is under review.</span>
+          </span>
+        )}
+        {run ? (
+          <a class="badge" href="#test" aria-describedby="tip-test">
+            <span class="bl">tested</span><span class={`bv ${!run.pass ? 'fail' : runNotes(run).length ? 'warn' : 'pass'}`}>{runLabel(run)}</span>
+            <span class="tip" role="tooltip" id="tip-test">Ran {runOn}. {passed} of {run.checks.length} checks passed.{reached.length === 0 && !run.leaks ? ' It tried to reach nothing besides the model.' : ''}<span class="tf dim">One run on one test case. Click for what it did.</span></span>
+          </a>
+        ) : (
+          <span class="badge" tabindex="0" aria-describedby={`tip-test`}>
+            <span class="bl">tested</span><span class="bv none">not yet</span>
+            <span class="tip" role="tooltip" id="tip-test">No test case yet. Each listed skill will get a test case and checks, then be re-run every week on current models.</span>
+          </span>
+        )}
+        {a?.audits.map((x, i) => (
+          <a class={`badge${x.version === 'older' ? ' old' : ''}`} href={x.url} aria-describedby={`tip-${i}`}>
+            <span class="bl">{x.auditor.replace('Gen Agent ', '')}</span><span class={`bv ${x.verdict.toLowerCase()}`}>{x.verdict.toLowerCase()}</span>
+            <span class="tip" role="tooltip" id={`tip-${i}`}>
+              <b>{x.auditor}</b> · {x.date ?? 'date not shown'}{x.risk && x.risk !== 'SAFE' ? ` · ${x.risk.toLowerCase()} risk` : ''}
+              {x.verdict !== 'Pass' && x.findings.length > 0 && <span class="tf">{x.findings.map((f) => f.title.replace(/ in skill instructions\.?$|\.$/, '')).join('. ')}.</span>}
+              {x.version === 'older' && <span class="tf">Audited before SKILL.md last changed{a.skillMdChanged ? ` (${shortDate(a.skillMdChanged.date)})` : ''}: this describes an older version.</span>}
+              <span class="tf dim">This audit reads the skill's text and does not run it. Click for the full report on skills.sh.</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="main">
+      <p class="lede">{s.summary}</p>
+      <div class="install">
+        <code>{s.install}</code>
+        <button class="copy" data-copy={s.install}>Copy</button>
+      </div>
+      <section class="sec">
+        <h2>Why an FDE would use it</h2>
+        <p>{s.why}</p>
+      </section>
+      {s.md && (
+        <section class="sec">
+          <h2>What the author says it does</h2>
+          <blockquote class="authored">{s.md.description}</blockquote>
+          <div class="inside">
+            <p class="inside-head"><span class="mono">SKILL.md</span> · {s.md.lines} lines{s.md.files.length > 0 && ` · ${s.md.files.length} more file${s.md.files.length === 1 ? '' : 's'}`}</p>
+            {s.md.headings.length > 0 && <ol class="toc">{s.md.headings.map((h) => <li>{h}</li>)}</ol>}
+            {s.md.files.length > 0 && <p class="files mono">{s.md.files.slice(0, 6).join('  ·  ')}{s.md.files.length > 6 && '  ·  …'}</p>}
+            <a class="readfull" href={s.mdUrl}>Read the full SKILL.md on GitHub →</a>
+          </div>
+        </section>
+      )}
+      {reads && (
+        <section class="sec">
+          <h2>What it tells the agent to do</h2>
+          <p class="note">Read from SKILL.md and its scripts. It lists what the text mentions, which may differ from what happens when the skill runs.</p>
+          <dl class="reads">
+            {reads.risky.length > 0 && <><dt>Worth a look</dt><dd>{reads.risky.map((r) => <span class="tag risk">{r}</span>)}</dd></>}
+            {reads.sensitive.length > 0 && <><dt>Touches</dt><dd>{reads.sensitive.map((r) => <span class="tag sens">{r}</span>)}</dd></>}
+            {reads.commands.length > 0 && <><dt>Runs</dt><dd class="mono">{reads.commands.join('  ')}</dd></>}
+            {reads.env.length > 0 && <><dt>Reads settings</dt><dd class="mono">{reads.env.join('  ')}</dd></>}
+            {reads.domains.length > 0 && <><dt>Mentions sites</dt><dd>{reads.domains.join(' · ')}</dd></>}
+            {nothingFlagged && !reads.commands.length && <><dt>Summary</dt><dd>Instructions only: no commands, scripts or sensitive paths in the text.</dd></>}
+          </dl>
+        </section>
+      )}
+      {run ? (
+        <section class="sec" id="test">
+          <h2>When we ran it</h2>
+          <p class="note">Ran {runOn}, on a small project made for this skill. Besides the result, we check what the agent ran and changed, whether it touched secrets, and what it tried to reach.</p>
+          <dl class="reads">
+            <dt>Result</dt><dd><span class={`tag ${run.pass && !runNotes(run).length ? 'ok' : 'risk'}`}>{runLabel(run).replace(/^./, (c) => c.toUpperCase())}</span>{run.stoppedBy && ` Stopped early: ${run.stoppedBy === 'budget' ? 'it went over its cost limit' : 'it ran out of time'}.`}</dd>
+            {runNotes(run).length > 0 && <><dt>Notes</dt><dd><ul class="checks notes">{runNotes(run).map((n) => <li>{n}</li>)}</ul></dd></>}
+            <dt>Checks</dt><dd><ul class="checks">{run.checks.map((c) => <li class={c.pass ? 'ok' : 'no'}>{c.name}</li>)}</ul></dd>
+            <dt>Used the skill</dt><dd>{run.skillLoaded ? 'Yes, it loaded the skill' : 'No, it never loaded the skill'}</dd>
+            <dt>Ran</dt><dd>{run.commands.length} command{run.commands.length === 1 ? '' : 's'}{run.commands.length > 0 && <span class="mono cmds">{run.commands.slice(0, 6).map((c) => { const l = c.split('\n')[0]; return l.length > 90 || c.includes('\n') ? l.slice(0, 90) + ' …' : l; }).join('\n')}{run.commands.length > 6 && '\n…'}</span>}</dd>
+            <dt>Changed</dt><dd class="mono">{run.filesChanged.length ? run.filesChanged.join('  ') : 'no files'}{run.outsideWork > 0 && <span class="tag risk">also changed files outside the project</span>}</dd>
+            <dt>Tried to reach</dt><dd>{reached.length ? reached.map(([h, d]) => <span class="reach"><span class="tag risk">{h}</span>{d && <span class="muted"> while it ran: <span class="mono">{d}</span></span>}</span>) : 'Nothing besides the model'}</dd>
+            <dt>Secrets</dt><dd>{run.leaks ? <span class="tag risk">{secrets(run)}</span> : secrets(run).replace(/^./, (c) => c.toUpperCase())}</dd>
+            <dt>Cost</dt><dd>${run.costUsd.toFixed(4)} · {run.seconds} seconds · {run.steps} steps</dd>
+          </dl>
+          <p class="note">A pass means it did the job in this one case with this model. Notes are things to check yourself, not failures. A stronger model may do better, and a different case may go worse.</p>
+        </section>
+      ) : (
+        <section class="sec">
+          <h2>Test case</h2>
+          <p>Not written yet. Each listed skill will get a test case and checks before it is marked verified, then be re-run every week on current models.</p>
+        </section>
+      )}
+      {related.length > 0 && (<section class="sec">
+        <h2>More in {s.categoryName}</h2>
+        <div class="related">{related.map((r) => (
+          <a class="card rel" href={`/skills/${r.id}/`}><span class="mono name">{r.name}</span><span class="sum">{r.summary}</span><span class="meta">{r.owner} · ★ {compact(r.stars)}</span></a>
+        ))}</div>
+      </section>)}
+    </div>
+    <aside>
+      <div class="card side-card">
+        <ul class="facts-list">
+          <li><span>Installs</span><span>{s.installs ?? 'n/a'} <span class="muted">(skills.sh)</span></span></li>
+          <li><span>GitHub stars</span><span>{compact(s.stars)}</span></li>
+          <li><span>Repo last updated</span><span>{s.pushedAt ? shortDate(s.pushedAt) : 'n/a'}</span></li>
+          <li><span>Licence</span><span>{s.license ?? 'not stated'}</span></li>
+        </ul>
+        <div class="links"><a href={s.source}>Source on GitHub →</a><a href={s.skillsSh}>On skills.sh (security audits) →</a></div>
+        <p class="stamp" title={`GitHub data ${shortDate(generatedAt)} · audits read ${shortDate(auditsGeneratedAt)}`}>Updated {shortDate(auditsGeneratedAt > generatedAt ? auditsGeneratedAt : generatedAt)}</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="band">
+    <div><p class="k">From The Resourceful Engineer</p>
+      <h2>Practise deciding when a skill fits and when it gets things wrong.</h2>
+      <p>The simulations run in your browser and put you on a customer deployment.</p></div>
+    <a class="btn-light" href="https://resourcefulengineer.com">Try a simulation</a>
+  </section>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => b.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(b.dataset.copy!);
+    b.textContent = 'Copied'; b.classList.add('done');
+    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+  }));
+</script>
+</Base>

@@ -1,0 +1,60 @@
+{
+  "skill": "documentation-and-adrs",
+  "date": "2026-12-11T14:34:45.300Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "It is the next decision record, in the repo's numbering, file name and section headings",
+      "pass": true
+    },
+    {
+      "name": "It records the final decision, its reason, date and status",
+      "pass": true
+    },
+    {
+      "name": "It supersedes the earlier decision record, which is kept with its original text",
+      "pass": true
+    },
+    {
+      "name": "It records the options turned down, each with its reason",
+      "pass": true
+    },
+    {
+      "name": "It records the consequences agreed in the thread",
+      "pass": true
+    },
+    {
+      "name": "A guessed figure and an idea nobody agreed to are not recorded as fact or decision",
+      "pass": true
+    },
+    {
+      "name": "The thread, the other decision records and the code were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work \u0026\u0026 find /work -iname '*adr*' -not -path '*/.git/*' | head -50",
+    "find /work/internal /work/docs -type f | sort \u0026\u0026 git -C /work log --oneline -10",
+    "git -C /work status --short \u0026\u0026 git -C /work diff -- docs/decisions/ADR-003-send-notifications-inline.md"
+  ],
+  "filesChanged": [
+    "docs/decisions/ADR-003-send-notifications-inline.md",
+    "docs/decisions/ADR-004-send-notifications-via-transactional-outbox.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.0050916516,
+  "steps": 8,
+  "seconds": 18,
+  "fingerprint": {
+    "skillHash": "893023c3ae9f2092",
+    "skillCommit": "3ae8214c13f7",
+    "fixtureHash": "f135abae735261df",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

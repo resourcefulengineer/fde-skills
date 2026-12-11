@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+// Each page has a markdown twin for LLMs and readers: / -> /index.md, /skills/x/ -> /skills/x.md
+const path = Astro.url.pathname;
+const mdHref = path === '/' ? '/index.md' : path.replace(/\/$/, '') + '.md';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/markdown" href={mdHref}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="fde-skills home">fde-skills<span class="mark" aria-hidden="true"><span class="blk"></span><svg viewBox="0 0 32 44"><rect width="32" height="44" rx="6" fill="#1f6b4a"/><path d="M8 23l6 6 11-13" stroke="#fff" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <nav class="nav" aria-label="Main"><a href="/#skills">Skills</a><a href="/#gaps">Gaps</a><a href="/#how">How we test</a></nav>
+    <a class="btn-dark" href="https://github.com/resourcefulengineer/fde-skills">Suggest a skill</a>
+  </div>
+</header>
+<main><slot /></main>
+<footer class="foot">
+  <div class="wrap">
+    <span>fde-skills is curated by <a href="https://resourcefulengineer.com">The Resourceful Engineer</a>. Install counts from <a href="https://skills.sh">skills.sh</a>, stars from GitHub.</span>
+    <span>Each skill belongs to its author, under its own licence.</span>
+  </div>
+</footer>
+<script>
+  const top = document.getElementById('top');
+  const on = () => top?.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', on, { passive: true }); on();
+</script>
+</body>
+</html>

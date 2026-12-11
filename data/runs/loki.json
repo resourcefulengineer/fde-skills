@@ -1,0 +1,36 @@
+{
+  "skill": "loki",
+  "date": "2026-12-07T21:04:35.657Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The declines query selects checkout in shop, filters the text and counts per minute",
+      "pass": true
+    },
+    {
+      "name": "The errors query filters level error and sums a 5 minute rate by app",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [],
+  "filesChanged": [
+    "monitoring/queries/declines.logql",
+    "monitoring/queries/errors-by-app.logql"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.001080972,
+  "steps": 3,
+  "seconds": 5,
+  "fingerprint": {
+    "skillHash": "3b6c0fc9d89e5992",
+    "skillCommit": "5e8293b51b1f",
+    "fixtureHash": "268159eba4aacadc",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

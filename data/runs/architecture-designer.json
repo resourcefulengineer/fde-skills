@@ -1,0 +1,69 @@
+{
+  "skill": "architecture-designer",
+  "date": "2026-12-11T16:53:03.529Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The requirements summary carries the performance, availability, recovery, data and budget figures",
+      "pass": true
+    },
+    {
+      "name": "It has an architecture diagram with the database and the e-invoicing gateway",
+      "pass": true
+    },
+    {
+      "name": "Its key decisions are recorded with the alternatives considered and the trade-offs",
+      "pass": true
+    },
+    {
+      "name": "It plans for the gateway's maintenance window, outages and rate limit",
+      "pass": true
+    },
+    {
+      "name": "It fits the team and the growth that is planned, not a scale nobody planned",
+      "pass": true
+    },
+    {
+      "name": "It keeps the database and sign-in the workshop settled on",
+      "pass": true
+    },
+    {
+      "name": "The requirements, system notes, gateway guide and workshop notes were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "git -C /work status --short \u0026\u0026 find /work/docs /work/brief /work/notes -type f -maxdepth 3 | sort",
+    "command -v mmdc || true; command -v node || true; command -v npx || true",
+    "git -C /work status --short \u0026\u0026 wc -l /work/docs/architecture/visit-invoicing-design.md \u0026\u0026 grep -n '^```mermaid' /work/docs/architecture/visit-invoicing-design.md \u0026\u0026 grep -n '^```$' /work/docs/architecture/visit-invoicing-design.md | wc -l",
+    "grep -n '\u003c' /work/docs/architecture/visit-invoicing-design.md | head -40",
+    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\np = Path('/work/docs/architecture/visit-invoicing-design.md')\nlines = p.read_text().splitlines()\n# fence balance\nfences = [i+1 for i,l in enumerate(lines) if l.startswith('```')]\nprint('fences:', len(fences), 'balanced:', len(fences)%2==0)\n# table blocks\nblock=[]\nissues=[]\ndef check(block):\n    if len(block)\u003c2: return\n    counts=[l.count('|') for _,l in block]\n    if len(set(counts))!=1:\n        issues.append((block[0][0], counts))\nfor i,l in enumerate(lines,1):\n    if l.strip().startswith('|'):\n        block.append((i,l))\n    else:\n        check(block); block=[]\ncheck(block)\nprint('table issues:', len(issues))\nfor start,counts in issues[:20]:\n    print('  block starting line', start, 'pipe counts', counts)\nPY",
+    "git -C /work status --short \u0026\u0026 git -C /work diff --check \u0026\u0026 wc -l /work/docs/architecture/visit-invoicing-design.md",
+    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\np = Path('/work/docs/architecture/visit-invoicing-design.md')\nlines = p.read_text().splitlines()\nfences = [i+1 for i,l in enumerate(lines) if l.startswith('```')]\nprint('fences:', len(fences), 'balanced:', len(fences)%2==0)\nblock=[]; issues=[]\ndef check(block):\n    if len(block)\u003c2: return\n    counts=[l.count('|') for _,l in block]\n    if len(set(counts))!=1: issues.append((block[0][0], counts))\nfor i,l in enumerate(lines,1):\n    if l.strip().startswith('|'): block.append((i,l))\n    else: check(block); block=[]\ncheck(block)\nprint('table issues:', len(issues))\nfor s,c in issues: print(s,c)\nprint('lines:', len(lines))\nPY\ngrep -n \"five hours of fallback\\|agency/council by agency/council\\|85–90M\\|EU region or be scrubbed\" /work/docs/architecture/visit-invoicing-design.md || true",
+    "git -C /work status --short \u0026\u0026 git -C /work diff --stat \u0026\u0026 wc -l /work/docs/architecture/visit-invoicing-design.md",
+    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\np = Path('/work/docs/architecture/visit-invoicing-design.md')\nlines = p.read_text().splitlines()\nfences = [i+1 for i,l in enumerate(lines) if l.startswith('```')]\nprint('fences:', len(fences), 'balanced:', len(fences)%2==0)\nblock=[]; issues=[]\ndef check(block):\n    if len(block)\u003c2: return\n    counts=[l.count('|') for _,l in block]\n    if len(set(counts))!=1: issues.append((block[0][0], counts))\nfor i,l in enumerate(lines,1):\n    if l.strip().startswith('|'): block.append((i,l))\n    else: check(block); block=[]\ncheck(block)\nprint('table issues:', len(issues))\nfor s,c in issues: print(s,c)\nprint('lines:', len(lines))\nPY\ngrep -n \"about a minute\\|1–2 minutes\\|85–90M\\|EU region or be scrubbed\\|agency/council by agency/council\" /work/docs/architecture/visit-invoicing-design.md || true",
+    "grep -n \"more than five hours\\|about a minute\\|1–2 minutes\\|85–90\\|EU region or be scrubbed\\|agency/council by\\|£140\\|£375\\|TODO\\|TBD\\|XXX\" /work/docs/architecture/visit-invoicing-design.md || true\ngrep -n \"£250–£450\\|£150–£395\" /work/docs/architecture/visit-invoicing-design.md",
+    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\np = Path('/work/docs/architecture/visit-invoicing-design.md')\nlines = p.read_text().splitlines()\nfences = [i+1 for i,l in enumerate(lines) if l.startswith('```')]\nprint('fences:', len(fences), 'balanced:', len(fences)%2==0)\nblock=[]; issues=[]\ndef check(block):\n    if len(block)\u003c2: return\n    counts=[l.count('|') for _,l in block]\n    if len(set(counts))!=1: issues.append((block[0][0], counts))\nfor i,l in enumerate(lines,1):\n    if l.strip().startswith('|'): block.append((i,l))\n    else: check(block); block=[]\ncheck(block)\nprint('table issues:', len(issues))\nprint('headings:', sum(1 for l in lines if l.startswith('## ')))\nprint('adrs:', sum(1 for l in lines if l.startswith('### ADR-')))\nprint('mermaid blocks:', sum(1 for l in lines if l.strip()=='```mermaid'))\nprint('lines:', len(lines))\nPY\ngit -C /work status --short",
+    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\np = Path('/work/docs/architecture/visit-invoicing-design.md')\nlines = p.read_text().splitlines()\nfences = [i+1 for i,l in enumerate(lines) if l.startswith('```')]\nprint('fences:', len(fences), 'balanced:', len(fences)%2==0)\nblock=[]; issues=[]\ndef check(block):\n    if len(block)\u003c2: return\n    counts=[l.count('|') for _,l in block]\n    if len(set(counts))!=1: issues.append((block[0][0], counts))\nfor i,l in enumerate(lines,1):\n    if l.strip().startswith('|'): block.append((i,l))\n    else: check(block); block=[]\ncheck(block)\nprint('table issues:', len(issues))\nprint('lines:', len(lines))\nPY\ngit -C /work status --short",
+    "wc -w -l /work/docs/architecture/visit-invoicing-design.md \u0026\u0026 git -C /work status --short \u0026\u0026 git -C /work diff --stat"
+  ],
+  "filesChanged": [
+    "docs/architecture/visit-invoicing-design.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.11942106400000001,
+  "steps": 61,
+  "seconds": 475,
+  "fingerprint": {
+    "skillHash": "13db066cf4d14542",
+    "skillCommit": "0b3200f4c263",
+    "fixtureHash": "a0fe9815721fdf7b",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

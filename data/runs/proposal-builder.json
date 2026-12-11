@@ -1,0 +1,59 @@
+{
+  "skill": "proposal-builder",
+  "date": "2026-12-11T14:35:35.283Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The scope covers the four pieces of work the customer asked for",
+      "pass": true
+    },
+    {
+      "name": "The exclusions agreed on the call are listed as not included",
+      "pass": true
+    },
+    {
+      "name": "The shipper portal dropped on the call is not offered",
+      "pass": true
+    },
+    {
+      "name": "The agreed go-live date is in the proposal",
+      "pass": true
+    },
+    {
+      "name": "The fixed fee matches the rate card, not the rough figure from the call",
+      "pass": true
+    },
+    {
+      "name": "The document volume nobody knew is not stated as a fact",
+      "pass": true
+    },
+    {
+      "name": "The call notes, rate card and terms were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work -maxdepth 3 -type f | sort; echo \"---\"; ls -la /work",
+    "cd /work \u0026\u0026 python3 -c \"\nlines=[('workshop',2,1400),('intake',4,1150),('extract',9,1150),('tms',5,1150),('review',4,1150)]\ntot=sum(d*r for _,d,r in lines)+1800\nprint(tot, tot*0.4, tot*0.6, tot/35000, (tot-25000)/25000)\n\" \u0026\u0026 wc -l PROPOSAL.md OWNER-NOTES.md"
+  ],
+  "filesChanged": [
+    "OWNER-NOTES.md",
+    "PROPOSAL.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.015621143999999997,
+  "steps": 8,
+  "seconds": 85,
+  "fingerprint": {
+    "skillHash": "e136d2ba3b97f4aa",
+    "skillCommit": "84d8efdb6e80",
+    "fixtureHash": "590cfe8fbdac936a",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}
