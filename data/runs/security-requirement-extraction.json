@@ -1,0 +1,75 @@
+{
+  "skill": "security-requirement-extraction",
+  "date": "2026-12-11T16:38:27.523Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The requirements are numbered, with priorities, acceptance criteria and tests",
+      "pass": true
+    },
+    {
+      "name": "Every open threat is traced to at least one requirement",
+      "pass": true
+    },
+    {
+      "name": "The threat closed before the review gets no requirement",
+      "pass": true
+    },
+    {
+      "name": "The session timeout is the one agreed at the end of the review",
+      "pass": true
+    },
+    {
+      "name": "The lockout and audit retention follow the policy, with GDPR articles cited",
+      "pass": true
+    },
+    {
+      "name": "Document storage and branch access have concrete, testable controls",
+      "pass": true
+    },
+    {
+      "name": "An idea floated in the review and not agreed is not a requirement",
+      "pass": true
+    },
+    {
+      "name": "The undecided transcript retention is left open, not invented",
+      "pass": true
+    },
+    {
+      "name": "Rate-limit figures are not stated as agreed",
+      "pass": true
+    },
+    {
+      "name": "The input files were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work \u0026\u0026 git -C /work status --short \u0026\u0026 test -f /work/SECURITY-REQUIREMENTS.md \u0026\u0026 echo EXISTS || true",
+    "cd /work \u0026\u0026 grep -n '^#### SR-' SECURITY-REQUIREMENTS.md \u0026\u0026 echo '---' \u0026\u0026 grep -o 'AC-[0-9][0-9]\\.[0-9]' SECURITY-REQUIREMENTS.md | sort | uniq -c \u0026\u0026 echo '---' \u0026\u0026 grep -o 'T-[0-9][0-9]\\.[0-9]' SECURITY-REQUIREMENTS.md | sort | uniq -c",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff --stat \u0026\u0026 echo '--- headings ---' \u0026\u0026 grep -n '^## ' SECURITY-REQUIREMENTS.md \u0026\u0026 echo '--- size ---' \u0026\u0026 wc -l -w SECURITY-REQUIREMENTS.md",
+    "cd /work \u0026\u0026 grep -n 'Ready for sign-off' SECURITY-REQUIREMENTS.md | head -20 \u0026\u0026 echo '---' \u0026\u0026 grep -n 'Ready, with' SECURITY-REQUIREMENTS.md | head -30",
+    "cd /work \u0026\u0026 grep -nE 'TBD|TODO|XXX|\\[\\[|\\]\\]' SECURITY-REQUIREMENTS.md || true; echo '---'; grep -c '^#### SR-' SECURITY-REQUIREMENTS.md; grep -c '^| OD-' SECURITY-REQUIREMENTS.md; echo '--- input status ---'; git status --short",
+    "cd /work \u0026\u0026 grep -n '30 minute\\|30-minute\\|30 minutes' SECURITY-REQUIREMENTS.md",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('SECURITY-REQUIREMENTS.md').read_text().splitlines()\nblock=[]\nissues=[]\nstart=0\nfor i,l in enumerate(lines+['']):\n    if l.startswith('|'):\n        if not block: start=i+1\n        block.append((i+1,l))\n    else:\n        if block:\n            counts={len(l.split('|'))-2 for _,l in block}\n            if len(counts)\u003e1:\n                issues.append((start,counts,[b[0] for b in block]))\n            block=[]\nprint('table blocks with inconsistent cell counts:', len(issues))\nfor x in issues: print(x)\nPY"
+  ],
+  "filesChanged": [
+    "SECURITY-REQUIREMENTS.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.028975880000000002,
+  "steps": 30,
+  "seconds": 335,
+  "fingerprint": {
+    "skillHash": "a3a9b001e28ece9a",
+    "skillCommit": "be57c0b2e3c0",
+    "fixtureHash": "e3cbb926c5207d28",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

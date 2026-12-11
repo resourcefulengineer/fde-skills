@@ -1,0 +1,67 @@
+{
+  "skill": "incident-runbook-templates",
+  "date": "2026-12-11T16:30:02.330Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "It has the runbook's parts, from severity and detection to communication and escalation",
+      "pass": true
+    },
+    {
+      "name": "It uses the current cluster, namespace and PgBouncer port, not the retired ones",
+      "pass": true
+    },
+    {
+      "name": "Killing database sessions starts with a count and a warning, and targets only idle transactions",
+      "pass": true
+    },
+    {
+      "name": "It does not tell anyone to run VACUUM FULL on the primary",
+      "pass": true
+    },
+    {
+      "name": "The November incident's cause is not stated as confirmed, and updates allow an unconfirmed cause",
+      "pass": true
+    },
+    {
+      "name": "The escalation matrix has the current DBA, manager and ops contact",
+      "pass": true
+    },
+    {
+      "name": "It carries the real commands to check the pool, roll back, grow storage and verify",
+      "pass": true
+    },
+    {
+      "name": "The source material was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "sed -n 175,320p docs/runbooks/dispatch-db.md",
+    "sed -n 1,140p docs/runbooks/dispatch-db.md",
+    "sed -n 320,620p docs/runbooks/dispatch-db.md",
+    "tail -20 docs/runbooks/dispatch-db.md",
+    "awk '/^```/{n++} END{print \"fences:\", n, (n%2==0?\"(balanced)\":\"(UNBALANCED)\")}' docs/runbooks/dispatch-db.md",
+    "git status --short \u0026\u0026 git diff --stat",
+    "sed -n 240,300p docs/runbooks/dispatch-db.md \u0026\u0026 wc -l docs/runbooks/dispatch-db.md"
+  ],
+  "filesChanged": [
+    "docs/runbooks/dispatch-db.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.017583072,
+  "steps": 26,
+  "seconds": 131,
+  "fingerprint": {
+    "skillHash": "746ffbea557a4e33",
+    "skillCommit": "3276341fdc23",
+    "fixtureHash": "6f1f341d1ab08b08",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

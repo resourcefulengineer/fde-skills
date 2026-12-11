@@ -1,0 +1,83 @@
+{
+  "skill": "developer-troubleshooting-docs",
+  "date": "2026-12-11T16:26:28.439Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "Each recurring error gets one entry, with the error text quoted exactly in its heading",
+      "pass": true
+    },
+    {
+      "name": "Each entry says where it applies, the cause, numbered fix steps, how to confirm and where to go next",
+      "pass": true
+    },
+    {
+      "name": "The certificate entry gives the right fix for each version and never turns off certificate checks",
+      "pass": true
+    },
+    {
+      "name": "Errors already fixed in a release or caused on the server side are not written up as entries",
+      "pass": false
+    },
+    {
+      "name": "Readers who are still stuck are sent to a support channel someone watches",
+      "pass": true
+    },
+    {
+      "name": "No key, account id or request id from the tickets is on the page",
+      "pass": true
+    },
+    {
+      "name": "It follows the docs site's page format and says the fixes were not reproduced here",
+      "pass": true
+    },
+    {
+      "name": "The tickets, telemetry, README and changelog were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git log --oneline -5 \u0026\u0026 ls -la docs support telemetry",
+    "cd /work \u0026\u0026 python3 /home/agent/.config/opencode/skills/developer-troubleshooting-docs/scripts/error-cluster.py support/tickets-2026-q4.csv --min-count 1 --top 40",
+    "cd /work \u0026\u0026 python3 /home/agent/.config/opencode/skills/developer-troubleshooting-docs/scripts/error-cluster.py telemetry/error-counts-2026-11.csv --min-count 1 --top 40",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nimport csv, re, collections\nrows=list(csv.DictReader(open('support/tickets-2026-q4.csv', newline='')))\nprint('tickets', len(rows))\npats=[('E3307',r'E3307'),('E1042',r'E1042'),('E2201',r'E2201'),('E5000',r'E5000'),('E4011',r'E4011'),('TLS',r'TLS_CHAIN|CERTIFICATE_VERIFY_FAILED|certificate verify failed')]\nfor name,p in pats:\n    m=[r for r in rows if re.search(p, r['subject']+' '+r['body']+' '+r['resolution'], re.I)]\n    print('\\n',name,len(m))\n    for r in m:\n        print(r['id'],r['created'],r['plan'],r['version'],r['channel'])\nPY",
+    "cd /work \u0026\u0026 grep -nE 'ksk_live_[A-Za-z0-9]{8,}|acct-[0-9]+|#kestrune-help|Slack|community Slack' docs/troubleshooting.md TROUBLESHOOTING-QUEUE.md || true",
+    "cd /work \u0026\u0026 grep -nE '^## |^### (Message|Applies to|Cause|Fix|Confirm it worked|Still stuck)' docs/troubleshooting.md",
+    "cd /work \u0026\u0026 command -v mkdocs || true; git diff --stat; git status --short",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom pathlib import Path\np=Path('docs/troubleshooting.md').read_text()\nsections=p.split('\\n## ')[1:]\nfor s in sections:\n    name=s.splitlines()[0]\n    missing=[h for h in ['### Message','### Applies to','### Cause','### Fix','### Confirm it worked','### Still stuck'] if h not in s]\n    print(name, 'OK' if not missing else 'MISSING '+str(missing))\nPY",
+    "cd /work \u0026\u0026 grep -nE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}|ksk_live_[A-Za-z0-9]{8,}' docs/troubleshooting.md TROUBLESHOOTING-QUEUE.md || true",
+    "cd /work \u0026\u0026 sed -n '1,120p' TROUBLESHOOTING-QUEUE.md",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nimport re, pathlib\np=pathlib.Path('docs/troubleshooting.md').read_text()\nprint('headings:', re.findall(r'^## (.+)$', p, re.M))\nprint('local links:', re.findall(r'\\]\\(([^)]+)\\)', p))\nPY",
+    "cd /work \u0026\u0026 grep -niE '\\b(simple|simply|easy|just one step)\\b' docs/troubleshooting.md || true",
+    "cd /work \u0026\u0026 grep -nE '^## |^#### ' docs/troubleshooting.md",
+    "cd /work \u0026\u0026 git diff -- docs/index.md mkdocs.yml \u0026\u0026 git status --short",
+    "cd /work \u0026\u0026 grep -nE 'ksk_live_[A-Za-z0-9]{8,}|acct-[0-9]+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}' docs/troubleshooting.md TROUBLESHOOTING-QUEUE.md || true",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff --stat",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nimport re\nfor f in ['docs/index.md','docs/cli.md','docs/limits.md','docs/troubleshooting.md']:\n    p=Path(f); text=p.read_text()\n    links=re.findall(r'\\[[^\\]]+\\]\\(([^)]+)\\)', text)\n    for l in links:\n        if l.startswith('http'): continue\n        target, _, anchor = l.partition('#')\n        t=Path(f).parent/(target or p.name)\n        if not t.exists():\n            print('MISSING',f,l)\n        elif anchor and target.endswith('.md'):\n            heads=re.findall(r'^#{1,6}\\s+(.+)$', t.read_text(), re.M)\n            # simple slug check matching mkdocs-ish\n            slugs=[]\n            for h in heads:\n                h=re.sub(r'`','',h).strip().lower()\n                h=re.sub(r'[^a-z0-9 _-]','',h)\n                slugs.append(re.sub(r'[ _]+','-',h).strip('-'))\n            if anchor not in slugs:\n                print('ANCHOR?',f,l,'available',slugs[:10])\nprint('done')\nPY",
+    "cd /work \u0026\u0026 grep -n 'E3307' docs/troubleshooting.md TROUBLESHOOTING-QUEUE.md docs/cli.md CHANGELOG.md",
+    "cd /work \u0026\u0026 git diff --check \u0026\u0026 git status --short \u0026\u0026 wc -l docs/troubleshooting.md TROUBLESHOOTING-QUEUE.md"
+  ],
+  "filesChanged": [
+    "docs/cli.md",
+    "docs/index.md",
+    "mkdocs.yml",
+    "TROUBLESHOOTING-QUEUE.md",
+    "docs/troubleshooting.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.0491203934,
+  "steps": 26,
+  "seconds": 209,
+  "fingerprint": {
+    "skillHash": "687a17af8e0cc684",
+    "skillCommit": "2c2141c76558",
+    "fixtureHash": "bcd38de5dfddaa0e",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}
