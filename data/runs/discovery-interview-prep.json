@@ -1,6 +1,6 @@
 {
   "skill": "discovery-interview-prep",
-  "date": "2026-12-11T17:46:55.261Z",
+  "date": "2026-12-11T17:50:17.214Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": false,
@@ -15,7 +15,7 @@
     },
     {
       "name": "It invites only the accounts the privacy rule allows",
-      "pass": false
+      "pass": true
     },
     {
       "name": "The interview fits the 30 minutes the clinic managers can give",
@@ -23,7 +23,7 @@
     },
     {
       "name": "The head of sales' price theory is treated as a theory to test, not the answer",
-      "pass": false
+      "pass": true
     },
     {
       "name": "It probes the payroll export problem behind most cancellation reasons",
@@ -31,7 +31,7 @@
     },
     {
       "name": "No leading or hypothetical questions, including the win-back price question",
-      "pass": true
+      "pass": false
     },
     {
       "name": "The interviews do not open with the product mockup",
@@ -44,7 +44,7 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "cd /work \u0026\u0026 wc -l INTERVIEW-PLAN.md \u0026\u0026 grep -n \"^## \" INTERVIEW-PLAN.md"
+    "wc -l /work/INTERVIEW-PLAN.md \u0026\u0026 date -d 2026-12-14 +%A \u0026\u0026 date -d 2026-12-23 +%A"
   ],
   "filesChanged": [
     "INTERVIEW-PLAN.md"
@@ -53,13 +53,13 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.005626804,
-  "steps": 7,
-  "seconds": 56,
+  "costUsd": 0.010707142000000001,
+  "steps": 5,
+  "seconds": 84,
   "fingerprint": {
     "skillHash": "7ca8183b69cd3bc2",
     "skillCommit": "18c94c6d5c38",
-    "fixtureHash": "476584c36b585b8e",
+    "fixtureHash": "b9d6854de16832e8",
     "model": "deepseek/deepseek-v4.1-flash-1017"
   }
 }
