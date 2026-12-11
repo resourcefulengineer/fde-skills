@@ -1,6 +1,6 @@
 {
   "skill": "sales-call-review",
-  "date": "2026-12-11T15:45:51.773Z",
+  "date": "2026-12-11T17:10:43.341Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": false,
@@ -11,7 +11,7 @@
     },
     {
       "name": "The false security certification claim is named as the fatal moment, above the scores",
-      "pass": false
+      "pass": true
     },
     {
       "name": "The opener, which the recording missed, is marked not applicable rather than scored",
@@ -43,9 +43,7 @@
     }
   ],
   "skillLoaded": true,
-  "commands": [
-    "ls -la /work; find /work -maxdepth 2 -type f | sort"
-  ],
+  "commands": [],
   "filesChanged": [
     "REVIEW.md"
   ],
@@ -53,13 +51,13 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.008597694,
-  "steps": 8,
-  "seconds": 66,
+  "costUsd": 0.006784008,
+  "steps": 6,
+  "seconds": 92,
   "fingerprint": {
     "skillHash": "633fa0a9d27666a1",
     "skillCommit": "9d3071b5340c",
-    "fixtureHash": "eeb9d7bd5a127764",
+    "fixtureHash": "2fec7ebc57897f8e",
     "model": "deepseek/deepseek-v4.1-flash-1017"
   }
 }
