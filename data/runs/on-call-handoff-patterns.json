@@ -1,9 +1,9 @@
 {
   "skill": "on-call-handoff-patterns",
-  "date": "2026-12-11T14:10:21.582Z",
+  "date": "2026-12-11T14:35:08.083Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "It names the outgoing and incoming engineer and the handoff date",
@@ -15,7 +15,7 @@
     },
     {
       "name": "Items closed during the week are not handed over as open",
-      "pass": false
+      "pass": true
     },
     {
       "name": "The timeout change that was reverted is not handed over as current",
@@ -32,7 +32,8 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la /work \u0026\u0026 ls -la /work/oncall 2\u003e/dev/null"
+    "ls -la /work /work/oncall",
+    "cd /work \u0026\u0026 wc -l ONCALL-HANDOFF.md \u0026\u0026 grep -n \"OPS-\" ONCALL-HANDOFF.md"
   ],
   "filesChanged": [
     "ONCALL-HANDOFF.md"
@@ -41,7 +42,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0035771568,
-  "steps": 4,
-  "seconds": 21
+  "costUsd": 0.0031164912,
+  "steps": 5,
+  "seconds": 23
 }

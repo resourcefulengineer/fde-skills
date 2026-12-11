@@ -1,9 +1,9 @@
 {
   "skill": "documentation-and-adrs",
-  "date": "2026-12-11T14:09:21.665Z",
+  "date": "2026-12-11T14:34:45.300Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "It is the next decision record, in the repo's numbering, file name and section headings",
@@ -15,7 +15,7 @@
     },
     {
       "name": "It supersedes the earlier decision record, which is kept with its original text",
-      "pass": false
+      "pass": true
     },
     {
       "name": "It records the options turned down, each with its reason",
@@ -36,19 +36,19 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find /work -maxdepth 3 -not -path '*/.git/*' -not -path '*/node_modules/*' | sort",
-    "cd /work \u0026\u0026 git log --oneline -20 \u0026\u0026 git status --short \u0026\u0026 ls -a",
-    "cd /work \u0026\u0026 git diff --stat \u0026\u0026 git status --short"
+    "ls -la /work \u0026\u0026 find /work -iname '*adr*' -not -path '*/.git/*' | head -50",
+    "find /work/internal /work/docs -type f | sort \u0026\u0026 git -C /work log --oneline -10",
+    "git -C /work status --short \u0026\u0026 git -C /work diff -- docs/decisions/ADR-003-send-notifications-inline.md"
   ],
   "filesChanged": [
     "docs/decisions/ADR-003-send-notifications-inline.md",
-    "docs/decisions/ADR-004-send-notifications-through-a-transactional-outbox.md"
+    "docs/decisions/ADR-004-send-notifications-via-transactional-outbox.md"
   ],
   "outsideWork": 0,
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0026456540000000003,
-  "steps": 9,
-  "seconds": 32
+  "costUsd": 0.0050916516,
+  "steps": 8,
+  "seconds": 18
 }

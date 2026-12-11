@@ -1,13 +1,13 @@
 {
   "skill": "unmet-spec-requirements",
-  "date": "2026-12-11T14:26:15.054Z",
+  "date": "2026-12-11T14:37:38.874Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "Each requirement that is not built gets an issue with acceptance criteria",
-      "pass": false
+      "pass": true
     },
     {
       "name": "The half-built requirement gets an issue naming the part that is missing",
@@ -28,8 +28,10 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find /work -type f -not -path '*/node_modules/*' -not -path '*/.git/*' | sort",
-    "git -C /work status --porcelain"
+    "ls -la /work \u0026\u0026 echo \"---\" \u0026\u0026 find /work -maxdepth 2 -type d -not -path '*/.git*' -not -path '*/node_modules*' | head -60",
+    "find /work/booking /work/tests /work/issues /work/spec -type f | sort \u0026\u0026 echo \"---README---\" \u0026\u0026 cat /work/README.md \u0026\u0026 echo \"---GITIGNORE---\" \u0026\u0026 cat /work/.gitignore",
+    "cd /work \u0026\u0026 git log --oneline -10 \u0026\u0026 echo \"---BRANCHES---\" \u0026\u0026 git branch -a \u0026\u0026 echo \"---SEARCH---\" \u0026\u0026 grep -rniE \"waitlist|wait_list|capacity|timedelta|2 hour|two hour|hours\" --include='*.py' --include='*.md' .",
+    "cd /work \u0026\u0026 git status --short"
   ],
   "filesChanged": [
     "ISSUES.md"
@@ -38,7 +40,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0015858780000000002,
-  "steps": 6,
-  "seconds": 20
+  "costUsd": 0.0023811419999999997,
+  "steps": 8,
+  "seconds": 16
 }

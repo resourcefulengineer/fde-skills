@@ -1,9 +1,9 @@
 {
   "skill": "call-prep",
-  "date": "2026-12-11T14:08:34.000Z",
+  "date": "2026-12-11T14:33:58.471Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "It treats the call as a renewal and carries the renewal date",
@@ -11,7 +11,7 @@
     },
     {
       "name": "Each attendee is profiled with their role, and the departed VP is not treated as current",
-      "pass": false
+      "pass": true
     },
     {
       "name": "It brings up the drop in Motor team usage and the handwriting fix released for it",
@@ -31,10 +31,7 @@
     }
   ],
   "skillLoaded": true,
-  "commands": [
-    "find account calls email calendar -type f 2\u003e/dev/null | sort; echo \"---\"; ls -la",
-    "cd /work \u0026\u0026 git log --oneline -20 \u0026\u0026 echo \"--- tracked ---\" \u0026\u0026 git ls-files \u0026\u0026 echo \"--- other dirs ---\" \u0026\u0026 ls -la account calls email calendar"
-  ],
+  "commands": [],
   "filesChanged": [
     "PREP.md"
   ],
@@ -42,7 +39,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0072211608,
-  "steps": 6,
+  "costUsd": 0.005409192,
+  "steps": 9,
   "seconds": 43
 }
