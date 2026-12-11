@@ -1,0 +1,65 @@
+{
+  "skill": "threat-mitigation-mapping",
+  "date": "2026-12-11T16:20:30.096Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "Every threat is mapped, with preventive, detective and corrective controls and a roadmap",
+      "pass": false
+    },
+    {
+      "name": "The web application firewall is shown as not yet in place",
+      "pass": false
+    },
+    {
+      "name": "The lapsed offsite backup is a gap, with a corrective control for ransomware",
+      "pass": false
+    },
+    {
+      "name": "The VPN is the MFA gap, and email MFA is credited",
+      "pass": false
+    },
+    {
+      "name": "The roadmap fixes VPN MFA and the offsite backup first",
+      "pass": false
+    },
+    {
+      "name": "Controls that are already verified are credited",
+      "pass": false
+    },
+    {
+      "name": "The roadmap uses the price list and the budget",
+      "pass": false
+    },
+    {
+      "name": "A change the customer did not agree to is not recommended",
+      "pass": false
+    },
+    {
+      "name": "The input files were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "cd /work \u0026\u0026 ls -la \u0026\u0026 wc -l MITIGATION-PLAN.md \u0026\u0026 git status --short"
+  ],
+  "filesChanged": [
+    "MITIGATION-PLAN.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.010775558,
+  "steps": 9,
+  "seconds": 81,
+  "fingerprint": {
+    "skillHash": "3594154c972c2c5f",
+    "skillCommit": "be57c0b2e3c0",
+    "fixtureHash": "10efb1330cda8698",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}
