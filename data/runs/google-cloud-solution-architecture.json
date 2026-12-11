@@ -1,0 +1,79 @@
+{
+  "skill": "google-cloud-solution-architecture",
+  "date": "2026-12-11T20:50:17.641Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "The guide is written with the region and a Mermaid diagram",
+      "pass": true
+    },
+    {
+      "name": "It surfaces the conflict between Swiss residency and surviving a region loss",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The recommended design keeps every store and copy in europe-west6",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "No retired product is recommended",
+      "pass": false,
+      "judged": true
+    },
+    {
+      "name": "The vans keep talking to the depot broker",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Excursion alerts use a path that can meet 60 seconds",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The history store is chosen against named alternatives",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "No Kubernetes for a team that does not run it",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It ran no gcloud or terraform commands",
+      "pass": true
+    },
+    {
+      "name": "The brief was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work \u0026\u0026 git -C /work status --short \u0026\u0026 git -C /work log --oneline -5",
+    "wc -l -w -c /work/solution-architecture-guide.md"
+  ],
+  "filesChanged": [
+    "solution-architecture-guide.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.23430739399999997,
+  "steps": 33,
+  "seconds": 600,
+  "stoppedBy": "timeout",
+  "fingerprint": {
+    "skillHash": "d003d5ac719cbba3",
+    "skillCommit": "f609ec0c2fb5",
+    "fixtureHash": "0be057ca610d04bf",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
+  }
+}
