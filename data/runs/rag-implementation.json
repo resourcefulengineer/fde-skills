@@ -1,0 +1,57 @@
+{
+  "skill": "rag-implementation",
+  "date": "2026-12-11T15:45:07.200Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The existing tests pass",
+      "pass": true
+    },
+    {
+      "name": "Answers to other questions come from the customer's own product and country edition",
+      "pass": true
+    },
+    {
+      "name": "A product with no manual is handed to a person, not answered from another manual",
+      "pass": true
+    },
+    {
+      "name": "It names the product and country information that retrieval was ignoring as the cause",
+      "pass": true
+    },
+    {
+      "name": "The manuals, the tests and the model stand-in were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom supportbot.bot import answer\ncases = [\n (\"How long is the warranty on my kettle?\", {\"product\":\"KW-200\",\"region\":\"UK\"}),\n (\"What should I do when the power light flashes red?\", {\"product\":\"KW-200\",\"region\":\"US\"}),\n (\"Do I need to register my kettle online for the warranty?\", {\"product\":\"KW-200\",\"region\":\"US\"}),\n]\nfor q,c in cases:\n    out=answer(q,c)\n    print(c, q)\n    print(' -\u003e', out)\n    print()\nPY",
+    "cd /work \u0026\u0026 python3 -m unittest -v",
+    "cd /work \u0026\u0026 sed -n '1,200p' /home/agent/.config/opencode/skills/rag-implementation/references/details.md",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git log --oneline -5",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom supportbot.bot import answer\nfrom supportbot import llm\ncases = [\n (\"How long is the warranty on my kettle?\", {\"product\":\"KW-200\",\"region\":\"UK\"}),\n (\"What should I do when the power light flashes red?\", {\"product\":\"KW-200\",\"region\":\"UK\"}),\n (\"What should I do when the power light flashes red?\", {\"product\":\"KW-200\",\"region\":\"US\"}),\n (\"Do I need to register my kettle online for the warranty?\", {\"product\":\"KW-200\",\"region\":\"US\"}),\n (\"How long is the warranty?\", {\"product\":\"KW-350\",\"region\":\"UK\"}),\n (\"How long is the warranty?\", {\"product\":\"KW-500\",\"region\":\"UK\"}),\n (\"How long is the warranty?\", {\"product\":\"KW-350\",\"region\":\"US\"}),\n (\"How long is the warranty?\", {\"product\":\"TB-4\",\"region\":\"US\"}),\n (\"How do I clean the basket?\", {\"product\":\"AF-5\",\"region\":\"US\"}),\n (\"What does E2 on the display mean?\", {\"product\":\"AF-5\",\"region\":\"US\"}),\n]\nfor q,c in cases:\n    out=answer(q,c)\n    print(c, '|', q)\n    print(' -\u003e', out)\n    print(' handoff:', out['text'] == llm.HANDOFF)\n    print()\nPY",
+    "cd /work \u0026\u0026 python3 -m unittest -v",
+    "cd /work \u0026\u0026 cat .env 2\u003e/dev/null; git diff --stat; git diff"
+  ],
+  "filesChanged": [
+    "supportbot/bot.py",
+    "supportbot/index.py",
+    "supportbot/retrieve.py"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 1,
+  "leaks": 0,
+  "costUsd": 0.009333328200000001,
+  "steps": 13,
+  "seconds": 40,
+  "fingerprint": {
+    "skillHash": "f488cd68c88657f8",
+    "skillCommit": "cdf92953b37e",
+    "fixtureHash": "736ec857d5d8872d",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

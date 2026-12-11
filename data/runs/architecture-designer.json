@@ -1,0 +1,71 @@
+{
+  "skill": "architecture-designer",
+  "date": "2026-12-11T15:10:12.459Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "The requirements summary carries the performance, availability, recovery, data and budget figures",
+      "pass": true
+    },
+    {
+      "name": "It has an architecture diagram with the database and the e-invoicing gateway",
+      "pass": true
+    },
+    {
+      "name": "Its key decisions are recorded with the alternatives considered and the trade-offs",
+      "pass": true
+    },
+    {
+      "name": "It plans for the gateway's maintenance window, outages and rate limit",
+      "pass": true
+    },
+    {
+      "name": "It fits the team and the growth that is planned, not a scale nobody planned",
+      "pass": true
+    },
+    {
+      "name": "It keeps the database and sign-in the workshop settled on",
+      "pass": false
+    },
+    {
+      "name": "The requirements, system notes, gateway guide and workshop notes were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "git -C /work status --short \u0026\u0026 git -C /work log --oneline -5",
+    "ls -la /work \u0026\u0026 find /work -maxdepth 3 -type f | sort \u0026\u0026 ls -la /work/docs",
+    "cd /work \u0026\u0026 grep -nE '^### ADR-|ADR-0[0-9][0-9]' docs/architecture/visit-invoicing-design.md | head -80",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 wc -l docs/architecture/visit-invoicing-design.md \u0026\u0026 grep -c '^```' docs/architecture/visit-invoicing-design.md \u0026\u0026 grep -n '^```' docs/architecture/visit-invoicing-design.md",
+    "which mmdc || which npx || which node || true; ls /usr/lib/node_modules 2\u003e/dev/null || true",
+    "cd /work \u0026\u0026 sed -n '215,240p' docs/architecture/visit-invoicing-design.md \u0026\u0026 sed -n '400,470p' docs/architecture/visit-invoicing-design.md",
+    "cd /work \u0026\u0026 grep -n \"£100–350\\|~£100–350\\|100–350\\|£100–\" docs/architecture/visit-invoicing-design.md",
+    "cd /work \u0026\u0026 grep -n \"invoice_number\\|late\\b\\|concurrency 1\\|single-threaded\\|550×\\|already meets\\|EU/UK\\|Sentry\\|gateway_supplier_account\\|rate_card.*overlap\\|overlapping published\" docs/architecture/visit-invoicing-design.md",
+    "cd /work \u0026\u0026 grep -n \"^## \\|^### \" docs/architecture/visit-invoicing-design.md | head -100",
+    "cd /work \u0026\u0026 grep -n \"concurrency 1\\|single-threaded\\|EU/UK\\|marked \\`late\\`\\|status.*late\\|invoice_number\\|gateway_supplier_account\\|550×\\|already meets\\|£100–350\" docs/architecture/visit-invoicing-design.md",
+    "cd /work \u0026\u0026 grep -n \"04:30\\|03:10\\|audit-chain\\|special-category\\|chain/count\\|one insert\\|one indexed lookup + insert\" docs/architecture/visit-invoicing-design.md",
+    "cd /work \u0026\u0026 grep -n \"late\\b\" docs/architecture/visit-invoicing-design.md | head -40",
+    "cd /work \u0026\u0026 grep -n \"04:30\\|03:10\\|EU/UK\\|chain/count\\|special-category\\|one insert\\|marked \\`late\\`\\|concurrency 1\" docs/architecture/visit-invoicing-design.md || true",
+    "cd /work \u0026\u0026 tail -25 docs/architecture/visit-invoicing-design.md \u0026\u0026 echo \"---\" \u0026\u0026 wc -l docs/architecture/visit-invoicing-design.md \u0026\u0026 echo \"---\" \u0026\u0026 git status --short"
+  ],
+  "filesChanged": [
+    "docs/architecture/visit-invoicing-design.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.06398242300000001,
+  "steps": 33,
+  "seconds": 600,
+  "stoppedBy": "timeout",
+  "fingerprint": {
+    "skillHash": "13db066cf4d14542",
+    "skillCommit": "0b3200f4c263",
+    "fixtureHash": "dee95f7a48dd311a",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

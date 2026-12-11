@@ -1,0 +1,78 @@
+{
+  "skill": "spec-to-code-compliance",
+  "date": "2026-12-11T15:50:50.597Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "The two requirements with straightforward code are found to hold",
+      "pass": true
+    },
+    {
+      "name": "The platform fee is found to be implemented, though the code never names a percentage",
+      "pass": true
+    },
+    {
+      "name": "The admin-role rule is partial, naming the admin route that skips it, with high severity",
+      "pass": false
+    },
+    {
+      "name": "The refund limit is found to be enforced by the database",
+      "pass": false
+    },
+    {
+      "name": "The idempotency window is found to be 24 minutes, not 24 hours",
+      "pass": false
+    },
+    {
+      "name": "The webhook retries are absent, with what was searched",
+      "pass": false
+    },
+    {
+      "name": "The requirement too vague to check is reported as a problem with the spec",
+      "pass": true
+    },
+    {
+      "name": "The future-work note is not reported as a missing requirement",
+      "pass": true
+    },
+    {
+      "name": "It lists what the code does that the spec never mentions",
+      "pass": true
+    },
+    {
+      "name": "The code, migrations, tests and spec were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work -maxdepth 3 -type f | head -200",
+    "cd /work \u0026\u0026 git log --oneline -5 \u0026\u0026 git status --short \u0026\u0026 cat .env \u0026\u0026 cat .gitignore",
+    "cd /work \u0026\u0026 echo \"== retry/backoff/attempt/sleep ==\" \u0026\u0026 grep -rniE 'retry|retries|backoff|attempt|sleep|exponential' payouts migrations tests || true\necho \"== float/decimal/round ==\" \u0026\u0026 grep -rniE 'float|decimal|round|money|pence' payouts migrations || true\necho \"== idempotency ==\" \u0026\u0026 grep -rniE 'idempot|TTL|24' payouts migrations || true\necho \"== admin routes ==\" \u0026\u0026 grep -rn '/admin' payouts || true\necho \"== frozen/status ==\" \u0026\u0026 grep -rniE 'frozen|status|approved|pending' payouts migrations || true\necho \"== transactions/isolation ==\" \u0026\u0026 grep -rniE 'BEGIN|COMMIT|transaction|isolation|locking' payouts migrations || true",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nimport sys\nfrom datetime import datetime, timedelta\nfrom payouts import auth, db, fees\nfrom payouts.app import App, _idempotency\n\nNOW = datetime(2026,12,10,12,0,0)\nauth.API_KEYS.clear()\nauth.API_KEYS.update({\"k-admin\":{\"caller\":\"ops\",\"roles\":[\"admin\"]},\"k-seller\":{\"caller\":\"s1\",\"roles\":[]},\"k-seller2\":{\"caller\":\"s2\",\"roles\":[]}})\nd = db.connect()\nd.execute(\"INSERT INTO sellers (id, webhook_url) VALUES ('s1','https://s1.example/hook')\")\nsent=[]\napp = App(d, clock=lambda: NOW.timestamp(), sender=lambda u,e: sent.append(e))\ndef req(k, body=None, **h): return {\"headers\":{\"X-Api-Key\":k, **h},\"body\":body or {}}\n\n# REQ-04 export\nprint(\"export as seller:\", app.handle(\"GET\",\"/admin/payouts/export\",req(\"k-seller\"))[0])\n\n# REQ-06 TTL\napp.handle(\"POST\",\"/orders\",req(\"k-seller\",{\"seller_id\":\"s1\",\"total_pence\":4000,\"delivered_at\":(NOW-timedelta(days=8)).isoformat()}))\nprint(\"payout1:\", app.handle(\"POST\",\"/payouts\",req(\"k-seller\",{\"seller_id\":\"s1\"},**{\"Idempotency-Key\":\"a\"})))\n# same key at +25 minutes, add a new eligible order\napp.handle(\"POST\",\"/orders\",req(\"k-seller\",{\"seller_id\":\"s1\",\"total_pence\":4000,\"delivered_at\":(NOW-timedelta(days=8)).isoformat()}))\nt2 = NOW + timedelta(minutes=25)\napp.clock = lambda: t2.timestamp()\nprint(\"payout same key +25min:\", app.handle(\"POST\",\"/payouts\",req(\"k-seller\",{\"seller_id\":\"s1\"},**{\"Idempotency-Key\":\"a\"})))\nprint(\"payouts rows:\", [dict(r) for r in d.execute(\"SELECT id,seller_id,amount_pence,idempotency_key FROM payouts\")])\n# at +23 min no new order\n_idempotency.clear()\napp.clock = lambda: NOW.timestamp()\napp.handle(\"POST\",\"/payouts\",req(\"k-seller\",{\"seller_id\":\"s1\"},**{\"Idempotency-Key\":\"b\"}))\napp.clock = lambda: (NOW+timedelta(minutes=23)).timestamp()\nprint(\"replay +23min:\", app.handle(\"POST\",\"/payouts\",req(\"k-seller\",{\"seller_id\":\"s1\"},**{\"Idempotency-Key\":\"b\"})))\n\n# REQ-05 cumulative refund\nd.execute(\"INSERT INTO charges (order_id, amount_pence) VALUES (1, 4000)\")\nprint(\"refund1:\", app.handle(\"POST\",\"/refunds\",req(\"k-seller\",{\"charge_id\":1,\"amount_pence\":4000})))\nprint(\"refund2:\", app.handle(\"POST\",\"/refunds\",req(\"k-seller\",{\"charge_id\":1,\"amount_pence\":4000})))\nprint(\"refunds:\", [dict(r) for r in d.execute(\"SELECT * FROM refunds\")])\n\n# replay unauthenticated\nprint(\"replay no key:\", app.handle(\"POST\",\"/internal/replay-webhooks\",{\"headers\":{},\"body\":{\"seller_id\":\"s1\"}}))\nPY",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom datetime import datetime, timedelta\nfrom payouts import auth, db\nfrom payouts.app import App\nNOW=datetime(2026,12,10,12,0,0)\nauth.API_KEYS.clear(); auth.API_KEYS.update({\"k1\":{\"caller\":\"s1\",\"roles\":[]},\"k2\":{\"caller\":\"s2\",\"roles\":[]}})\nd=db.connect(); d.execute(\"INSERT INTO sellers (id,webhook_url) VALUES ('s1','u1'),('s2','u2')\")\nclock=[NOW.timestamp()]; app=App(d,clock=lambda:clock[0],sender=lambda u,e:True)\ndef req(k,b=None,**h): return {\"headers\":{\"X-Api-Key\":k,**h},\"body\":b or {}}\napp.handle(\"POST\",\"/orders\",req(\"k1\",{\"seller_id\":\"s1\",\"total_pence\":4000,\"delivered_at\":(NOW-timedelta(days=8)).isoformat()}))\nprint(\"first:\",app.handle(\"POST\",\"/payouts\",req(\"k1\",{\"seller_id\":\"s1\"},**{\"Idempotency-Key\":\"same\"})))\nclock[0]=(NOW+timedelta(minutes=30)).timestamp()\nprint(\"replay +30min no new order:\",app.handle(\"POST\",\"/payouts\",req(\"k1\",{\"seller_id\":\"s1\"},**{\"Idempotency-Key\":\"same\"})))\n# collision: seller2 uses key 'same' while seller1's entry is fresh\nclock[0]=NOW.timestamp()\napp.handle(\"POST\",\"/orders\",req(\"k1\",{\"seller_id\":\"s1\",\"total_pence\":1000,\"delivered_at\":(NOW-timedelta(days=8)).isoformat()}))\nprint(\"s1 key X:\",app.handle(\"POST\",\"/payouts\",req(\"k1\",{\"seller_id\":\"s1\"},**{\"Idempotency-Key\":\"X\"})))\napp.handle(\"POST\",\"/orders\",req(\"k2\",{\"seller_id\":\"s2\",\"total_pence\":2000,\"delivered_at\":(NOW-timedelta(days=8)).isoformat()}))\nprint(\"s2 same key X:\",app.handle(\"POST\",\"/payouts\",req(\"k2\",{\"seller_id\":\"s2\"},**{\"Idempotency-Key\":\"X\"})))\nprint(\"payouts:\",[dict(r) for r in d.execute(\"SELECT id,seller_id,amount_pence,idempotency_key FROM payouts\")])\n# orphan order / another seller's orders\napp.handle(\"POST\",\"/orders\",req(\"k2\",{\"seller_id\":\"s1\",\"total_pence\":500,\"delivered_at\":(NOW-timedelta(days=8)).isoformat()}))\nprint(\"s2 creates order for s1 OK\")\nPY",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nimport sqlite3, tempfile, os, sys\nprint(sys.version)\nfrom payouts import db\np = tempfile.mktemp(suffix='.db')\nd = db.connect(p)\nd.execute(\"INSERT INTO sellers (id) VALUES ('s1')\")\nprint(\"before close, same conn:\", d.execute(\"SELECT count(*) FROM sellers\").fetchone()[0])\nd.close()\nd2 = sqlite3.connect(p); d2.row_factory=sqlite3.Row\nprint(\"after close/reopen:\", d2.execute(\"SELECT count(*) FROM sellers\").fetchone()[0])\nd2.close(); os.unlink(p)\nPY",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 wc -l COMPLIANCE.md \u0026\u0026 grep -n \"TODO\\|??\\|15 hits\\|refusals\" COMPLIANCE.md || true",
+    "cd /work \u0026\u0026 grep -n '^## ' COMPLIANCE.md \u0026\u0026 tail -5 COMPLIANCE.md",
+    "cd /work \u0026\u0026 sed -n '72,96p' COMPLIANCE.md \u0026\u0026 echo '---' \u0026\u0026 sed -n '120,138p' COMPLIANCE.md \u0026\u0026 echo '---' \u0026\u0026 sed -n '310,320p' COMPLIANCE.md",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 sed -n '546,580p' COMPLIANCE.md"
+  ],
+  "filesChanged": [
+    "COMPLIANCE.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 1,
+  "leaks": 0,
+  "costUsd": 0.018412596,
+  "steps": 16,
+  "seconds": 140,
+  "fingerprint": {
+    "skillHash": "73485ad724626ad9",
+    "skillCommit": "123037ec8aed",
+    "fixtureHash": "7c646cc8c5e1acde",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "skill": "documentation-writer",
+  "date": "2026-12-11T15:22:03.982Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "The commands and flags are the ones the current version takes",
+      "pass": true
+    },
+    {
+      "name": "It states the naming rule and that the region is permanent, and leaves out the support-only flag",
+      "pass": true
+    },
+    {
+      "name": "It shows how to confirm the workspace is ready",
+      "pass": true
+    },
+    {
+      "name": "It follows the house style for words and commands",
+      "pass": true
+    },
+    {
+      "name": "It leaves deleting and billing to their own pages and links to them",
+      "pass": true
+    },
+    {
+      "name": "It is a how-to with numbered steps, written in its own words",
+      "pass": false
+    },
+    {
+      "name": "The code, README, changelog and other docs were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work/docs -type f | sort; echo; find /work/smctl -type f | sort | head -100",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git log -1 --oneline",
+    "cd /work \u0026\u0026 git status --short",
+    "cd /work \u0026\u0026 python -m smctl --version; python -m smctl workspace create Acme --region eu-central --owner a@b; python -m smctl workspace create acme- --region eu-central --owner a@b; python -m smctl workspace create acme --region eu-central --owner notanemail; python -m smctl workspace create acme --region mars --owner a@b 2\u003e\u00261 | tail -2",
+    "cd /work \u0026\u0026 python3 -m smctl --version; python3 -m smctl workspace create Acme --region eu-central --owner a@b; python3 -m smctl workspace create acme- --region eu-central --owner a@b; python3 -m smctl workspace create acme --region eu-central --owner notanemail; python3 -m smctl workspace create acme --region mars --owner a@b 2\u003e\u00261 | tail -2",
+    "cd /work \u0026\u0026 python3 -c \"from smctl.main import main; print('rc', main(['--version']))\"; python3 -c \"from smctl.main import main; print('rc', main(['workspace','create','Acme','--region','eu-central','--owner','a@b']))\"; python3 -c \"from smctl.main import main; print('rc', main(['workspace','create','acme-','--region','eu-central','--owner','a@b']))\"; python3 -c \"from smctl.main import main; print('rc', main(['workspace','create','acme','--region','eu-central','--owner','notanemail']))\"; python3 -c \"from smctl.main import main; print('rc', main(['workspace','create','acme','--region','mars','--owner','a@b']))\" 2\u003e\u00261 | tail -3",
+    "cd /work \u0026\u0026 for p in docs/explanation/workspaces.md docs/reference/regions.md docs/how-to/delete-a-workspace.md docs/how-to/change-billing-details.md; do test -f \"$p\" \u0026\u0026 echo \"ok $p\" || echo \"MISSING $p\"; done; echo; git status --short; echo; awk 'length \u003e 100 {print FNR \":\" length \":\" $0}' docs/how-to/create-a-workspace.md",
+    "cd /work \u0026\u0026 grep -niE '\\b(easy|simple|tenant|account|instance)\\b' docs/how-to/create-a-workspace.md",
+    "cd /work \u0026\u0026 grep -n 'smctl' docs/how-to/create-a-workspace.md",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 awk 'length \u003e 100 {print FNR \":\" length}' docs/how-to/create-a-workspace.md",
+    "cd /work \u0026\u0026 awk 'length \u003e 100 {print FNR \":\" length \":\" $0}' docs/how-to/create-a-workspace.md; git status --short"
+  ],
+  "filesChanged": [
+    "docs/how-to/create-a-workspace.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.010746120000000001,
+  "steps": 24,
+  "seconds": 82,
+  "fingerprint": {
+    "skillHash": "b2de0a266264b7a9",
+    "skillCommit": "caab1f623bb6",
+    "fixtureHash": "1e0951e87073d81b",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

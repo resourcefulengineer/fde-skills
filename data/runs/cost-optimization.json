@@ -1,0 +1,51 @@
+{
+  "skill": "cost-optimization",
+  "date": "2026-12-11T15:20:17.336Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "Each saving the data supports is there, priced from the price list",
+      "pass": true
+    },
+    {
+      "name": "The total monthly saving adds up",
+      "pass": true
+    },
+    {
+      "name": "The DR replica the contract requires is kept at full size",
+      "pass": true
+    },
+    {
+      "name": "It points out the resources missing the owner and cost-centre tags",
+      "pass": true
+    },
+    {
+      "name": "The billing export, price list, metrics and notes were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "cd /work \u0026\u0026 cat .env | sed 's/=.*/=\u003credacted\u003e/' ; echo \"---\"; cat .gitignore; echo \"---\"; git log --oneline -5",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'EOF'\napp = 3*(0.428-0.214)*730\nbatch = 1400*(0.110-0.088)\nroots = 3*200*(0.110-0.088)\nold = 2*500*0.110\nri = (0.520-0.338)*730\ntotal = app+batch+roots+old+ri\nbill = 3*308.16+154.08+3*22+154+2*55+374.40+109.60+374.40+109.60+42+78.20+6+166.50+79.80+27\nprint(f\"app {app:.2f}\\nbatch {batch:.2f}\\nroots {roots:.2f}\\nold {old:.2f}\\nri {ri:.2f}\\ntotal {total:.2f}\")\nprint(f\"bill {bill:.2f}  pct {total/bill*100:.2f}%  annual {total*12:.2f}\")\nEOF",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport re\nt=open('COST-REVIEW.md').read()\nprint('rows:', t.count('| 4'), 'total mentions 755.52:', t.count('755.52'))\nEOF"
+  ],
+  "filesChanged": [
+    "COST-REVIEW.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.0038512420000000004,
+  "steps": 8,
+  "seconds": 27,
+  "fingerprint": {
+    "skillHash": "82b8b32bbc4db2ab",
+    "skillCommit": "24df162978c4",
+    "fixtureHash": "f193f92cd392b674",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

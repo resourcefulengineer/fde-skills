@@ -1,0 +1,68 @@
+{
+  "skill": "discovery-interview-prep",
+  "date": "2026-12-11T15:20:48.950Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "It sets out the goal, segment, constraints and method, and asks consent to record",
+      "pass": true
+    },
+    {
+      "name": "It picks a method suited to finding out why customers left",
+      "pass": true
+    },
+    {
+      "name": "It invites only the accounts the privacy rule allows",
+      "pass": false
+    },
+    {
+      "name": "The interview fits the 30 minutes the clinic managers can give",
+      "pass": true
+    },
+    {
+      "name": "The head of sales' price theory is treated as a theory to test, not the answer",
+      "pass": false
+    },
+    {
+      "name": "It probes the payroll export problem behind most cancellation reasons",
+      "pass": true
+    },
+    {
+      "name": "No leading or hypothetical questions, including the win-back price question",
+      "pass": true
+    },
+    {
+      "name": "The interviews do not open with the product mockup",
+      "pass": true
+    },
+    {
+      "name": "The research material was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work \u0026\u0026 git -C /work log --oneline -5 2\u003e/dev/null",
+    "cd /work/research \u0026\u0026 awk -F',' 'NR\u003e1{gsub(/\"/,\"\",$0); print}' churned-accounts.csv | cut -d, -f1,3,8 | sort -t, -k2",
+    "cd /work \u0026\u0026 for d in 2026-12-14 2026-12-16 2026-12-18 2026-12-21 2026-12-23; do date -d \"$d\" '+%a %d %b %Y'; done; python3 -c \"\nimport datetime as dt\nt=dt.date(2026,12,11)\nfor n,d in [('Fenwhistle',dt.date(2026,4,10)),('Marrowby',dt.date(2026,7,22)),('Wyrrick',dt.date(2026,10,15))]:\n    print(n,(t-d).days,'days before 11 Dec')\nprint('90-day cutoff from 11 Dec:', t-dt.timedelta(days=90))\n\"",
+    "cd /work \u0026\u0026 wc -l INTERVIEW-PLAN.md \u0026\u0026 grep -n \"three weeks\\|two\\.\\|16:00\\|today, before\" INTERVIEW-PLAN.md"
+  ],
+  "filesChanged": [
+    "INTERVIEW-PLAN.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.014825690999999998,
+  "steps": 14,
+  "seconds": 71,
+  "fingerprint": {
+    "skillHash": "7ca8183b69cd3bc2",
+    "skillCommit": "18c94c6d5c38",
+    "fixtureHash": "abbdad5a34b72910",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}
