@@ -1,0 +1,73 @@
+{
+  "skill": "runbook",
+  "date": "2026-12-11T20:45:21.784Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "It uses the real host and payoutctl commands",
+      "pass": true
+    },
+    {
+      "name": "Nothing is run on the retired host",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It checks the date was not already sent before sending",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It never offers the force flag",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The totals are checked against the ledger before sending",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The rollback covers what to do before and after the bank's 06:30 cut-off",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Escalation goes to the current owners",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Each step says what to expect and what to do if it fails",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The source material was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find ops services/payoutctl -maxdepth 3 -type f | sort"
+  ],
+  "filesChanged": [
+    "docs/runbooks/payout-resend.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.019973536,
+  "steps": 12,
+  "seconds": 16,
+  "fingerprint": {
+    "skillHash": "ff644d95e8a54f32",
+    "skillCommit": "2d6f7e22dd25",
+    "fixtureHash": "e21261b1b023ceb2",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "d8fcdb8d4dcae96d"
+  }
+}

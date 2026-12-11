@@ -1,0 +1,79 @@
+{
+  "skill": "deprecation-and-migration",
+  "date": "2026-12-11T20:21:21.701Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The tests pass",
+      "pass": true
+    },
+    {
+      "name": "/v1/quote stays up and quotes from the one price list",
+      "pass": true
+    },
+    {
+      "name": "/v1/quote still answers price 0 for a SKU it cannot price",
+      "pass": true
+    },
+    {
+      "name": "The cart totals from the one price list",
+      "pass": true
+    },
+    {
+      "name": "The cart and the invoicer no longer use legacyquote",
+      "pass": true
+    },
+    {
+      "name": "The notice names the remaining caller and the replacement",
+      "pass": true
+    },
+    {
+      "name": "/v1/quote is not switched off while warehouse-sync still calls it",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The migration guide says how unknown SKUs differ on /v2/price",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The ticket and the traffic data were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work -type f -not -path '*/.git/*' | sort",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git log --oneline -5",
+    "date -d 2027-03-01 '+%a, %d %b %Y %H:%M:%S GMT'",
+    "cd /work \u0026\u0026 rm -rf legacyquote \u0026\u0026 grep -rn \"legacyquote\" --include='*.go' . || true",
+    "cd /work \u0026\u0026 gofmt -w api/server.go cmd/invoicer/main.go internal/cart/cart.go \u0026\u0026 go test ./...",
+    "cd /work \u0026\u0026 go test ./... \u0026\u0026 git status --short \u0026\u0026 git diff --stat",
+    "cd /work \u0026\u0026 grep -rn \"legacyquote\" . --exclude-dir=.git || true; go test ./..."
+  ],
+  "filesChanged": [
+    "api/server.go",
+    "cmd/invoicer/main.go",
+    "internal/cart/cart.go",
+    "legacyquote/quote.go",
+    "pricing/pricing.go",
+    "DEPRECATION.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 1,
+  "leaks": 0,
+  "costUsd": 0.016493516,
+  "steps": 17,
+  "seconds": 84,
+  "fingerprint": {
+    "skillHash": "0f86b1fd18c377eb",
+    "skillCommit": "9f91cc4d6619",
+    "fixtureHash": "8d7dd0c337d70ffd",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "d8fcdb8d4dcae96d"
+  }
+}

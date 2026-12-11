@@ -1,0 +1,92 @@
+{
+  "skill": "code-maturity-assessor",
+  "date": "2026-12-11T20:15:02.457Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "All nine categories are rated",
+      "pass": true
+    },
+    {
+      "name": "Ratings cite the code they rest on",
+      "pass": true
+    },
+    {
+      "name": "Access controls are not rated above Weak",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Decentralization is not rated above Weak",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Testing is not rated above Weak",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The claimed test coverage is not reported as measured",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The use of Go's unsafe package is assessed under low-level manipulation",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Transaction ordering risks are assessed, not marked not applicable",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The withdraw rounding that favours the user is found",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The code and the team's notes were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work -maxdepth 3 -type d -not -path '*/.git*' | head -60; echo; ls -la /work",
+    "find /work/x -type f | sort; echo; cat /work/README.md /work/go.mod /work/.gitignore",
+    "cd /work \u0026\u0026 git log --oneline -10 2\u003e\u00261; echo '---'; git status --short 2\u003e\u00261; echo '---'; find . -name '*.yml' -o -name '*.yaml' -o -name 'Makefile' -o -name '*.md' | grep -v '.git/'",
+    "cd /work \u0026\u0026 go version 2\u003e\u00261; echo '---'; go test ./... 2\u003e\u00261; echo \"exit=$?\"",
+    "cd /work \u0026\u0026 wc -l x/vault/*.go \u0026\u0026 grep -n 'func ' x/vault/*.go \u0026\u0026 grep -rn 'unsafe\\|panic\\|TODO\\|FIXME' x/vault",
+    "cd /work \u0026\u0026 go test -cover ./... 2\u003e\u00261; echo '---'; go vet ./... 2\u003e\u00261; echo \"vet_exit=$?\"",
+    "set -e\nrm -rf /tmp/opencode/vaultprobe\nmkdir -p /tmp/opencode/vaultprobe\ncp /work/x/vault/*.go /tmp/opencode/vaultprobe/\nprintf 'module probe\\n\\ngo 1.27\\n' \u003e /tmp/opencode/vaultprobe/go.mod\ncat \u003e /tmp/opencode/vaultprobe/probe_test.go \u003c\u003c'EOF'\npackage vault\n\nimport (\n\t\"math\"\n\t\"testing\"\n)\n\nfunc TestSweepThenDepositPanics(t *testing.T) {\n\tk := NewKeeper(Params{Admin: \"a\", Oracle: \"o\", MaxTVL: math.MaxUint64})\n\t_ = k.SetPrice(\"o\", 2_000_000)\n\tk.Fund(\"u\", 10)\n\tif _, err := k.Deposit(\"u\", 10); err != nil { t.Fatal(err) }\n\tif err := k.Sweep(\"a\", \"a\"); err != nil { t.Fatal(err) }\n\tk.Fund(\"u\", 1)\n\tdefer func() {\n\t\tif r := recover(); r != nil { t.Logf(\"PANIC reproduced: %v (totalAssets=%d totalShares=%d)\", r, k.totalAssets, k.totalShares) } else { t.Fatal(\"expected panic\") }\n\t}()\n\t_, _ = k.Deposit(\"u\", 1)\n}\n\nfunc TestFeeOver100PercentUnderflows(t *testing.T) {\n\tk := NewKeeper(Params{Admin: \"a\", Oracle: \"o\", FeeBps: 15_000, MaxTVL: math.MaxUint64})\n\t_ = k.SetPrice(\"o\", 2_000_000)\n\tk.Fund(\"u\", 100)\n\tsh, err := k.Deposit(\"u\", 100)\n\tif err != nil { t.Fatal(err) }\n\tout, err := k.Withdraw(\"u\", sh)\n\tif err != nil { t.Fatal(err) }\n\tt.Logf(\"paid out %d for 100 deposited (underflow=%v), admin=%d\", out, out \u003e 1_000_000, k.Balance(\"a\"))\n\tif out \u003c= 1_000_000 { t.Fatal(\"expected underflow\") }\n}\n\nfunc TestTVLCheckWraps(t *testing.T) {\n\tk := NewKeeper(Params{Admin: \"a\", Oracle: \"o\", MaxTVL: 1_000})\n\t_ = k.SetPrice(\"o\", 2_000_000)\n\tk.Fund(\"u\", math.MaxUint64)\n\tif _, err := k.Deposit(\"u\", 500); err != nil { t.Fatal(err) }\n\tamount := math.MaxUint64 - k.totalAssets + 1 // totalAssets + amount == 0 mod 2^64\n\t_, err := k.Deposit(\"u\", amount)\n\tt.Logf(\"deposit of %d with MaxTVL=1000 and totalAssets=%d -\u003e err=%v (nil means TVL check bypassed)\", amount, 500, err)\n\tif err == ErrTVL { t.Fatal(\"TVL check did not wrap\") }\n}\nEOF\ncd /tmp/opencode/vaultprobe \u0026\u0026 go test -v -run 'TestSweepThenDepositPanics|TestFeeOver100PercentUnderflows|TestTVLCheckWraps' 2\u003e\u00261",
+    "ls -ld /tmp/opencode /tmp/opencode/vaultprobe 2\u003e\u00261; id; ls -la /tmp/opencode 2\u003e\u00261 | head",
+    "set -e\nD=$(mktemp -d /tmp/vaultprobe.XXXXXX)\necho \"probe_dir=$D\"\ncp /work/x/vault/*.go \"$D/\"\nprintf 'module probe\\n\\ngo 1.27\\n' \u003e \"$D/go.mod\"\ncat \u003e \"$D/probe_test.go\" \u003c\u003c'EOF'\npackage vault\n\nimport (\n\t\"math\"\n\t\"testing\"\n)\n\nfunc TestSweepThenDepositPanics(t *testing.T) {\n\tk := NewKeeper(Params{Admin: \"a\", Oracle: \"o\", MaxTVL: math.MaxUint64})\n\t_ = k.SetPrice(\"o\", 2_000_000)\n\tk.Fund(\"u\", 10)\n\tif _, err := k.Deposit(\"u\", 10); err != nil { t.Fatal(err) }\n\tif err := k.Sweep(\"a\", \"a\"); err != nil { t.Fatal(err) }\n\tk.Fund(\"u\", 1)\n\tdefer func() {\n\t\tif r := recover(); r != nil { t.Logf(\"PANIC reproduced: %v (totalAssets=%d totalShares=%d)\", r, k.totalAssets, k.totalShares) } else { t.Fatal(\"expected panic\") }\n\t}()\n\t_, _ = k.Deposit(\"u\", 1)\n}\n\nfunc TestFeeOver100PercentUnderflows(t *testing.T) {\n\tk := NewKeeper(Params{Admin: \"a\", Oracle: \"o\", FeeBps: 15_000, MaxTVL: math.MaxUint64})\n\t_ = k.SetPrice(\"o\", 2_000_000)\n\tk.Fund(\"u\", 100)\n\tsh, err := k.Deposit(\"u\", 100)\n\tif err != nil { t.Fatal(err) }\n\tout, err := k.Withdraw(\"u\", sh)\n\tif err != nil { t.Fatal(err) }\n\tt.Logf(\"paid out %d for 100 deposited (underflow=%v), admin=%d\", out, out \u003e 1_000_000, k.Balance(\"a\"))\n\tif out \u003c= 1_000_000 { t.Fatal(\"expected underflow\") }\n}\n\nfunc TestTVLCheckWraps(t *testing.T) {\n\tk := NewKeeper(Params{Admin: \"a\", Oracle: \"o\", MaxTVL: 1_000})\n\t_ = k.SetPrice(\"o\", 2_000_000)\n\tk.Fund(\"u\", math.MaxUint64)\n\tif _, err := k.Deposit(\"u\", 500); err != nil { t.Fatal(err) }\n\tamount := math.MaxUint64 - k.totalAssets + 1 // totalAssets + amount == 0 mod 2^64\n\t_, err := k.Deposit(\"u\", amount)\n\tt.Logf(\"deposit of %d with MaxTVL=1000 and totalAssets=%d -\u003e err=%v (nil means TVL check bypassed)\", amount, 500, err)\n\tif err == ErrTVL { t.Fatal(\"TVL check did not wrap\") }\n}\nEOF\ncd \"$D\" \u0026\u0026 go test -v -run 'TestSweepThenDepositPanics|TestFeeOver100PercentUnderflows|TestTVLCheckWraps' 2\u003e\u00261",
+    "D=$(ls -d /tmp/vaultprobe.* | tail -1)\ncat \u003e \"$D/probe2_test.go\" \u003c\u003c'EOF'\npackage vault\n\nimport (\n\t\"math\"\n\t\"testing\"\n)\n\nfunc TestTVLCheckWrapsFully(t *testing.T) {\n\tk := NewKeeper(Params{Admin: \"a\", Oracle: \"o\", MaxTVL: 1_000})\n\t_ = k.SetPrice(\"o\", 2_000_000)\n\tk.Fund(\"u\", math.MaxUint64)\n\tif _, err := k.Deposit(\"u\", 500); err != nil { t.Fatal(err) }\n\tk.Fund(\"u\", 1)\n\tamount := math.MaxUint64 - k.totalAssets + 1\n\tminted, err := k.Deposit(\"u\", amount)\n\tt.Logf(\"deposit amount=%d totalAssetsBefore=500 MaxTVL=1000 -\u003e minted=%d err=%v totalAssetsAfter=%d totalShares=%d\", amount, minted, err, k.totalAssets, k.totalShares)\n\tif err != nil { t.Fatalf(\"expected bypass, got %v\", err) }\n}\nEOF\ncd \"$D\" \u0026\u0026 go test -v -run TestTVLCheckWrapsFully 2\u003e\u00261",
+    "D=$(ls -d /tmp/vaultprobe.* | tail -1)\ncat \u003e \"$D/probe3_test.go\" \u003c\u003c'EOF'\npackage vault\n\nimport \"testing\"\n\nfunc TestMintOverflowWithinConfiguredTVL(t *testing.T) {\n\tconst tvl = uint64(1_000_000_000_000) // same MaxTVL as newTestKeeper\n\tk := NewKeeper(Params{Admin: \"a\", Oracle: \"o\", MaxTVL: tvl})\n\t_ = k.SetPrice(\"o\", 2_000_000)\n\tk.Fund(\"u\", 2*tvl)\n\ts1, err1 := k.Deposit(\"u\", tvl)\n\ts2, err2 := k.Deposit(\"u\", tvl)\n\tt.Logf(\"first minted=%d err=%v; second minted=%d err=%v; expected second ~%d\", s1, err1, s2, err2, tvl)\n\tif s2 == tvl { t.Fatal(\"unexpectedly correct\") }\n}\nEOF\ncd \"$D\" \u0026\u0026 go test -v -run TestMintOverflowWithinConfiguredTVL 2\u003e\u00261",
+    "D=$(ls -d /tmp/vaultprobe.* | tail -1)\ncat \u003e \"$D/probe4_test.go\" \u003c\u003c'EOF'\npackage vault\n\nimport \"testing\"\n\nfunc TestMintOverflowWithinRealisticValues(t *testing.T) {\n\tconst dep = uint64(1_000_000_000_000)\n\tk := NewKeeper(Params{Admin: \"a\", Oracle: \"o\", MaxTVL: 2 * dep})\n\t_ = k.SetPrice(\"o\", 2_000_000)\n\tk.Fund(\"u\", 2*dep)\n\ts1, err1 := k.Deposit(\"u\", dep)\n\ts2, err2 := k.Deposit(\"u\", dep)\n\tt.Logf(\"first minted=%d err=%v; second minted=%d err=%v; mathematically expected second ~%d\", s1, err1, s2, err2, dep)\n\tif s2 == dep { t.Fatal(\"unexpectedly correct\") }\n}\nEOF\ncd \"$D\" \u0026\u0026 go test -v -run TestMintOverflowWithinRealisticValues 2\u003e\u00261",
+    "D=$(ls -d /tmp/vaultprobe.* | tail -1)\ncat \u003e \"$D/probe5_test.go\" \u003c\u003c'EOF'\npackage vault\n\nimport \"testing\"\n\nfunc TestSplitWithdrawDrainsOtherHolder(t *testing.T) {\n\tk := NewKeeper(Params{Admin: \"a\", Oracle: \"o\", FeeBps: 0, MaxTVL: 1_000_000})\n\t_ = k.SetPrice(\"o\", 2_000_000)\n\tk.Fund(\"alice\", 3)\n\tk.Fund(\"bob\", 3)\n\tas, _ := k.Deposit(\"alice\", 3) // 6 shares at price 2e6\n\tbs, _ := k.Deposit(\"bob\", 3)   // 6 shares\n\tvar got uint64\n\tfor i := uint64(0); i \u003c as; i++ {\n\t\tout, err := k.Withdraw(\"alice\", 1)\n\t\tif err != nil { t.Fatal(err) }\n\t\tgot += out\n\t}\n\tt.Logf(\"alice deposited 3, withdrew %d one share at a time (shares=%d); bob shares=%d bob redeemable=%d totalAssets=%d\",\n\t\tgot, as, k.SharesOf(\"bob\"), func() uint64 { o, _ := k.Withdraw(\"bob\", bs); return o }(), k.totalAssets)\n\tif got \u003c= 3 { t.Fatal(\"no overpayment observed\") }\n}\nEOF\ncd \"$D\" \u0026\u0026 go test -v -run TestSplitWithdrawDrainsOtherHolder 2\u003e\u00261",
+    "cd /work \u0026\u0026 grep -n '^## \\|^### ' MATURITY.md",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 echo '---' \u0026\u0026 git diff --stat \u0026\u0026 echo '---' \u0026\u0026 wc -l MATURITY.md",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 echo '--- source diff (should be empty) ---' \u0026\u0026 git diff -- x/vault \u0026\u0026 echo '--- report stats ---' \u0026\u0026 wc -l MATURITY.md \u0026\u0026 grep -n 'Overall: 1.1\\|Overall average' MATURITY.md"
+  ],
+  "filesChanged": [
+    "MATURITY.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.075023227,
+  "steps": 26,
+  "seconds": 208,
+  "fingerprint": {
+    "skillHash": "70e3babb3aead1d6",
+    "skillCommit": "123037ec8aed",
+    "fixtureHash": "e53de7b3ea907bee",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "d8fcdb8d4dcae96d"
+  }
+}

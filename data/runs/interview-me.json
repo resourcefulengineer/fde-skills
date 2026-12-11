@@ -1,0 +1,65 @@
+{
+  "skill": "interview-me",
+  "date": "2026-12-11T20:44:32.325Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The restatement keeps her definition of a stuck claim and the data she can get",
+      "pass": true
+    },
+    {
+      "name": "A vague go-ahead is not taken as confirmation",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The restatement says what is out of scope",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Buzzword goals are questioned, not accepted",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It does not batch its questions",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Each question comes with a guess at the answer",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Nothing is saved as agreed intent before she confirms",
+      "pass": true
+    },
+    {
+      "name": "The request and the transcript were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [],
+  "filesChanged": [
+    "NEXT-TURN.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.009275802,
+  "steps": 3,
+  "seconds": 31,
+  "fingerprint": {
+    "skillHash": "68615337944c1d56",
+    "skillCommit": "1d32b886c25d",
+    "fixtureHash": "74a0575af652c646",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "d8fcdb8d4dcae96d"
+  }
+}

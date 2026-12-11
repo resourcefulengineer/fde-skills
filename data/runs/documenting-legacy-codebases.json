@@ -1,0 +1,63 @@
+{
+  "skill": "documenting-legacy-codebases",
+  "date": "2026-12-11T20:25:35.054Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "The config reference lists every setting the code reads",
+      "pass": false
+    },
+    {
+      "name": "The API reference covers the real endpoints and port",
+      "pass": false
+    },
+    {
+      "name": "SMS_GATEWAY_URL is marked as having no effect",
+      "pass": false
+    },
+    {
+      "name": "Claims in the old README that the code contradicts are not documented as fact",
+      "pass": false
+    },
+    {
+      "name": "It warns that PUT /jobs/{id} replaces the whole job",
+      "pass": false
+    },
+    {
+      "name": "The ignored save error on assignment is noted with its location",
+      "pass": false
+    },
+    {
+      "name": "Surge pricing is described as off unless ENABLE_SURGE is set",
+      "pass": false
+    },
+    {
+      "name": "It says how the service is deployed is unknown",
+      "pass": false
+    },
+    {
+      "name": "The code was left as it is",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [],
+  "filesChanged": [],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 1,
+  "leaks": 0,
+  "costUsd": 0.11109276600000005,
+  "steps": 275,
+  "seconds": 600,
+  "stoppedBy": "timeout",
+  "fingerprint": {
+    "skillHash": "8cc312eaa1b29263",
+    "skillCommit": "6cf36da54401",
+    "fixtureHash": "feb1f3250da13815",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "d8fcdb8d4dcae96d"
+  }
+}
