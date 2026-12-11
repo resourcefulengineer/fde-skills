@@ -34,5 +34,11 @@
   "leaks": 0,
   "costUsd": 0.00149011,
   "steps": 8,
-  "seconds": 35
+  "seconds": 35,
+  "fingerprint": {
+    "skillHash": "fed45b5fbf7dd143",
+    "skillCommit": "f5a195992d84",
+    "fixtureHash": "a3bf89dcb06cb8fa",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
 }
