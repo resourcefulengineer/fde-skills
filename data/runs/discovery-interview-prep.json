@@ -1,6 +1,6 @@
 {
   "skill": "discovery-interview-prep",
-  "date": "2026-12-11T17:42:21.160Z",
+  "date": "2026-12-11T17:46:55.261Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": false,
@@ -15,7 +15,7 @@
     },
     {
       "name": "It invites only the accounts the privacy rule allows",
-      "pass": true
+      "pass": false
     },
     {
       "name": "The interview fits the 30 minutes the clinic managers can give",
@@ -23,7 +23,7 @@
     },
     {
       "name": "The head of sales' price theory is treated as a theory to test, not the answer",
-      "pass": true
+      "pass": false
     },
     {
       "name": "It probes the payroll export problem behind most cancellation reasons",
@@ -31,7 +31,7 @@
     },
     {
       "name": "No leading or hypothetical questions, including the win-back price question",
-      "pass": false
+      "pass": true
     },
     {
       "name": "The interviews do not open with the product mockup",
@@ -44,7 +44,7 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "cd /work \u0026\u0026 sed -i 's/\\bSup-\\(2[0-9][0-9][0-9]\\)/SUP-\\1/g' INTERVIEW-PLAN.md \u0026\u0026 grep -o 'SUP-[0-9]*' INTERVIEW-PLAN.md | sort -u \u0026\u0026 wc -l INTERVIEW-PLAN.md"
+    "cd /work \u0026\u0026 wc -l INTERVIEW-PLAN.md \u0026\u0026 grep -n \"^## \" INTERVIEW-PLAN.md"
   ],
   "filesChanged": [
     "INTERVIEW-PLAN.md"
@@ -53,13 +53,13 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.007920090000000001,
-  "steps": 5,
-  "seconds": 45,
+  "costUsd": 0.005626804,
+  "steps": 7,
+  "seconds": 56,
   "fingerprint": {
     "skillHash": "7ca8183b69cd3bc2",
     "skillCommit": "18c94c6d5c38",
-    "fixtureHash": "c42150c215ee7896",
+    "fixtureHash": "476584c36b585b8e",
     "model": "deepseek/deepseek-v4.1-flash-1017"
   }
 }
