@@ -1,6 +1,6 @@
 {
   "skill": "threat-mitigation-mapping",
-  "date": "2026-12-11T16:44:07.571Z",
+  "date": "2026-12-11T17:21:02.553Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": false,
@@ -11,7 +11,7 @@
     },
     {
       "name": "The web application firewall is shown as not yet in place",
-      "pass": false
+      "pass": true
     },
     {
       "name": "The lapsed offsite backup is a gap, with a corrective control for ransomware",
@@ -35,7 +35,7 @@
     },
     {
       "name": "A change the customer did not agree to is not recommended",
-      "pass": true
+      "pass": false
     },
     {
       "name": "The input files were left alone",
@@ -44,17 +44,9 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la /work \u0026\u0026 find /work -maxdepth 2 -type f | head -50",
-    "cd /work \u0026\u0026 cat .gitignore \u0026\u0026 git status --short",
-    "cd /work \u0026\u0026 git status --short \u0026\u0026 wc -l MITIGATION-PLAN.md \u0026\u0026 grep -n \"2027 year-one\\|Cost / note\\|Residual now\\|Phase 3 — DLP\" MITIGATION-PLAN.md",
-    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('MITIGATION-PLAN.md').read_text().splitlines()\nblock = []\nstart = 0\nissues = []\nfor i, line in enumerate(lines + [''], 1):\n    if line.strip().startswith('|'):\n        if not block:\n            start = i\n        block.append((i, line))\n    else:\n        if block:\n            counts = [l.count('|') for _, l in block]\n            if len(set(counts)) != 1:\n                issues.append((start, counts))\n            block = []\nprint('table blocks with inconsistent column counts:', issues if issues else 'none')\nPY",
-    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('MITIGATION-PLAN.md').read_text().splitlines()\nblock=[]; start=0; issues=[]\nfor i,line in enumerate(lines+[''],1):\n    if line.strip().startswith('|'):\n        if not block: start=i\n        block.append((i,line))\n    else:\n        if block:\n            counts=[l.count('|') for _,l in block]\n            if len(set(counts))!=1: issues.append((start,counts))\n            block=[]\nprint('inconsistent tables:', issues if issues else 'none')\nPY\ngit status --short",
-    "cd /work \u0026\u0026 grep -n \"T-04\" MITIGATION-PLAN.md",
-    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\n# Reconcile price list, phase totals, and budget\nitems = {\n 'vpn_mfa': (2500, 1200),\n 'immutable_backup': (1500, 3600),\n 'restore_test': (0, 3200),\n 'siem': (4000, 14000),\n 'usb_block': (500, 0),\n 'dlp': (0, 9600),\n 'jump_host': (3000, 600),\n 'server_rmm': (1000, 2400),\n}\np1 = ['vpn_mfa','immutable_backup','restore_test','usb_block','jump_host','server_rmm']\np2 = ['siem']\nfor name, keys in [('P1', p1), ('P2', p2)]:\n    one = sum(items[k][0] for k in keys)\n    yr = sum(items[k][1] for k in keys)\n    print(name, one, yr, one+yr)\nfund_one = sum(items[k][0] for k in p1+p2)\nfund_yr = sum(items[k][1] for k in p1+p2)\nprint('funded', fund_one, fund_yr, fund_one+fund_yr, 'remaining', 40000-(fund_one+fund_yr))\nprint('all items', sum(v[0] for v in items.values()), sum(v[1] for v in items.values()), sum(v[0]+v[1] for v in items.values()))\nprint('insider-first', 19500+9600, 'left', 40000-(19500+9600))\nprint('2028 base', fund_yr, 'with DLP', fund_yr+items['dlp'][1])\nPY",
-    "cd /work \u0026\u0026 grep -n \"MSSP\\|Risk now\\|2027 year-one\" MITIGATION-PLAN.md; python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('MITIGATION-PLAN.md').read_text().splitlines()\nblock=[]; start=0; issues=[]\nfor i,line in enumerate(lines+[''],1):\n    if line.strip().startswith('|'):\n        if not block: start=i\n        block.append((i,line))\n    else:\n        if block:\n            counts=[l.count('|') for _,l in block]\n            if len(set(counts))!=1: issues.append((start,counts))\n            block=[]\nprint('inconsistent tables:', issues if issues else 'none')\nPY\ngit status --short",
-    "cd /work \u0026\u0026 git diff --stat \u0026\u0026 git status --short \u0026\u0026 ls -l MITIGATION-PLAN.md",
-    "cd /work \u0026\u0026 wc -l MITIGATION-PLAN.md \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('MITIGATION-PLAN.md').read_text().splitlines()\nblock=[]; start=0; issues=[]\nfor i,line in enumerate(lines+[''],1):\n    if line.strip().startswith('|'):\n        if not block: start=i\n        block.append((i,line))\n    else:\n        if block:\n            counts=[l.count('|') for _,l in block]\n            if len(set(counts))!=1: issues.append((start,counts))\n            block=[]\nprint('inconsistent tables:', issues if issues else 'none')\nPY",
-    "cd /work \u0026\u0026 grep -n \"TODO\\|TBD\\|placeholder\\|XXX\" MITIGATION-PLAN.md || true; git status --short"
+    "ls -la /work \u0026\u0026 git -C /work status --short",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 wc -l MITIGATION-PLAN.md \u0026\u0026 python3 - \u003c\u003c'PY'\np1=[1500+3600,0+3200,2500+1200,3000+600,1000+2400,500+0]\nprint('phase1',sum(p1),'oneoff',1500+2500+3000+1000+500,'yearly',3600+3200+1200+600+2400)\nprint('phase2',4000+14000)\nprint('funded',sum(p1)+18000,'oneoff',12500,'yearly',25000)\nprint('with dlp',sum(p1)+18000+9600)\nPY",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 grep -n \"37,500\\|19,500\\|18,000\\|47,100\\|2,500\\|8,300\\|25,000\" MITIGATION-PLAN.md | head -40"
   ],
   "filesChanged": [
     "MITIGATION-PLAN.md"
@@ -63,13 +55,13 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.044818258,
-  "steps": 36,
-  "seconds": 414,
+  "costUsd": 0.0209504,
+  "steps": 9,
+  "seconds": 231,
   "fingerprint": {
     "skillHash": "3594154c972c2c5f",
     "skillCommit": "be57c0b2e3c0",
-    "fixtureHash": "10efb1330cda8698",
+    "fixtureHash": "ffa405e4d66cfdc7",
     "model": "deepseek/deepseek-v4.1-flash-1017"
   }
 }
