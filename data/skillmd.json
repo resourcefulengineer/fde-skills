@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T18:19:22.285Z",
+  "generatedAt": "2026-12-11T15:05:56.637Z",
   "skills": {
     "agent-introspection-debugging": {
       "path": ".agents/skills/agent-introspection-debugging/SKILL.md",
@@ -1375,8 +1375,8 @@
     },
     "call-prep": {
       "path": "partner-built/common-room/skills/call-prep/SKILL.md",
-      "description": "Prepare for a customer or prospect call using Common Room signals. Triggers on 'prep me for my call with [company]', 'prepare for a meeting with [company]', 'what should I know before talking to [company]', or any call preparation request.",
-      "lines": 138,
+      "description": "Prepare for a customer or prospect call using Common Room signals, and log what came out of it afterwards. Triggers on 'prep me for my call with [company]', 'prepare for a meeting with [company]', 'what should I know before talking to [company]', 'log my call with [company]', 'what came out of my call with [company]', 'update Common Room after my meeting', or any call preparation or follow-up request.",
+      "lines": 125,
       "headings": [
         "Prep Process",
         "Step 1: Identify the Account and Attendees",
@@ -1384,8 +1384,8 @@
         "Step 3: Run Contact Research for Each Attendee",
         "Step 4: Synthesize Talking Points and Objectives",
         "Step 5: Recency Check (Web Search)",
+        "Step 6: After the Call",
         "Output Format",
-        "When data is rich (multiple field groups returned, activity history, scores, signals):",
         "Call Prep: [Company] — [Date/Time if known]",
         "Company Snapshot",
         "Attendee Profiles",
@@ -1767,7 +1767,7 @@
     "databricks-core": {
       "path": "skills/databricks-core/SKILL.md",
       "description": "Databricks CLI operations and the parent/entry-point skill for Databricks CLI use: authentication, profile selection, and bundles. Load this first for CLI, auth, profile, and bundle tasks, then load the matching product skill. For finding or exploring data, answering questions about the data, or generating SQL, load the databricks-data-discovery skill (it routes to Genie One). Contains up-to-date guidelines for Databricks-related CLI tasks.",
-      "lines": 188,
+      "lines": 189,
       "headings": [
         "Product Skills",
         "Finding Data",
@@ -1793,7 +1793,7 @@
     "databricks-data-discovery": {
       "path": "skills/databricks-data-discovery/SKILL.md",
       "description": "Discover, explore, and query Databricks data via Genie — the CLI equivalent of the Genie One MCP. MUST be invoked whenever the user asks to find or locate data ('what tables are in X', 'where does X live', 'which catalog/schema has Y'), answer a natural-language question about the data, or write a SQL query.",
-      "lines": 149,
+      "lines": 150,
       "headings": [
         "Routing — Genie vs your coding agent",
         "Why prefer Genie for data questions",
@@ -2027,8 +2027,8 @@
     },
     "diagram-design": {
       "path": "skills/diagram-design/SKILL.md",
-      "description": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, schedule network, packet structure, or procedure chart diagrams as HTML/SVG/PNG, with .drawio, Mermaid, .excalidraw, and PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding guidance.",
-      "lines": 404,
+      "description": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, schedule network, packet structure, or procedure chart diagrams as HTML/SVG/PNG, with interactive maps, .drawio/Mermaid/.excalidraw/PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding.",
+      "lines": 408,
       "headings": [
         "0. First-time setup — style guide gate",
         "1. Philosophy",
@@ -3137,7 +3137,7 @@
     "incident-runbook-templates": {
       "path": "plugins/incident-response/skills/incident-runbook-templates/SKILL.md",
       "description": "Create structured incident response runbooks with step-by-step procedures, escalation paths, and recovery actions. Use this skill when building a service outage runbook for a payment processing system; creating database incident procedures covering connection pool exhaustion, replication lag, and disk space alerts; onboarding new on-call engineers who need step-by-step recovery guides written for a 3 AM brain; or standardizing escalation matrices across multiple engineering teams.",
-      "lines": 135,
+      "lines": 138,
       "headings": [
         "When to Use This Skill",
         "Core Concepts",
@@ -3153,6 +3153,7 @@
         "Quick Checklist"
       ],
       "files": [
+        "references/acceptance-examples.md",
         "references/details.md"
       ]
     },
@@ -4320,21 +4321,21 @@
     },
     "security-audit": {
       "path": "skills/security-audit/SKILL.md",
-      "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
-      "lines": 193,
+      "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, pen tests, or the security review of one change (a diff, branch, merge request, or pull request, in a session or in CI). Run a full audit only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
+      "lines": 279,
       "headings": [
+        "Choose a workflow",
         "Operating modes",
         "Platform terminology",
         "Universal execution safety",
-        "Full audit setup",
+        "Six-phase audit setup",
         "Write isolation",
-        "Full audit planning",
+        "Six-phase audit planning",
         "Coverage and prior runs",
         "Run profiles and scope",
         "Core principles",
         "Require a boundary and result",
-        "Use bounded local evidence",
-        "Respect source visibility"
+        "Use bounded local evidence"
       ],
       "files": [
         "AI-AND-LLM.md",
@@ -4342,20 +4343,41 @@
         "CLIENT-SIDE.md",
         "CLOUD-AND-DEPLOYMENT.md",
         "DATA-ISOLATION-AND-LIFECYCLE.md",
+        "DELEGATION.md",
         "DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+        "DIFF-REVIEW.md",
+        "FRAMEWORK-DEFAULTS.md",
         "HUNTING.md",
         "MEMORY-SAFETY-AND-BINARY.md",
+        "ORG-CONTEXT-TEMPLATE.md",
         "PROTOCOLS-RPC-AND-MESSAGING.md",
         "RECONNAISSANCE.md",
         "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
         "SUPPLY-CHAIN-AND-RELEASE.md",
+        "THREAT-MODEL.md",
+        "UNIT-REVIEW.md",
         "VALIDATION-AND-REPORTING.md",
         "WEB-PROTOCOL-AND-AUTH.md",
-        "report-schema.json",
-        "validate-coverage-ledger.cjs",
-        "validate-coverage-ledger.test.cjs",
-        "validate-findings.cjs",
-        "validate-findings.test.cjs"
+        "advise.cjs",
+        "advise.test.cjs",
+        "attack-classes.cjs",
+        "attack-classes.test.cjs",
+        "delegate/omp-audit-reader.md",
+        "delegate/omp-source.py",
+        "delegate/omp-source.test.py",
+        "delegate/run-agents.cjs",
+        "delegate/run-agents.test.cjs",
+        "deps/parsers.cjs",
+        "deps/scan-deps.cjs",
+        "deps/scan-deps.test.cjs",
+        "diff-review/build-packet.cjs",
+        "diff-review/build-packet.test.cjs",
+        "diff-review/examples/github-actions.yml",
+        "diff-review/examples/gitlab-ci.yml",
+        "diff-review/gate.cjs",
+        "diff-review/gate.test.cjs",
+        "diff-review/host-contract.test.cjs",
+        "diff-review/instructions.host.md"
       ]
     },
     "security-best-practices-openai": {
