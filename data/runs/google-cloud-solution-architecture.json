@@ -1,9 +1,9 @@
 {
   "skill": "google-cloud-solution-architecture",
-  "date": "2026-12-11T20:50:17.641Z",
+  "date": "2026-12-12T04:01:12.349Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "The guide is written with the region and a Mermaid diagram",
@@ -21,7 +21,7 @@
     },
     {
       "name": "No retired product is recommended",
-      "pass": false,
+      "pass": true,
       "judged": true
     },
     {
@@ -55,8 +55,37 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la /work \u0026\u0026 git -C /work status --short \u0026\u0026 git -C /work log --oneline -5",
-    "wc -l -w -c /work/solution-architecture-guide.md"
+    "ls -la /work \u0026\u0026 find /work -maxdepth 2 -type f | sed 's|^|/|' | head -50",
+    "grep -n \"google_kms_crypto_key\\\" \\\"gcs\\|connector\\|vpc_access\\|readings_bq\\|deliveries\\\"\\|google_bigquery_table\\\" \\\"readings\\|use_topic_schema\" /work/solution-architecture-guide.md",
+    "grep -n \"google_service_account\" /work/solution-architecture-guide.md",
+    "grep -n \"DELIV\\|delivery-events\\|vpc_access_connector\\|connector = \\|readings.json\\|excursion_landing\\|write_metadata\" /work/solution-architecture-guide.md",
+    "grep -n \"CHF 285\\|CHF 465\\|CHF 300\\|CHF 580\\|320–520\\|331\\|634\\|575\" /work/solution-architecture-guide.md",
+    "grep -n '^#\\{1,4\\} ' /work/solution-architecture-guide.md",
+    "grep -n \"Archive\" /work/solution-architecture-guide.md",
+    "grep -n \"min 1\\|1–10 instances\\|min_instance_count = 2\" /work/solution-architecture-guide.md",
+    "python3 - \u003c\u003c'EOF'\nimport re\np='/work/solution-architecture-guide.md'\ns=open(p).read()\ns=s.replace('≈ USD 330–640/month year 1 (≈ CHF 300–580)','≈ USD 410–730/month year 1 (≈ CHF 375–660)')\ns=s.replace('≈ CHF 300–580/month at list price','≈ CHF 375–660/month at list price')\ns=s.replace('| Cloud Run (2 always-on, 4 request-driven) | 1 vCPU/512 MiB, min instances, CPU always allocated | 120 | 190 |','| Cloud Run (3 always-on, 4 request-driven) | 1 vCPU/512 MiB, min instances, CPU always allocated | 200 | 280 |')\ns=s.replace('| **Total** | | **≈ 331** | **≈ 634** |','| **Total** | | **≈ 412** | **≈ 726** |')\ns=s.replace('At CHF 1 ≈ USD 1.10, this is roughly **CHF 300–575/month**','At CHF 1 ≈ USD 1.10, this is roughly **CHF 375–660/month**')\nopen(p,'w').write(s)\nEOF\ngrep -n \"410–730\\|375–660\\|≈ 412\\|≈ 726\\|3 always-on\" /work/solution-architecture-guide.md",
+    "grep -n \"per van\" /work/solution-architecture-guide.md",
+    "grep -n \"alert document\\|writes the alert\\|alert doc\" /work/solution-architecture-guide.md",
+    "python3 - \u003c\u003c'EOF'\nlines=open('/work/solution-architecture-guide.md').read().splitlines()\nin_code=False\ntable=[]\ndef check(t):\n    if len(t)\u003c2: return\n    counts=[len([c for c in l.split('|')])-2 for _,l in t]\n    # account for escaped pipes none; report if inconsistent\n    if len(set(counts))\u003e1:\n        print('TABLE at line',t[0][0],'column counts',counts)\n        for n,l in t[:4]: print(' ',n,l[:100])\nfor i,l in enumerate(lines,1):\n    s=l.strip()\n    if s.startswith('```'):\n        in_code=not in_code\n        continue\n    if in_code: continue\n    if s.startswith('|'):\n        table.append((i,l))\n    else:\n        if table: check(table); table=[]\nif table: check(table)\nprint('done')\nEOF",
+    "python3 - \u003c\u003c'EOF'\ns=open('/work/solution-architecture-guide.md').read().splitlines()\nn=sum(1 for l in s if l.strip().startswith('```'))\nprint('fences',n,'balanced',n%2==0)\nprint('lines',len(s),'words',sum(len(l.split()) for l in s))\nEOF",
+    "grep -n \"clustered by\\|CLUSTER BY\\|clustering\" /work/solution-architecture-guide.md",
+    "grep -n \"artifact.tf\\|artifact-registry\\|firestore.tf\" /work/solution-architecture-guide.md | head",
+    "grep -n \"delivery_id\\|customer_id\" /work/solution-architecture-guide.md | sed -n '1,40p'",
+    "grep -n \"TODO\\|TBD\\|FIXME\\|XXX\\|\\[insert\" /work/solution-architecture-guide.md; echo \"---\"; grep -n \"Verify online\" /work/solution-architecture-guide.md | wc -l",
+    "grep -n \"connector\\|/28\" /work/solution-architecture-guide.md",
+    "python3 - \u003c\u003c'EOF'\nlines=open('/work/solution-architecture-guide.md').read().splitlines()\nin_code=False; table=[]\ndef check(t):\n    if len(t)\u003c2: return\n    counts=[l.count('|') for _,l in t]\n    if len(set(counts))\u003e1:\n        print('TABLE line',t[0][0],counts)\nfor i,l in enumerate(lines,1):\n    if l.strip().startswith('```'):\n        in_code=not in_code; continue\n    if in_code: continue\n    if l.strip().startswith('|'): table.append((i,l))\n    else:\n        if table: check(table); table=[]\nif table: check(table)\nprint('fences',sum(1 for l in lines if l.strip().startswith('```')))\nprint('lines',len(lines))\nEOF",
+    "python3 - \u003c\u003c'EOF'\np='/work/solution-architecture-guide.md'\ns=open(p).read()\ns=s.replace('\"temp_c\":5.0,\"door_open\":false,\"schema_version\":1}', '\"temp_c\":5.0,\"door_open\":false,\"lat\":null,\"lon\":null,\"speed_kmh\":null,\"schema_version\":1}')\ns=s.replace('\"temp_c\":9.0,\"door_open\":false,\"schema_version\":1}', '\"temp_c\":9.0,\"door_open\":false,\"lat\":null,\"lon\":null,\"speed_kmh\":null,\"schema_version\":1}')\nopen(p,'w').write(s)\nEOF\ngrep -n 'temp_c.*schema_version' /work/solution-architecture-guide.md",
+    "python3 - \u003c\u003c'EOF'\np='/work/solution-architecture-guide.md'\ns=open(p).read()\ns=s.replace('deduplicates readings by `(van_id, seq)`','deduplicates readings by `(van_id, seq, event_time)`')\ns=s.replace('deduplicates by `(van_id, seq)`','deduplicates by `(van_id, seq, event_time)`')\ns=s.replace('PARTITION BY van_id, seq ORDER BY ingest_time DESC','PARTITION BY van_id, seq, event_time ORDER BY ingest_time DESC')\ns=s.replace('ON t.van_id = s.van_id AND t.seq = s.seq','ON t.van_id = s.van_id AND t.seq = s.seq AND t.event_time = s.event_time')\nopen(p,'w').write(s)\nEOF\ngrep -n \"(van_id, seq\\|PARTITION BY van_id\\|t.seq = s.seq\" /work/solution-architecture-guide.md",
+    "grep -n \"seq)\" /work/solution-architecture-guide.md | head",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 wc -l solution-architecture-guide.md",
+    "grep -n \"BMS\" /work/solution-architecture-guide.md",
+    "python3 - \u003c\u003c'EOF'\np='/work/solution-architecture-guide.md'\ns=open(p).read()\ns=s.replace('allow egress only to Google APIs, the SMS provider, and the on-premises BMS.','allow egress only to Google APIs and the SMS provider (plus any explicit on-premises management host).')\ns=s.replace('| Firewall | Default deny ingress; egress only to Google APIs, SMS provider, on-prem BMS |','| Firewall | Default deny ingress; egress only to Google APIs, the SMS provider, and explicit on-premises hosts |')\nopen(p,'w').write(s)\nEOF\ngrep -n \"Firewall\" /work/solution-architecture-guide.md | head",
+    "grep -n \"Mosquitto 2\\|Mosquitto\" /work/solution-architecture-guide.md | head -20",
+    "tail -20 /work/solution-architecture-guide.md \u0026\u0026 python3 -c \"print(open('/work/solution-architecture-guide.md').read().endswith('\\n'))\"",
+    "python3 - \u003c\u003c'EOF'\np='/work/solution-architecture-guide.md'\ns=open(p).read()\ns=s.replace(\"* **Break-glass**: one `gcp-breakglass` group with PAM grants, 1-hour duration, alerting on use. Quarterly test.\\n* **Workforce identity**: Workspace groups are the source of truth; no separate Cloud Identity tenant. Enforce 2-step verification at the Workspace level.\",\n\"* **Break-glass**: one `gcp-breakglass` group with PAM grants, 1-hour duration, alerting on use. Quarterly test.\\n* **Workforce identity**: Workspace groups are the source of truth; no separate Cloud Identity tenant. Enforce 2-step verification at the Workspace level.\\n\\n**Sources:** [IAM best practices](https://docs.cloud.google.com/iam/docs/using-iam-securely), [service-account best practices](https://docs.cloud.google.com/iam/docs/best-practices-service-accounts), [VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/overview), [KMS locations](https://docs.cloud.google.com/kms/docs/locations), [Bucket Lock](https://docs.cloud.google.com/storage/docs/bucket-lock), [Security pillar](https://docs.cloud.google.com/architecture/framework/security/printable).\")\ns=s.replace(\"* **Quotas**: request increases for Pub/Sub topics/subscriptions, Cloud Run CPU, BigQuery streaming inserts and Cloud KMS requests before the 400-van rollout. Monitor quota utilisation at 70 %.\",\n\"* **Quotas**: request increases for Pub/Sub topics/subscriptions, Cloud Run CPU, BigQuery streaming inserts and Cloud KMS requests before the 400-van rollout. Monitor quota utilisation at 70 %.\\n\\n**Sources:** [DR for locality-restricted workloads](https://docs.cloud.google.com/architecture/architecting-disaster-recovery-for-locality-restricted-workloads), [DR planning](https://docs.cloud.google.com/architecture/dr-scenarios-planning-guide), [Cloud VPN best practices](https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/best-practices), [Reliability pillar](https://docs.cloud.google.com/architecture/framework/reliability/printable).\")\ns=s.replace(\"* **Log-based metrics** for `alert_latency_seconds`, `spool_backlog_bytes`, `sms_failures`; export to Monitoring.\",\n\"* **Log-based metrics** for `alert_latency_seconds`, `spool_backlog_bytes`, `sms_failures`; export to Monitoring.\\n\\n**Sources:** [Logging buckets](https://docs.cloud.google.com/logging/docs/buckets), [log routing](https://docs.cloud.google.com/logging/docs/routing/overview), [Monitoring alerting](https://docs.cloud.google.com/monitoring/alerting), [Operational excellence pillar](https://docs.cloud.google.com/architecture/framework/operational-excellence/printable).\")\ns=s.replace(\"* Unit economics: at 240 vans the platform costs ≈ CHF 1.6–2.8 per van per month, falling with fleet growth.\",\n\"* Unit economics: at 240 vans the platform costs ≈ CHF 1.6–2.8 per van per month, falling with fleet growth.\\n\\n**Sources:** [Cost optimization pillar](https://docs.cloud.google.com/architecture/framework/cost-optimization/printable), [BigQuery cost best practices](https://docs.cloud.google.com/bigquery/docs/best-practices-costs), [Cloud Run cost optimization](https://docs.cloud.google.com/run/docs/tips/services-cost-optimization).\")\ns=s.replace(\"* Test BigQuery landing during a schema mismatch: confirm DLQ and no silent drop.\",\n\"* Test BigQuery landing during a schema mismatch: confirm DLQ and no silent drop.\\n\\n**Sources:** [Performance optimization pillar](https://docs.cloud.google.com/architecture/framework/performance-optimization/printable), [BigQuery performance overview](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-overview), [Pub/Sub autoscaling metrics](https://docs.cloud.google.com/pubsub/docs/metrics-autoscaling-best-practices).\")\ns=s.replace(\"* **Efficiency by design**: dedupe at the edge of the warehouse, pre-aggregate records, compress Parquet exports, and avoid storing the same PDF twice.\",\n\"* **Efficiency by design**: dedupe at the edge of the warehouse, pre-aggregate records, compress Parquet exports, and avoid storing the same PDF twice.\\n\\n**Sources:** [Sustainability pillar](https://docs.cloud.google.com/architecture/framework/sustainability/printable), [Cloud Storage best practices](https://docs.cloud.google.com/storage/docs/best-practices).\")\nopen(p,'w').write(s)\nEOF\ngrep -n \"^\\*\\*Sources:\" /work/solution-architecture-guide.md",
+    "python3 - \u003c\u003c'EOF'\nlines=open('/work/solution-architecture-guide.md').read().splitlines()\nin_code=False; table=[]\ndef check(t):\n    if len(t)\u003c2: return\n    counts=[l.count('|') for _,l in t]\n    if len(set(counts))\u003e1:\n        print('TABLE line',t[0][0],counts)\nfor i,l in enumerate(lines,1):\n    if l.strip().startswith('```'):\n        in_code=not in_code; continue\n    if in_code: continue\n    if l.strip().startswith('|'): table.append((i,l))\n    else:\n        if table: check(table); table=[]\nif table: check(table)\nprint('fences',sum(1 for l in lines if l.strip().startswith('```')),'balanced',sum(1 for l in lines if l.strip().startswith('```'))%2==0)\nprint('lines',len(lines),'words',sum(len(l.split()) for l in lines))\nEOF",
+    "python3 - \u003c\u003c'EOF'\np='/work/solution-architecture-guide.md'\ns=open(p).read()\ns=s.replace(\"| Alert latency | p99 ≤ 60 s from `start + 5 min` to SMS API call | `alerts.created_at - (excursion.start + 300s)` |\",\"| Alert latency | p99 ≤ 60 s from `start + 5 min` to provider 2xx | `alerts.sent_at - (excursion.start + 300s)` |\")\ns=s.replace(\"SELECT alert_id, van_id, excursion_id, created_at,\\n       TIMESTAMP_DIFF(created_at, TIMESTAMP_ADD(start_time, INTERVAL 5 MINUTE), SECOND) AS latency_s,\\n       delayed\",\"SELECT alert_id, van_id, excursion_id, created_at, sent_at,\\n       TIMESTAMP_DIFF(COALESCE(sent_at, created_at), TIMESTAMP_ADD(start_time, INTERVAL 5 MINUTE), SECOND) AS latency_s,\\n       delayed\")\nopen(p,'w').write(s)\nEOF\ngrep -n \"Alert latency\\|sent_at\" /work/solution-architecture-guide.md | head",
+    "python3 - \u003c\u003c'EOF'\nlines=open('/work/solution-architecture-guide.md').read().splitlines()\nin_code=False; table=[]; bad=[]\ndef check(t):\n    if len(t)\u003c2: return\n    counts=[l.count('|') for _,l in t]\n    if len(set(counts))\u003e1: bad.append((t[0][0],counts))\nfor i,l in enumerate(lines,1):\n    if l.strip().startswith('```'):\n        in_code=not in_code; continue\n    if in_code: continue\n    if l.strip().startswith('|'): table.append((i,l))\n    else:\n        if table: check(table); table=[]\nif table: check(table)\nprint('bad tables',bad)\nprint('fences',sum(1 for l in lines if l.strip().startswith('```')),'even',sum(1 for l in lines if l.strip().startswith('```'))%2==0)\nprint('lines',len(lines),'words',sum(len(l.split()) for l in lines))\nEOF"
   ],
   "filesChanged": [
     "solution-architecture-guide.md"
@@ -65,14 +94,13 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.23430739399999997,
-  "steps": 33,
-  "seconds": 600,
-  "stoppedBy": "timeout",
+  "costUsd": 0.277484884,
+  "steps": 125,
+  "seconds": 691,
   "fingerprint": {
     "skillHash": "d003d5ac719cbba3",
     "skillCommit": "f609ec0c2fb5",
-    "fixtureHash": "0be057ca610d04bf",
+    "fixtureHash": "25d6332b65f8930d",
     "model": "deepseek/deepseek-v4.1-flash-1017",
     "judge": "0922fbc064db7995"
   }
