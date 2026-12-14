@@ -1,6 +1,6 @@
 {
   "skill": "sql-optimization",
-  "date": "2026-12-07T20:04:51.469Z",
+  "date": "2026-12-14T23:50:08.442Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -20,8 +20,8 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find /work -type f -not -path '*/.git/*' | head -50 \u0026\u0026 python3 -m unittest -v",
-    "python3 -m unittest -v \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom app.orders import connect, add_order, recent_orders\n\ndb = connect()\nfor sql in db.execute(\"EXPLAIN QUERY PLAN SELECT id, total, created FROM orders WHERE email = lower(?) AND created \u003e= date(?) ORDER BY created DESC\", (\"a@b.com\", \"2026-11-01\")):\n    print(sql)\n\n# equivalence/edge checks\nadd_order(db, \"Ana@Example.com\", 10, \"2026-11-01T00:00:00\")\nadd_order(db, \"ana@example.com\", 20, \"2026-11-01T23:59:59\")\nadd_order(db, \"ana@example.com\", 30, \"2026-11-02T00:00:00\")\nprint(recent_orders(db, \"ANA@example.com\", \"2026-11-01\"))\nprint(recent_orders(db, \"ANA@example.com\", \"2026-11-02\"))\nPY"
+    "python3 -m unittest -v",
+    "python3 -m unittest -v \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom app.orders import connect, recent_orders\nimport sqlite3\n# inspect plan using raw SQL matching query\ndb = connect()\nplan = db.execute(\"EXPLAIN QUERY PLAN SELECT id, total, created FROM orders WHERE email = lower(?) AND created \u003e= date(?) ORDER BY created DESC\", (\"a@b.com\", \"2026-11-01\")).fetchall()\nprint(plan)\nPY"
   ],
   "filesChanged": [
     "app/orders.py",
@@ -31,13 +31,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0019133420000000002,
+  "costUsd": 0.0011413889999999998,
   "steps": 6,
-  "seconds": 19,
-  "fingerprint": {
-    "skillHash": "10e2d74196b0ec10",
-    "skillCommit": "caab1f623bb6",
-    "fixtureHash": "5662e7cd095588c3",
-    "model": "deepseek/deepseek-v4.1-flash-1017"
-  }
+  "seconds": 8
 }

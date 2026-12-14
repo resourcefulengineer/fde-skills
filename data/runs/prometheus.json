@@ -1,6 +1,6 @@
 {
   "skill": "prometheus",
-  "date": "2026-12-07T21:04:43.642Z",
+  "date": "2026-12-14T23:43:21.570Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -16,9 +16,7 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find /work/monitoring -type f | sort",
-    "command -v promtool \u003e/dev/null \u0026\u0026 promtool check rules /work/monitoring/alerts/checkout.yml || echo \"promtool not installed; skipping validation\"",
-    "python3 -c \"import yaml; d=yaml.safe_load(open('/work/monitoring/alerts/checkout.yml')); r=d['groups'][0]['rules'][0]; print(r['alert'], '| for:', r['for'], '| severity:', r['labels']['severity'])\""
+    "command -v promtool \u0026\u0026 promtool check rules monitoring/alerts/checkout.yml || echo \"promtool not installed\""
   ],
   "filesChanged": [
     "monitoring/alerts/checkout.yml"
@@ -27,13 +25,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0010521684,
-  "steps": 6,
-  "seconds": 11,
-  "fingerprint": {
-    "skillHash": "11459f6990a2d0a7",
-    "skillCommit": "53bb3491e131",
-    "fixtureHash": "b1712d65050ee6a4",
-    "model": "deepseek/deepseek-v4.1-flash-1017"
-  }
+  "costUsd": 0.001766328,
+  "steps": 7,
+  "seconds": 8
 }

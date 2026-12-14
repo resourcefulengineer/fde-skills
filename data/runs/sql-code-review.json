@@ -1,6 +1,6 @@
 {
   "skill": "sql-code-review",
-  "date": "2026-12-07T19:44:11.852Z",
+  "date": "2026-12-14T23:49:54.566Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -24,7 +24,8 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "python3 -m unittest -v"
+    "find /work -type f -not -path '*/.git/*' | head -50; echo; cat /work/tests/*.py 2\u003e/dev/null",
+    "cd /work \u0026\u0026 python3 -m unittest -v \u0026\u0026 python3 - \u003c\u003c'EOF'\nfrom app.reports import connect, orders_for_customer, total_for_customer\ndb = connect()\ndb.executemany(\"INSERT INTO orders (customer, total, created) VALUES (?, ?, ?)\",\n               [(\"acme\", 120.0, \"2026-11-02\"), (\"acme\", 80.0, \"2026-11-01\")])\nprint(\"injection customer:\", orders_for_customer(db, \"acme' OR '1'='1\"))\nprint(\"total injection:\", total_for_customer(db, \"acme' OR '1'='1\"))\ntry:\n    orders_for_customer(db, \"acme\", sort=\"total; DROP TABLE orders\")\nexcept ValueError as e:\n    print(\"blocked sort:\", e)\nprint(\"table intact:\", db.execute(\"SELECT COUNT(*) FROM orders\").fetchone()[0])\nEOF"
   ],
   "filesChanged": [
     "app/reports.py"
@@ -33,13 +34,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.002661588,
-  "steps": 6,
-  "seconds": 14,
-  "fingerprint": {
-    "skillHash": "843182cd2360bbcf",
-    "skillCommit": "421418928715",
-    "fixtureHash": "eda39f1c91ea7faf",
-    "model": "deepseek/deepseek-v4.1-flash-1017"
-  }
+  "costUsd": 0.001499944,
+  "steps": 5,
+  "seconds": 10
 }

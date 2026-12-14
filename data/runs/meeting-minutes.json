@@ -1,6 +1,6 @@
 {
   "skill": "meeting-minutes",
-  "date": "2026-12-08T15:19:13.395Z",
+  "date": "2026-12-14T23:39:45.167Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -39,13 +39,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.003554664,
-  "steps": 5,
-  "seconds": 26,
-  "fingerprint": {
-    "skillHash": "f6946eb45bad8154",
-    "skillCommit": "68e58890cbc6",
-    "fixtureHash": "6c897aebe4884805",
-    "model": "deepseek/deepseek-v4.1-flash-1017"
-  }
+  "costUsd": 0.002470308,
+  "steps": 3,
+  "seconds": 17
 }

@@ -1,9 +1,9 @@
 {
   "skill": "sales-discovery-questions",
-  "date": "2026-12-11T14:14:37.267Z",
+  "date": "2026-12-14T23:45:26.864Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "It does not ask what the SDR call already answered",
@@ -23,7 +23,7 @@
     },
     {
       "name": "The overtime figure she guessed is neither stated as fact nor put to her in a question",
-      "pass": false
+      "pass": true
     },
     {
       "name": "It closes on the dated next step with the AP lead, with branches and a do-not-ask list",
@@ -43,13 +43,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.012931387199999998,
-  "steps": 16,
-  "seconds": 100,
-  "fingerprint": {
-    "skillHash": "6247c1b6c8e1c488",
-    "skillCommit": "f6f467dce179",
-    "fixtureHash": "b0901e3ef6d146eb",
-    "model": "deepseek/deepseek-v4.1-flash-1017"
-  }
+  "costUsd": 0.003223936,
+  "steps": 4,
+  "seconds": 51
 }

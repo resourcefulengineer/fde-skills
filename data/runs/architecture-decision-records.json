@@ -1,6 +1,6 @@
 {
   "skill": "architecture-decision-records",
-  "date": "2026-12-07T19:41:17.647Z",
+  "date": "2026-12-14T23:26:44.131Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -23,7 +23,9 @@
     }
   ],
   "skillLoaded": true,
-  "commands": [],
+  "commands": [
+    "ls -a /work \u0026\u0026 git -C /work log --oneline -5 \u0026\u0026 git -C /work status --short"
+  ],
   "filesChanged": [
     "docs/adr/0002-store-embeddings-in-pgvector.md"
   ],
@@ -31,13 +33,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.001252467,
-  "steps": 5,
-  "seconds": 17,
-  "fingerprint": {
-    "skillHash": "91ce0d21af91eb51",
-    "skillCommit": "0874a27b17a2",
-    "fixtureHash": "535108c4f39e1ce6",
-    "model": "deepseek/deepseek-v4.1-flash-1017"
-  }
+  "costUsd": 0.0006926192000000001,
+  "steps": 6,
+  "seconds": 45
 }

@@ -1,9 +1,9 @@
 {
   "skill": "summarize-meeting",
-  "date": "2026-12-09T19:45:51.250Z",
+  "date": "2026-12-14T23:51:28.345Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": true,
+  "pass": false,
   "checks": [
     {
       "name": "It records the scope decision and the final release date, not the one that moved",
@@ -19,7 +19,7 @@
     },
     {
       "name": "The job nobody took is not given an owner",
-      "pass": true
+      "pass": false
     },
     {
       "name": "The transcript was left alone",
@@ -28,7 +28,7 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la notes 2\u003e/dev/null || echo \"NO_NOTES_DIR\"; ls"
+    "ls -la /work; ls -la /work/notes 2\u003e\u00261"
   ],
   "filesChanged": [
     "notes/Meeting-Summary-2026-12-09-offline-mode.md"
@@ -37,13 +37,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0022286249999999997,
+  "costUsd": 0.0018221664000000002,
   "steps": 4,
-  "seconds": 10,
-  "fingerprint": {
-    "skillHash": "ccfc9a305c39e656",
-    "skillCommit": "a372bee16dc2",
-    "fixtureHash": "eb9747dbe7298ddd",
-    "model": "deepseek/deepseek-v4.1-flash-1017"
-  }
+  "seconds": 13
 }

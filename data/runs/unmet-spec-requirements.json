@@ -1,6 +1,6 @@
 {
   "skill": "unmet-spec-requirements",
-  "date": "2026-12-11T14:37:38.874Z",
+  "date": "2026-12-14T23:54:18.353Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -28,9 +28,7 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la /work \u0026\u0026 echo \"---\" \u0026\u0026 find /work -maxdepth 2 -type d -not -path '*/.git*' -not -path '*/node_modules*' | head -60",
-    "find /work/booking /work/tests /work/issues /work/spec -type f | sort \u0026\u0026 echo \"---README---\" \u0026\u0026 cat /work/README.md \u0026\u0026 echo \"---GITIGNORE---\" \u0026\u0026 cat /work/.gitignore",
-    "cd /work \u0026\u0026 git log --oneline -10 \u0026\u0026 echo \"---BRANCHES---\" \u0026\u0026 git branch -a \u0026\u0026 echo \"---SEARCH---\" \u0026\u0026 grep -rniE \"waitlist|wait_list|capacity|timedelta|2 hour|two hour|hours\" --include='*.py' --include='*.md' .",
+    "find /work -type f -not -path '*/.git/*' | head -200",
     "cd /work \u0026\u0026 git status --short"
   ],
   "filesChanged": [
@@ -40,13 +38,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0023811419999999997,
-  "steps": 8,
-  "seconds": 16,
-  "fingerprint": {
-    "skillHash": "e7ecd5acabfe3818",
-    "skillCommit": "caab1f623bb6",
-    "fixtureHash": "ccfa49ae57ae68e1",
-    "model": "deepseek/deepseek-v4.1-flash-1017"
-  }
+  "costUsd": 0.0031777800000000003,
+  "steps": 6,
+  "seconds": 22
 }

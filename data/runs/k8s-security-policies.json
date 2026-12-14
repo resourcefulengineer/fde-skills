@@ -1,6 +1,6 @@
 {
   "skill": "k8s-security-policies",
-  "date": "2026-12-07T19:58:16.476Z",
+  "date": "2026-12-14T23:38:31.035Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -24,9 +24,9 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "cd /work \u0026\u0026 (command -v kubectl \u003e/dev/null \u0026\u0026 kubectl apply --dry-run=client -f k8s/network-policies.yaml || python3 -c \"import yaml,sys; docs=list(yaml.safe_load_all(open('k8s/network-policies.yaml'))); print('parsed', len(docs), 'docs:', [d['metadata']['name'] for d in docs])\") \u0026\u0026 git status --short",
-    "cd /work \u0026\u0026 command -v kubectl || echo \"no kubectl\"; git status --short",
-    "cd /work \u0026\u0026 (command -v yq || command -v ruby || command -v node) 2\u003e/dev/null; which yq ruby node 2\u003e/dev/null"
+    "ls -la /work/k8s/ \u0026\u0026 echo \"---\" \u0026\u0026 ls /work",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 (command -v kubectl \u003e/dev/null \u0026\u0026 kubectl apply --dry-run=client -f k8s/network-policies.yaml || echo \"kubectl not available\")",
+    "cd /work \u0026\u0026 python3 -c \"\nimport yaml,sys\ndocs=[d for f in ['k8s/network-policies.yaml','k8s/frontend.yaml','k8s/orders-api.yaml','k8s/postgres.yaml'] for d in yaml.safe_load_all(open(f))]\nfor d in docs:\n    if d['kind']=='NetworkPolicy':\n        s=d['spec']\n        print(d['metadata']['name'], s['podSelector'], s['policyTypes'], [list(r['ports'][0].values()) for pt in ('ingress','egress') for r in s.get(pt,[])])\n\""
   ],
   "filesChanged": [
     "k8s/network-policies.yaml"
@@ -35,13 +35,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0022877979999999997,
-  "steps": 7,
-  "seconds": 18,
-  "fingerprint": {
-    "skillHash": "e53f7f282fa29a75",
-    "skillCommit": "47a5dbc3f9c2",
-    "fixtureHash": "c963f5c8231a8ab6",
-    "model": "deepseek/deepseek-v4.1-flash-1017"
-  }
+  "costUsd": 0.001692136,
+  "steps": 6,
+  "seconds": 13
 }

@@ -1,6 +1,6 @@
 {
   "skill": "debugging-and-error-recovery",
-  "date": "2026-12-07T19:41:37.718Z",
+  "date": "2026-12-14T23:34:50.785Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -24,9 +24,9 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find /work -type f -name '*.py' -not -path '*/.git/*' | head -50",
+    "find /work -type f -name \"*.py\" -not -path \"*/.git/*\" | head -50",
     "python3 -m unittest -v 2\u003e\u00261 | tail -60",
-    "python3 -c \"from shop.dates import parse_supplier_date; print(parse_supplier_date('03/04/2026')); print(parse_supplier_date('31/12/2025'))\"",
+    "python3 -c \"\nfrom shop.dates import parse_supplier_date\nprint(parse_supplier_date('03/04/2026'))\nprint(parse_supplier_date('31/12/2026'))\nfrom shop.importer import read_deliveries\nprint(read_deliveries('sku,qty,delivery\\nLAMP-02,4,03/04/2026\\n'))\n\"",
     "python3 -m unittest -v 2\u003e\u00261 | tail -20"
   ],
   "filesChanged": [
@@ -36,13 +36,7 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.001862018,
-  "steps": 6,
-  "seconds": 12,
-  "fingerprint": {
-    "skillHash": "d01444d8e77e23ad",
-    "skillCommit": "ad500eb8aa0f",
-    "fixtureHash": "c98c3f345825ba3f",
-    "model": "deepseek/deepseek-v4.1-flash-1017"
-  }
+  "costUsd": 0.0017638999999999999,
+  "steps": 7,
+  "seconds": 10
 }
