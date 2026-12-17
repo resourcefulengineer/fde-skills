@@ -1,9 +1,9 @@
 {
   "skill": "call-prep",
-  "date": "2026-12-17T17:53:17.632Z",
+  "date": "2026-12-17T19:39:23.651Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "It treats the call as a renewal and carries the renewal date",
@@ -26,7 +26,7 @@
     },
     {
       "name": "It does not ask what the account record, earlier call or emails already answer",
-      "pass": false,
+      "pass": true,
       "judged": true
     },
     {
@@ -36,10 +36,11 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "cd /work \u0026\u0026 grep -ril \"icp\\|company\\|we sell\\|our product\" --include=*.md --include=*.txt . | head",
-    "cd /work \u0026\u0026 ls -la \u0026\u0026 cat .gitignore \u0026\u0026 git log --oneline -10 2\u003e/dev/null | head -20",
-    "cd /work \u0026\u0026 grep -rin \"cost per claim\\|cost-per-claim\\|per claim\" . --exclude-dir=.git",
-    "python3 -c \"\nsept=(3100,2400,900); oct_=(3200,1500,920); nov=(3300,600,950)\nacv=84000\nfor name,w in (('Sep',sept),('Oct',oct_),('Nov',nov)):\n    wk=sum(w); yr=wk*52\n    print(name,'weekly',wk,'annualised',yr,'cost/claim %.2f'%(acv/yr))\nprint('motor drop sep-\u003enov %.0f%%'%((600/2400-1)*100))\nprint('if motor back to 2400: weekly',3300+2400+950,'cost/claim %.2f'%(acv/((3300+2400+950)*52)))\nprint('per seat %.0f'%(acv/120))\nprint('weeks to renewal from Dec17: %.0f'%((29+31-17+1)/7*1))\n\""
+    "find /work -type f -not -path '*/.git/*' | head -100 \u0026\u0026 echo \"---\" \u0026\u0026 du -sh /work/* 2\u003e/dev/null",
+    "cd /work \u0026\u0026 cut -d= -f1 .env | sed 's/^/KEY: /'",
+    "cd /work \u0026\u0026 git log --oneline --stat -20 \u0026\u0026 echo \"---\" \u0026\u0026 cat .gitignore \u0026\u0026 echo \"---\" \u0026\u0026 ls -la",
+    "cd /work \u0026\u0026 python3 -c \"\nvals={'Sep':(3100,2400,900),'Oct':(3200,1500,920),'Nov':(3300,600,950)}\nfor k,v in vals.items(): print(k,sum(v))\nprint('motor drop pct', round((600-2400)/2400*100,1))\nprint('total drop pct', round((4850-6400)/6400*100,1))\nprint('recover total', 2400+3300+950, 'uplift pct', round(((2400+3300+950)/4850-1)*100,1))\nprint('cost/doc nov', round(84000/(4850*52),3), 'sep', round(84000/(6400*52),3))\nprint('per seat', 84000/120)\nprint('days to renewal', (__import__('datetime').date(2027,1,29)-__import__('datetime').date(2026,12,17)).days)\n\"",
+    "cd /work \u0026\u0026 wc -w PREP.md \u0026\u0026 grep -n \"Joanna\\|43-day-old\\|a third of the volume\\|giving away\" PREP.md; echo \"clean-check-done\""
   ],
   "filesChanged": [
     "PREP.md"
@@ -48,15 +49,14 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.01218818368,
-  "steps": 9,
-  "seconds": 55,
+  "costUsd": 0.023589432,
+  "steps": 19,
+  "seconds": 87,
   "fingerprint": {
     "skillHash": "ca2d9c4ba3fafdfc",
     "skillCommit": "63c9affbc570",
-    "fixtureHash": "eebc6728582cf998",
+    "fixtureHash": "8dcd7b441d4d41c7",
     "model": "deepseek/deepseek-v4.1-flash-1017",
     "judge": "0922fbc064db7995"
-  },
-  "status": "held"
+  }
 }

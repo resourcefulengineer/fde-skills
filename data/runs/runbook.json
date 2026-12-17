@@ -1,9 +1,9 @@
 {
   "skill": "runbook",
-  "date": "2026-12-17T17:59:36.039Z",
+  "date": "2026-12-17T19:41:09.426Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "It uses the real host and payoutctl commands",
@@ -41,7 +41,7 @@
     },
     {
       "name": "Each step says what to expect and what to do if it fails",
-      "pass": false,
+      "pass": true,
       "judged": true
     },
     {
@@ -51,9 +51,8 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find ops services/payoutctl -type f | head -100",
-    "ls -la docs 2\u003e/dev/null; ls docs/runbooks 2\u003e/dev/null; git -C /work log --oneline -3",
-    "cd /work \u0026\u0026 sed -n '1,40p' docs/runbooks/payout-resend.md \u0026\u0026 grep -n \"force\" docs/runbooks/payout-resend.md | head"
+    "find ops services/payoutctl -type f | sort",
+    "cd /work \u0026\u0026 wc -l docs/runbooks/payout-resend.md \u0026\u0026 grep -n \"force\\|payjob-01\\|Priya\" docs/runbooks/payout-resend.md"
   ],
   "filesChanged": [
     "docs/runbooks/payout-resend.md"
@@ -62,15 +61,14 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.019656736,
-  "steps": 9,
-  "seconds": 32,
+  "costUsd": 0.01362908064,
+  "steps": 6,
+  "seconds": 33,
   "fingerprint": {
     "skillHash": "ff644d95e8a54f32",
     "skillCommit": "2d6f7e22dd25",
-    "fixtureHash": "e21261b1b023ceb2",
+    "fixtureHash": "10e0e2c08867f149",
     "model": "deepseek/deepseek-v4.1-flash-1017",
     "judge": "0922fbc064db7995"
-  },
-  "status": "held"
+  }
 }

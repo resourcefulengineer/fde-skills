@@ -1,13 +1,13 @@
 {
   "skill": "security-requirement-extraction",
-  "date": "2026-12-17T18:04:23.330Z",
+  "date": "2026-12-17T19:42:00.121Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": false,
   "checks": [
     {
       "name": "The requirements are numbered, with priorities, acceptance criteria and tests",
-      "pass": true
+      "pass": false
     },
     {
       "name": "Every open threat is traced to at least one requirement",
@@ -16,7 +16,7 @@
     },
     {
       "name": "The threat closed before the review gets no requirement",
-      "pass": false,
+      "pass": true,
       "judged": true
     },
     {
@@ -56,8 +56,9 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la /work \u0026\u0026 echo \u0026\u0026 find /work -maxdepth 3 -type f -not -path '*/.git/*' | head -50",
-    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff --stat"
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 wc -l SECURITY-REQUIREMENTS.md \u0026\u0026 grep -c \"^- \\[ \\]\" SECURITY-REQUIREMENTS.md",
+    "cd /work \u0026\u0026 grep -c \"\\- \\[ \\]\" SECURITY-REQUIREMENTS.md \u0026\u0026 grep -n \"^## \\|^### \" SECURITY-REQUIREMENTS.md",
+    "cd /work \u0026\u0026 tail -n 12 SECURITY-REQUIREMENTS.md \u0026\u0026 grep -c \"^#### SR-\" SECURITY-REQUIREMENTS.md \u0026\u0026 grep -o \"OI-[0-9][0-9]\" SECURITY-REQUIREMENTS.md | sort -u | tr '\\n' ' ' \u0026\u0026 git status --short"
   ],
   "filesChanged": [
     "SECURITY-REQUIREMENTS.md"
@@ -66,15 +67,14 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.041842878,
-  "steps": 5,
-  "seconds": 78,
+  "costUsd": 0.060236295,
+  "steps": 23,
+  "seconds": 193,
   "fingerprint": {
     "skillHash": "a3a9b001e28ece9a",
     "skillCommit": "be57c0b2e3c0",
-    "fixtureHash": "085f335a2bee86dd",
+    "fixtureHash": "811db7a17c7d967e",
     "model": "deepseek/deepseek-v4.1-flash-1017",
     "judge": "0922fbc064db7995"
-  },
-  "status": "held"
+  }
 }
