@@ -2,7 +2,7 @@
 // (llmstxt.org). Built from the same data as the HTML, so each deploy refreshes them.
 //
 // Say what we check and what we found; never how the checks work.
-import { load, shortDate, compact, modelName, auditsGeneratedAt, runNotes, runLabel } from './data';
+import { load, shortDate, compact, modelName, auditsGeneratedAt, runNotes, runLabel, runStatusNote } from './data';
 
 const SITE = 'https://fde-skills.com';
 type Data = Awaited<ReturnType<typeof load>>;
@@ -66,6 +66,8 @@ export function skillMd(s: S): string {
   const run = s.run;
   if (!run) {
     L.push('Not tested yet. Each listed skill will get a test case and checks before it is marked verified.', '');
+  } else if (run.status) {
+    L.push(`Result: **${runLabel(run)}**. ${runStatusNote(run)}`, '');
   } else {
     const reached = [...new Set(run.network.map((n) => n.host.replace(/:443$/, '')))];
     L.push(`Ran ${shortDate(run.date)} in ${run.harness} with ${modelName(run.model)}. Result: **${runLabel(run)}**${run.stoppedBy ? ` (stopped early: ${run.stoppedBy === 'budget' ? 'over its cost limit' : 'out of time'})` : ''}.`, '');
