@@ -70,6 +70,5 @@
     "fixtureHash": "5f350c6a9804a460",
     "model": "deepseek/deepseek-v4.1-flash-1017",
     "judge": "0922fbc064db7995"
-  },
-  "status": "held"
+  }
 }
