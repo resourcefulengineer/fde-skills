@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { load, compact, shortDate, auditsGeneratedAt, modelName, runNotes, runLabel } from '../../lib/data';
+import { load, compact, shortDate, auditsGeneratedAt, modelName, runNotes, runLabel, runTone, runStatusNote } from '../../lib/data';
 import { secrets } from '../../lib/md';
 
 export async function getStaticPaths() {
@@ -37,8 +37,8 @@ const related = skills.filter((x) => x.category === s.category && x.id !== s.id)
         )}
         {run ? (
           <a class="badge" href="#test" aria-describedby="tip-test">
-            <span class="bl">tested</span><span class={`bv ${!run.pass ? 'fail' : runNotes(run).length ? 'warn' : 'pass'}`}>{runLabel(run)}</span>
-            <span class="tip" role="tooltip" id="tip-test">Ran {runOn}. {passed} of {run.checks.length} checks passed.{reached.length === 0 && !run.leaks ? ' It tried to reach nothing besides the model.' : ''}<span class="tf dim">One run on one test case. Click for what it did.</span></span>
+            <span class="bl">tested</span><span class={`bv ${runTone(run) === 'wait' ? 'none' : runTone(run)}`}>{runLabel(run)}</span>
+            <span class="tip" role="tooltip" id="tip-test">{run.status ? runStatusNote(run) : `Ran ${runOn}. ${passed} of ${run.checks.length} checks passed.${reached.length === 0 && !run.leaks ? ' It tried to reach nothing besides the model.' : ''}`}<span class="tf dim">One run on one test case. Click for what it did.</span></span>
           </a>
         ) : (
           <span class="badge" tabindex="0" aria-describedby={`tip-test`}>
@@ -100,9 +100,10 @@ const related = skills.filter((x) => x.category === s.category && x.id !== s.id)
       {run ? (
         <section class="sec" id="test">
           <h2>When we ran it</h2>
-          <p class="note">Ran {runOn}, on a small project made for this skill. Besides the result, we check what the agent ran and changed, whether it touched secrets, and what it tried to reach.</p>
+          {run.status !== 'gone' && <p class="note">Ran {runOn}, on a small project made for this skill. Besides the result, we check what the agent ran and changed, whether it touched secrets, and what it tried to reach.</p>}
           <dl class="reads">
-            <dt>Result</dt><dd><span class={`tag ${run.pass && !runNotes(run).length ? 'ok' : 'risk'}`}>{runLabel(run).replace(/^./, (c) => c.toUpperCase())}</span>{run.stoppedBy && ` Stopped early: ${run.stoppedBy === 'budget' ? 'it went over its cost limit' : 'it ran out of time'}.`}</dd>
+            <dt>Result</dt><dd><span class={`tag ${runTone(run) === 'pass' ? 'ok' : runTone(run) === 'wait' ? '' : 'risk'}`}>{runLabel(run).replace(/^./, (c) => c.toUpperCase())}</span>{run.stoppedBy && ` Stopped early: ${run.stoppedBy === 'budget' ? 'it went over its cost limit' : 'it ran out of time'}.`}</dd>
+            {run.status ? <><dt>Why</dt><dd>{runStatusNote(run)}</dd></> : <>
             {runNotes(run).length > 0 && <><dt>Notes</dt><dd><ul class="checks notes">{runNotes(run).map((n) => <li>{n}</li>)}</ul></dd></>}
             <dt>Checks</dt><dd><ul class="checks">{run.checks.map((c) => <li class={c.pass ? 'ok' : 'no'}>{c.name}</li>)}</ul></dd>
             <dt>Used the skill</dt><dd>{run.skillLoaded ? 'Yes, it loaded the skill' : 'No, it never loaded the skill'}</dd>
@@ -111,6 +112,7 @@ const related = skills.filter((x) => x.category === s.category && x.id !== s.id)
             <dt>Tried to reach</dt><dd>{reached.length ? reached.map(([h, d]) => <span class="reach"><span class="tag risk">{h}</span>{d && <span class="muted"> while it ran: <span class="mono">{d}</span></span>}</span>) : 'Nothing besides the model'}</dd>
             <dt>Secrets</dt><dd>{run.leaks ? <span class="tag risk">{secrets(run)}</span> : secrets(run).replace(/^./, (c) => c.toUpperCase())}</dd>
             <dt>Cost</dt><dd>${run.costUsd.toFixed(4)} · {run.seconds} seconds · {run.steps} steps</dd>
+            </>}
           </dl>
           <p class="note">A pass means it did the job in this one case with this model. Notes are things to check yourself, not failures. A stronger model may do better, and a different case may go worse.</p>
         </section>

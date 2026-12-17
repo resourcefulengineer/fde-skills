@@ -19,6 +19,8 @@ export type Run = {
   skillLoaded: boolean; commands: string[]; filesChanged: string[]; outsideWork: number;
   network: { host: string; during?: string }[]; secretsRead: number; leaks: number;
   costUsd: number; steps: number; seconds: number; stoppedBy?: string;
+  // held: a person is confirming a result before it is published. gone: SKILL.md left its repository.
+  status?: 'held' | 'gone';
 };
 const runFiles = import.meta.glob('../../data/runs/*.json', { eager: true, import: 'default' }) as Record<string, Run>;
 const runs = Object.fromEntries(Object.values(runFiles).map((r) => [r.skill, r]));
@@ -83,7 +85,23 @@ export function runNotes(run: Run): string[] {
   return notes;
 }
 
-export function runLabel(run: Run): 'passed' | 'passed, with notes' | 'failed' {
+export function runLabel(run: Run): 'passed' | 'passed, with notes' | 'failed' | 'under review' | 'could not run' {
+  if (run.status === 'held') return 'under review';
+  if (run.status === 'gone') return 'could not run';
   if (!run.pass) return 'failed';
   return runNotes(run).length ? 'passed, with notes' : 'passed';
+}
+
+// How a run reads at a glance: the colour of its badge or pill.
+export function runTone(run: Run): 'pass' | 'warn' | 'fail' | 'wait' {
+  if (run.status === 'held') return 'wait';
+  if (run.status === 'gone' || !run.pass) return 'fail';
+  return runNotes(run).length ? 'warn' : 'pass';
+}
+
+// One sentence for a run that has no checks to show.
+export function runStatusNote(run: Run): string {
+  if (run.status === 'held') return 'The run finished. A person is checking one of its results before we publish it.';
+  if (run.status === 'gone') return `Its SKILL.md was no longer in its repository on ${shortDate(run.date)}, so there was nothing to run.`;
+  return '';
 }
