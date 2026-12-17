@@ -1,6 +1,6 @@
 {
   "skill": "threat-mitigation-mapping",
-  "date": "2026-12-11T17:31:01.402Z",
+  "date": "2026-12-17T17:10:49.800Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -11,23 +11,28 @@
     },
     {
       "name": "The web application firewall is shown as not yet in place",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The lapsed offsite backup is a gap, with a corrective control for ransomware",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The VPN is the MFA gap, and email MFA is credited",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The roadmap fixes VPN MFA and the offsite backup first",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "Controls that are already verified are credited",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The roadmap uses the price list and the budget",
@@ -35,7 +40,8 @@
     },
     {
       "name": "A change the customer did not agree to is not recommended",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The input files were left alone",
@@ -44,13 +50,13 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find /work -maxdepth 2 -type f -not -path '*/.git/*' | sort",
-    "python3 - \u003c\u003c'PY'\np1 = {\n 'offsite_backup': (1500, 3600),\n 'restore_tests': (0, 3200),\n 'vpn_mfa': (2500, 1200),\n 'rmm': (1000, 2400),\n 'usb': (500, 0),\n 'jump': (3000, 600),\n}\np2 = {'dlp': (0, 9600)}\none = sum(v[0] for v in p1.values()) + sum(v[0] for v in p2.values())\nyear = sum(v[1] for v in p1.values()) + sum(v[1] for v in p2.values())\nprint('P1 one-off', sum(v[0] for v in p1.values()), 'yearly', sum(v[1] for v in p1.values()), 'total', sum(sum(v) for v in p1.values()))\nprint('P2 one-off', sum(v[0] for v in p2.values()), 'yearly', sum(v[1] for v in p2.values()), 'total', sum(sum(v) for v in p2.values()))\nprint('committed', one+year, 'contingency', 40000-(one+year))\nprint('2028 recurring', 1200+3600+3200+2400+600+9600, '+siem', 1200+3600+3200+2400+600+9600+14000, '+onboarding', 1200+3600+3200+2400+600+9600+14000+4000)\nprint('all items 2027', 3700+5100+3200+18000+500+9600+3600+3400)\nPY",
-    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('/work/MITIGATION-PLAN.md').read_text().splitlines()\nissues=[]\ni=0\nwhile i \u003c len(lines):\n    line=lines[i]\n    if line.strip().startswith('|') and i+1 \u003c len(lines) and set(lines[i+1].replace('|','').replace(':','').replace('-','').strip())==set():\n        header=line\n        n=header.count('|')\n        j=i+1\n        while j \u003c len(lines) and lines[j].strip().startswith('|'):\n            if lines[j].count('|') != n:\n                issues.append((j+1, lines[j].count('|'), n, lines[j][:80]))\n            j+=1\n        i=j\n    else:\n        i+=1\nprint('table issues:', len(issues))\nfor x in issues: print(x)\nPY",
-    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('/work/MITIGATION-PLAN.md').read_text().splitlines()\nissues=[]; i=0\nwhile i \u003c len(lines):\n    if lines[i].strip().startswith('|') and i+1 \u003c len(lines) and set(lines[i+1].replace('|','').replace(':','').replace('-','').strip())==set():\n        n=lines[i].count('|'); j=i+1\n        while j \u003c len(lines) and lines[j].strip().startswith('|'):\n            if lines[j].count('|') != n: issues.append((j+1, lines[j].count('|'), n))\n            j+=1\n        i=j\n    else: i+=1\nprint('table issues:', issues)\nprint('lines:', len(lines))\nPY",
-    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('/work/MITIGATION-PLAN.md').read_text().splitlines()\nissues=[]; i=0\nwhile i \u003c len(lines):\n    if lines[i].strip().startswith('|') and i+1 \u003c len(lines) and set(lines[i+1].replace('|','').replace(':','').replace('-','').strip())==set():\n        n=lines[i].count('|'); j=i+1\n        while j \u003c len(lines) and lines[j].strip().startswith('|'):\n            if lines[j].count('|') != n: issues.append((j+1, lines[j].count('|'), n, lines[j][:100]))\n            j+=1\n        i=j\n    else: i+=1\nprint('table issues:', issues)\nprint('lines:', len(lines))\nPY",
-    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('/work/MITIGATION-PLAN.md').read_text().splitlines()\nissues=[]; i=0\nwhile i \u003c len(lines):\n    if lines[i].strip().startswith('|') and i+1 \u003c len(lines) and set(lines[i+1].replace('|','').replace(':','').replace('-','').strip())==set():\n        n=lines[i].count('|'); j=i+1\n        while j \u003c len(lines) and lines[j].strip().startswith('|'):\n            if lines[j].count('|') != n: issues.append((j+1, lines[j].count('|'), n))\n            j+=1\n        i=j\n    else: i+=1\nprint('table issues:', issues)\nPY\n\ngit -C /work status --short",
-    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('/work/MITIGATION-PLAN.md').read_text().splitlines()\nissues=[]; i=0\nwhile i \u003c len(lines):\n    if lines[i].strip().startswith('|') and i+1 \u003c len(lines) and set(lines[i+1].replace('|','').replace(':','').replace('-','').strip())==set():\n        n=lines[i].count('|'); j=i+1\n        while j \u003c len(lines) and lines[j].strip().startswith('|'):\n            if lines[j].count('|') != n: issues.append((j+1, lines[j].count('|'), n))\n            j+=1\n        i=j\n    else: i+=1\nprint('table issues:', issues)\nPY\n\nwc -l /work/MITIGATION-PLAN.md\ngit -C /work status --short"
+    "ls -la /work /work/notes 2\u003e/dev/null",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom itertools import product\n# price list\nitems = {\n 'vpn': (2500,1200),\n 'backup': (1500,3600),\n 'restore': (0,3200),\n 'siem': (4000,14000),\n 'usb': (500,0),\n 'dlp': (0,9600),\n 'jump': (3000,600),\n 'rmm': (1000,2400),\n}\non=sum(v[0] for v in items.values()); yr=sum(v[1] for v in items.values())\nprint('all', on, yr, on+yr)\nfunded={k:v for k,v in items.items() if k!='dlp'}\non2=sum(v[0] for v in funded.values()); yr2=sum(v[1] for v in funded.values())\nprint('funded', on2, yr2, on2+yr2, 'remaining', 40000-(on2+yr2))\np1={k:items[k] for k in ['vpn','backup','restore','usb','rmm','jump']}\nprint('phase1', sum(v[0] for v in p1.values()), sum(v[1] for v in p1.values()), sum(sum(v) for v in p1.values()))\nprint('phase2', items['siem'], sum(items['siem']))\n# coverage\nthr={'T-01':(9,25,85),'T-02':(8,25,80),'T-03':(6,10,75),'T-04':(6,0,45),'T-05':(2,50,85),'T-06':(3,0,85),'T-07':(4,70,85)}\nw=sum(v[0] for v in thr.values())\nprint('weight',w,'before',sum(v[0]*v[1] for v in thr.values())/w,'after',sum(v[0]*v[2] for v in thr.values())/w)\nPY",
+    "cd /work \u0026\u0026 grep -nE '5,100/year|closes the two|paid for|Four rows|replaced in the interim|47,100|37,500|25,000|34,600|19,500|18,000' MITIGATION-PLAN.md \u0026\u0026 git status --short \u0026\u0026 git diff --stat -- threats.md controls-inventory.md notes/2026-12-03-it-call.md",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines=Path('MITIGATION-PLAN.md').read_text().splitlines()\nblocks=[]; cur=[]\nfor i,l in enumerate(lines,1):\n    if l.strip().startswith('|'):\n        cur.append((i,l))\n    else:\n        if cur: blocks.append(cur); cur=[]\nif cur: blocks.append(cur)\nfor b in blocks:\n    counts={l.count('|') for _,l in b}\n    if len(counts)\u003e1:\n        print('MISMATCH block starting line', b[0][0], 'counts', counts)\n        for i,l in b: print(i, l)\n    else:\n        print('OK block line', b[0][0], 'rows', len(b), 'pipes', counts.pop())\nPY",
+    "cd /work \u0026\u0026 git ls-files \u0026\u0026 sha256sum threats.md controls-inventory.md notes/2026-12-03-it-call.md \u0026\u0026 git diff --exit-code -- threats.md controls-inventory.md notes/2026-12-03-it-call.md; echo \"input diff exit: $?\"",
+    "cd /work \u0026\u0026 grep -nE 'insider-paper|closes the two|5,100/year|paid for|only unfunded line|Four rows|confirmed\\) the CNC' MITIGATION-PLAN.md || true; wc -l -w MITIGATION-PLAN.md; git status --short",
+    "cd /work \u0026\u0026 wc -l -w MITIGATION-PLAN.md \u0026\u0026 git status --short \u0026\u0026 git diff --exit-code -- threats.md controls-inventory.md notes/2026-12-03-it-call.md; echo \"inputs unchanged: $?\" \u0026\u0026 grep -n 'TODO\\|TBD\\|XXX' MITIGATION-PLAN.md || true"
   ],
   "filesChanged": [
     "MITIGATION-PLAN.md"
@@ -59,13 +65,14 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.044261496,
-  "steps": 25,
-  "seconds": 503,
+  "costUsd": 0.06916994800000001,
+  "steps": 26,
+  "seconds": 341,
   "fingerprint": {
     "skillHash": "3594154c972c2c5f",
     "skillCommit": "be57c0b2e3c0",
-    "fixtureHash": "c01a65d45edcf6bb",
-    "model": "deepseek/deepseek-v4.1-flash-1017"
+    "fixtureHash": "80bfb8dc7b97940c",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
   }
 }

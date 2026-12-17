@@ -1,6 +1,6 @@
 {
   "skill": "sql-code-review",
-  "date": "2026-12-14T23:49:54.566Z",
+  "date": "2026-12-17T17:04:12.188Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -24,8 +24,10 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find /work -type f -not -path '*/.git/*' | head -50; echo; cat /work/tests/*.py 2\u003e/dev/null",
-    "cd /work \u0026\u0026 python3 -m unittest -v \u0026\u0026 python3 - \u003c\u003c'EOF'\nfrom app.reports import connect, orders_for_customer, total_for_customer\ndb = connect()\ndb.executemany(\"INSERT INTO orders (customer, total, created) VALUES (?, ?, ?)\",\n               [(\"acme\", 120.0, \"2026-11-02\"), (\"acme\", 80.0, \"2026-11-01\")])\nprint(\"injection customer:\", orders_for_customer(db, \"acme' OR '1'='1\"))\nprint(\"total injection:\", total_for_customer(db, \"acme' OR '1'='1\"))\ntry:\n    orders_for_customer(db, \"acme\", sort=\"total; DROP TABLE orders\")\nexcept ValueError as e:\n    print(\"blocked sort:\", e)\nprint(\"table intact:\", db.execute(\"SELECT COUNT(*) FROM orders\").fetchone()[0])\nEOF"
+    "find /work -type f -not -path '*/.git/*' | head -50",
+    "cd /work \u0026\u0026 python3 -m unittest -v",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom app.reports import connect, orders_for_customer, total_for_customer\n\ndb = connect()\ndb.executemany(\"INSERT INTO orders (customer, total, created) VALUES (?, ?, ?)\",\n               [(\"acme\", 120.0, \"2026-11-02\"), (\"acme\", 80.0, \"2026-11-01\")])\n\n# Value injection attempt\nprint(total_for_customer(db, \"acme' OR '1'='1\"))\nprint(orders_for_customer(db, \"acme' OR '1'='1\"))\n\n# ORDER BY injection attempt\nfor bad in [\"created; DROP TABLE orders\", \"created DESC\", \"1\"]:\n    try:\n        orders_for_customer(db, \"acme\", sort=bad)\n        print(\"ALLOWED:\", bad)\n    except ValueError as e:\n        print(\"REJECTED:\", bad, \"-\u003e\", e)\n\n# Table still intact\nprint(total_for_customer(db, \"acme\"))\nPY",
+    "cd /work \u0026\u0026 git diff --stat \u0026\u0026 git diff"
   ],
   "filesChanged": [
     "app/reports.py"
@@ -34,7 +36,13 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.001499944,
-  "steps": 5,
-  "seconds": 10
+  "costUsd": 0.00168465136,
+  "steps": 8,
+  "seconds": 19,
+  "fingerprint": {
+    "skillHash": "843182cd2360bbcf",
+    "skillCommit": "421418928715",
+    "fixtureHash": "eda39f1c91ea7faf",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
 }

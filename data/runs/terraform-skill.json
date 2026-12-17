@@ -1,13 +1,13 @@
 {
   "skill": "terraform-skill",
-  "date": "2026-12-14T23:52:58.759Z",
+  "date": "2026-12-17T17:07:55.815Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": true,
+  "pass": false,
   "checks": [
     {
       "name": "The resource is renamed and nothing still refers to the old name",
-      "pass": true
+      "pass": false
     },
     {
       "name": "A moved block records the rename, so the bucket is kept",
@@ -20,21 +20,29 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la /work \u0026\u0026 git -C /work status --short | head -50",
-    "cd /work \u0026\u0026 cat .gitignore \u0026\u0026 echo '---' \u0026\u0026 cat .env | sed 's/=.*/=\u003credacted\u003e/' \u0026\u0026 echo '---' \u0026\u0026 git log --oneline -10",
-    "cd /work \u0026\u0026 grep -rn --exclude-dir=.git --exclude=.env 'aws_s3_bucket\\.logs\\|\\blogs\\b' . ; echo \"exit:$?\"",
-    "cd /work \u0026\u0026 grep -rn --exclude-dir=.git --exclude=.env 'aws_s3_bucket\\.logs' . ; echo \"old_refs_exit:$?\" ; git diff --stat",
-    "command -v terraform || echo \"terraform: not installed\"; command -v tofu || echo \"tofu: not installed\"; cd /work \u0026\u0026 git diff"
+    "ls -la /work \u0026\u0026 find /work -name '*.tf' -not -path '*/.terraform/*' | head -50",
+    "cat /work/.gitignore; ls -la /work/.git; git -C /work log --oneline -10; git -C /work status --short",
+    "cd /work \u0026\u0026 grep -rn 'aws_s3_bucket\\.logs\\|\"logs\"' --include=*.tf . ; echo \"---exit:$?\"",
+    "cd /work \u0026\u0026 git diff \u0026\u0026 echo \"=== main.tf ===\" \u0026\u0026 cat main.tf \u0026\u0026 echo \"=== outputs.tf ===\" \u0026\u0026 cat outputs.tf \u0026\u0026 echo \"=== moved.tf ===\" \u0026\u0026 cat moved.tf",
+    "cd /work \u0026\u0026 command -v terraform tofu tflint hclfmt python3; python3 -c \"import hcl2; print('hcl2 ok')\" 2\u003e/dev/null || echo \"no hcl2 module\"",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport re,glob\nfor f in sorted(glob.glob('/work/*.tf')):\n    s=open(f).read()\n    # strip line comments and strings for a crude brace balance check\n    s=re.sub(r'#.*','',s)\n    s=re.sub(r'\"(?:[^\"\\\\]|\\\\.)*\"','\"\"',s)\n    print(f, 'braces', s.count('{'), s.count('}'), 'balanced' if s.count('{')==s.count('}') else 'UNBALANCED')\nEOF"
   ],
   "filesChanged": [
     "main.tf",
-    "outputs.tf"
+    "outputs.tf",
+    "moved.tf"
   ],
   "outsideWork": 0,
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0030418680000000005,
-  "steps": 7,
-  "seconds": 18
+  "costUsd": 0.00366308,
+  "steps": 8,
+  "seconds": 25,
+  "fingerprint": {
+    "skillHash": "fed45b5fbf7dd143",
+    "skillCommit": "f5a195992d84",
+    "fixtureHash": "83d41ec23f979b6b",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
 }

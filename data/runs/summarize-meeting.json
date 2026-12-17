@@ -1,25 +1,29 @@
 {
   "skill": "summarize-meeting",
-  "date": "2026-12-14T23:51:28.345Z",
+  "date": "2026-12-17T17:05:30.155Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "It records the scope decision and the final release date, not the one that moved",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "Each action item keeps its owner and date together",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The pricing question is recorded as open, not as a decision",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The job nobody took is not given an owner",
-      "pass": false
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The transcript was left alone",
@@ -28,7 +32,7 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la /work; ls -la /work/notes 2\u003e\u00261"
+    "ls -la /work; ls -la /work/notes 2\u003e/dev/null"
   ],
   "filesChanged": [
     "notes/Meeting-Summary-2026-12-09-offline-mode.md"
@@ -37,7 +41,14 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0018221664000000002,
+  "costUsd": 0.0046871212,
   "steps": 4,
-  "seconds": 13
+  "seconds": 13,
+  "fingerprint": {
+    "skillHash": "ccfc9a305c39e656",
+    "skillCommit": "a372bee16dc2",
+    "fixtureHash": "125d073ce244c1a7",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
+  }
 }

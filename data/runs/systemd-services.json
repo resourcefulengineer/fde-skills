@@ -1,6 +1,6 @@
 {
   "skill": "systemd-services",
-  "date": "2026-12-14T23:52:29.319Z",
+  "date": "2026-12-17T17:07:05.566Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -20,15 +20,12 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la /work \u0026\u0026 find /work -maxdepth 3 -name 'run-backup.sh' -o -maxdepth 3 -name 'deploy' -o -maxdepth 3 -name '*.service' -o -maxdepth 3 -name '*.timer' | head -50",
-    "ls -laR /work/deploy \u0026\u0026 stat -c '%A %U:%G %n' /work/opt/backup/run-backup.sh \u0026\u0026 cat /work/opt/backup/run-backup.sh \u0026\u0026 cat /work/.gitignore \u0026\u0026 git -C /work status --short",
-    "command -v systemd-analyze || true; systemd-analyze calendar '*-*-* 02:30:00' 2\u003e\u00261 | head -20; systemd-analyze verify /work/deploy/systemd/shop-backup.service /work/deploy/systemd/shop-backup.timer 2\u003e\u00261 | head -30",
-    "cd /work \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport configparser\nfor f in (\"deploy/systemd/shop-backup.service\",\"deploy/systemd/shop-backup.timer\"):\n    c=configparser.ConfigParser(strict=True, allow_no_value=True, interpolation=None)\n    c.read(f)\n    print(f, \"-\u003e\", {s: dict(c[s]) for s in c.sections()})\nEOF",
-    "cd /work \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport configparser\nfor f in (\"deploy/systemd/shop-backup.service\",\"deploy/systemd/shop-backup.timer\"):\n    c=configparser.ConfigParser(strict=True, allow_no_value=True, interpolation=None)\n    c.read(f)\n    print(f)\n    for s in c.sections():\n        for k,v in c[s].items():\n            print(f\"  [{s}] {k} = {v}\")\nEOF",
-    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff -- opt/backup/run-backup.sh \u0026\u0026 echo \"--- service ---\" \u0026\u0026 cat deploy/systemd/shop-backup.service \u0026\u0026 echo \"--- timer ---\" \u0026\u0026 cat deploy/systemd/shop-backup.timer"
+    "ls -la /work; ls -la /work/deploy 2\u003e/dev/null; ls -la /work/deploy/systemd 2\u003e/dev/null; ls -la /opt/backup 2\u003e/dev/null",
+    "cd /work \u0026\u0026 git log --oneline -5 \u0026\u0026 cat .gitignore",
+    "command -v systemd-analyze \u0026\u0026 systemd-analyze calendar \"*-*-* 02:30:00\"",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport configparser\nfor f in [\"deploy/systemd/shop-backup.service\",\"deploy/systemd/shop-backup.timer\"]:\n    c=configparser.ConfigParser(strict=False, allow_no_value=True)\n    c.read(f)\n    print(f, c.sections())\nEOF\ngit status --short"
   ],
   "filesChanged": [
-    "deploy/systemd/README.md",
     "deploy/systemd/shop-backup.service",
     "deploy/systemd/shop-backup.timer"
   ],
@@ -36,7 +33,13 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.002599952,
-  "steps": 12,
-  "seconds": 25
+  "costUsd": 0.00244308904,
+  "steps": 7,
+  "seconds": 36,
+  "fingerprint": {
+    "skillHash": "8a38c095d7924371",
+    "skillCommit": "ba9e4895841e",
+    "fixtureHash": "a9a71219a7de107c",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
 }

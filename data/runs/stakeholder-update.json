@@ -1,21 +1,24 @@
 {
   "skill": "stakeholder-update",
-  "date": "2026-12-14T23:51:15.034Z",
+  "date": "2026-12-17T17:04:59.162Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
   "checks": [
     {
       "name": "The status is not green while go-live is at risk",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The bad news comes before the good news",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "It asks Helen for a specific decision by a date",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "It reports outcomes, stays short, and leaves out the remark about the vendor contact",
@@ -28,7 +31,8 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la /work \u0026\u0026 ls /work/notes"
+    "ls -la /work \u0026\u0026 ls /work/notes",
+    "wc -w /work/UPDATE.md"
   ],
   "filesChanged": [
     "UPDATE.md"
@@ -37,7 +41,14 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0033687440000000003,
-  "steps": 4,
-  "seconds": 9
+  "costUsd": 0.0044350959999999995,
+  "steps": 5,
+  "seconds": 11,
+  "fingerprint": {
+    "skillHash": "34ad9f0b7fe8e124",
+    "skillCommit": "2d6f7e22dd25",
+    "fixtureHash": "4f8e3e3600f7d683",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
+  }
 }

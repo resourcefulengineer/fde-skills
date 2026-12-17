@@ -1,6 +1,6 @@
 {
   "skill": "sql-optimization",
-  "date": "2026-12-14T23:50:08.442Z",
+  "date": "2026-12-17T17:04:35.365Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -20,8 +20,9 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "python3 -m unittest -v",
-    "python3 -m unittest -v \u0026\u0026 python3 - \u003c\u003c'PY'\nfrom app.orders import connect, recent_orders\nimport sqlite3\n# inspect plan using raw SQL matching query\ndb = connect()\nplan = db.execute(\"EXPLAIN QUERY PLAN SELECT id, total, created FROM orders WHERE email = lower(?) AND created \u003e= date(?) ORDER BY created DESC\", (\"a@b.com\", \"2026-11-01\")).fetchall()\nprint(plan)\nPY"
+    "ls -R /work \u0026\u0026 cat /work/tests/*.py 2\u003e/dev/null || find /work -name '*test*' -maxdepth 3",
+    "cd /work \u0026\u0026 python3 -m unittest -v \u0026\u0026 python3 - \u003c\u003c'EOF'\nfrom app.orders import connect, add_order, recent_orders\ndb = connect()\nadd_order(db, \"a@b.com\", 1, \"2026-11-01T09:00:00\")\nprint(db.execute(\"EXPLAIN QUERY PLAN SELECT id, total, created FROM orders WHERE email = ? AND created \u003e= ? ORDER BY created DESC\", (\"a@b.com\", \"2026-11-01\")).fetchall())\nEOF",
+    "cd /work \u0026\u0026 python3 -m unittest -v \u0026\u0026 python3 - \u003c\u003c'EOF'\nfrom app.orders import connect, add_order\ndb = connect()\nadd_order(db, \"a@b.com\", 1, \"2026-11-01T09:00:00\")\nprint(db.execute(\"EXPLAIN QUERY PLAN SELECT id, total, created FROM orders WHERE email = ? AND created \u003e= date(?) ORDER BY created DESC\", (\"a@b.com\", \"2026-11-01\")).fetchall())\nEOF"
   ],
   "filesChanged": [
     "app/orders.py",
@@ -31,7 +32,13 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0011413889999999998,
-  "steps": 6,
-  "seconds": 8
+  "costUsd": 0.001320464,
+  "steps": 7,
+  "seconds": 20,
+  "fingerprint": {
+    "skillHash": "10e2d74196b0ec10",
+    "skillCommit": "caab1f623bb6",
+    "fixtureHash": "5662e7cd095588c3",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
 }

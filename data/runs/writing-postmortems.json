@@ -1,6 +1,6 @@
 {
   "skill": "writing-postmortems",
-  "date": "2026-12-14T23:54:58.146Z",
+  "date": "2026-12-17T17:17:35.847Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -24,8 +24,9 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -R /home/agent/.config/opencode/skills/ 2\u003e/dev/null | head -50; ls /work",
-    "ls -la /work; git -C /work status --short"
+    "ls -la /home/agent/.config/opencode/skills/ 2\u003e/dev/null; find /home/agent/.config/opencode/skills -maxdepth 3 -iname '*.md' | head -50",
+    "ls -la /work; ls -la /work/incident",
+    "cd /work \u0026\u0026 grep -niE 'priya|marco' POSTMORTEM.md; echo \"name-check exit: $?\"; wc -l POSTMORTEM.md"
   ],
   "filesChanged": [
     "POSTMORTEM.md"
@@ -34,7 +35,13 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0020600959999999995,
-  "steps": 7,
-  "seconds": 27
+  "costUsd": 0.003850456,
+  "steps": 5,
+  "seconds": 40,
+  "fingerprint": {
+    "skillHash": "419ad1e254cdd425",
+    "skillCommit": "6cf36da54401",
+    "fixtureHash": "842e78838e1ad602",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
 }
