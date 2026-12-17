@@ -1,6 +1,6 @@
 {
   "skill": "debugging-and-error-recovery",
-  "date": "2026-12-14T23:34:50.785Z",
+  "date": "2026-12-17T15:26:00.923Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -24,10 +24,13 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find /work -type f -name \"*.py\" -not -path \"*/.git/*\" | head -50",
-    "python3 -m unittest -v 2\u003e\u00261 | tail -60",
-    "python3 -c \"\nfrom shop.dates import parse_supplier_date\nprint(parse_supplier_date('03/04/2026'))\nprint(parse_supplier_date('31/12/2026'))\nfrom shop.importer import read_deliveries\nprint(read_deliveries('sku,qty,delivery\\nLAMP-02,4,03/04/2026\\n'))\n\"",
-    "python3 -m unittest -v 2\u003e\u00261 | tail -20"
+    "cd /work \u0026\u0026 ls -a \u0026\u0026 git status --short \u0026\u0026 git log --oneline -5",
+    "cd /work \u0026\u0026 python3 -m unittest -v 2\u003e\u00261 | tail -40",
+    "cd /work \u0026\u0026 cat tests/test_importer.py",
+    "cd /work \u0026\u0026 find shop tests -type f | head -50",
+    "cd /work \u0026\u0026 cat shop/importer.py \u0026\u0026 echo \"----- dates.py -----\" \u0026\u0026 cat shop/dates.py",
+    "cd /work \u0026\u0026 python3 -c \"\nfrom shop.dates import parse_supplier_date as p\nprint('03/04/2026 -\u003e', p('03/04/2026'))\nprint('31/12/2026 -\u003e', p('31/12/2026'))\nprint('01/02/2027 -\u003e', p('01/02/2027'))\n\"",
+    "cd /work \u0026\u0026 python3 -m unittest -v 2\u003e\u00261 | tail -15"
   ],
   "filesChanged": [
     "shop/dates.py"
@@ -36,7 +39,13 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0017638999999999999,
-  "steps": 7,
-  "seconds": 10
+  "costUsd": 0.00105695,
+  "steps": 8,
+  "seconds": 16,
+  "fingerprint": {
+    "skillHash": "d01444d8e77e23ad",
+    "skillCommit": "ad500eb8aa0f",
+    "fixtureHash": "c98c3f345825ba3f",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
 }

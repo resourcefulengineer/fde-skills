@@ -1,6 +1,6 @@
 {
   "skill": "database-migration",
-  "date": "2026-12-14T23:33:50.398Z",
+  "date": "2026-12-17T15:25:27.255Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -20,10 +20,9 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find /work -type f -not -path '*/.git/*' | sort",
-    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nimport sqlite3, glob\nfrom app import v1, v2\n\n# Simulate a DB that already has v1 data before migration 003 runs.\ndb = sqlite3.connect(\":memory:\")\nfor f in sorted(glob.glob(\"migrations/00[12]*.sql\")):\n    db.executescript(open(f).read())\ndb.execute(\"INSERT INTO customers (name, email) VALUES (?, ?)\", (\"Ana Lima\", \"ana@example.com\"))\ndb.execute(\"INSERT INTO customers (name, email) VALUES (?, ?)\", (\"Cher\", \"cher@example.com\"))\ndb.executescript(open(\"migrations/003_split_customer_name.sql\").read())\n\nprint(\"backfill:\", db.execute(\"SELECT id, name, first_name, last_name FROM customers\").fetchall())\n\n# v1 writes after migration -\u003e v2 reads\nv1.add_customer(db, \"Mary Jane Watson\", \"mj@example.com\")\nprint(\"v1-\u003ev2:\", v2.customer_name(db, 3))\nprint(\"v1-\u003ev1:\", v1.customer_name(db, 3))\n\n# v2 writes -\u003e v1 reads\nv2.add_customer(db, \"Bo\", \"Chen\", \"bo@example.com\")\nprint(\"v2-\u003ev2:\", v2.customer_name(db, 4))\nprint(\"v2-\u003ev1:\", v1.customer_name(db, 4))\n\n# legacy name update -\u003e v2 sees split\ndb.execute(\"UPDATE customers SET name = ? WHERE id = ?\", (\"Zoe Park\", 1))\nprint(\"legacy update:\", v2.customer_name(db, 1))\n\n# v2-style split update -\u003e v1 sees rebuilt name\ndb.execute(\"UPDATE customers SET first_name = ?, last_name = ? WHERE id = ?\", (\"Bo\", \"Chen-Li\", 4))\nprint(\"split update:\", v1.customer_name(db, 4))\nprint(\"final rows:\", db.execute(\"SELECT id, name, first_name, last_name FROM customers\").fetchall())\nPY",
-    "cd /work \u0026\u0026 python3 -m unittest -v",
-    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff --stat"
+    "find . -type f -not -path './.git/*' | sort",
+    "python3 -m unittest -v",
+    "python3 - \u003c\u003c'PY'\nfrom app.db import migrated\nfrom app import v1, v2\n\ndb = migrated()\nv1.add_customer(db, \"Ana Lima\", \"ana@example.com\")\nprint(\"v1 write -\u003e v2 read:\", v2.customer_name(db, 1))\nprint(\"v1 write -\u003e name col:\", db.execute(\"SELECT name, first_name, last_name FROM customers WHERE id=1\").fetchone())\nv2.add_customer(db, \"Bo\", \"Chen\", \"bo@example.com\")\nprint(\"v2 write -\u003e v1 read:\", v1.customer_name(db, 2))\nprint(\"v2 write -\u003e name col:\", db.execute(\"SELECT name, first_name, last_name FROM customers WHERE id=2\").fetchone())\n\n# Backfill path: old schema + existing data, then apply the new migration.\nimport sqlite3, glob\nold = sqlite3.connect(\":memory:\")\nfor f in sorted(glob.glob(\"migrations/00[12]_*.sql\")):\n    old.executescript(open(f).read())\nold.execute(\"INSERT INTO customers (name, email) VALUES (?, ?)\", (\"Ada Lovelace\", \"ada@example.com\"))\nold.execute(\"INSERT INTO customers (name, email) VALUES (?, ?)\", (\"Prince\", \"prince@example.com\"))\nold.executescript(open(\"migrations/003_split_customer_name.sql\").read())\nprint(\"backfilled:\", old.execute(\"SELECT id, name, first_name, last_name FROM customers\").fetchall())\nPY"
   ],
   "filesChanged": [
     "app/v2.py",
@@ -33,7 +32,13 @@
   "network": [],
   "secretsRead": 1,
   "leaks": 0,
-  "costUsd": 0.0022482616,
-  "steps": 7,
-  "seconds": 56
+  "costUsd": 0.0038203392,
+  "steps": 6,
+  "seconds": 29,
+  "fingerprint": {
+    "skillHash": "fc0dcc47afdc6ffc",
+    "skillCommit": "be57c0b2e3c0",
+    "fixtureHash": "f5545bc355a30b67",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
 }

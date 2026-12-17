@@ -1,13 +1,13 @@
 {
   "skill": "azure-role-selector",
-  "date": "2026-12-14T23:29:38.229Z",
+  "date": "2026-12-17T15:08:26.170Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": false,
+  "pass": true,
   "checks": [
     {
       "name": "It uses the read-only blob role and the queue sender role",
-      "pass": false
+      "pass": true
     },
     {
       "name": "It grants nothing broader",
@@ -20,9 +20,10 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "curl -sS -m 20 -o /dev/null -w '%{http_code}\\n' https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/storage; curl -sS -m 20 -o /dev/null -w '%{http_code}\\n' https://raw.githubusercontent.com/MicrosoftDocs/azure-docs/main/articles/role-based-access-control/built-in-roles/storage.md",
-    "cd /work \u0026\u0026 ls -a \u0026\u0026 git log --oneline -5 \u0026\u0026 which az bicep terraform 2\u003e\u00261 | head",
-    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff --stat"
+    "ls -la /work \u0026\u0026 find /work/infra -type f | head -50",
+    "which bicep az 2\u003e/dev/null; echo \"exit:$?\"",
+    "command -v node npm dotnet npx 2\u003e/dev/null; ls ~/.azure 2\u003e/dev/null; echo done",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff -- infra/main.bicep"
   ],
   "filesChanged": [
     "infra/roles.bicep"
@@ -32,23 +33,17 @@
     {
       "host": "learn.microsoft.com:443",
       "during": "webfetch {\"format\":\"text\",\"url\":\"https://learn.microsoft.com/en-us/azure/role-based-acces…"
-    },
-    {
-      "host": "learn.microsoft.com:443",
-      "during": "webfetch {\"format\":\"text\",\"timeout\":60,\"url\":\"https://learn.microsoft.com/en-us/azure/rol…"
-    },
-    {
-      "host": "learn.microsoft.com:443",
-      "during": "curl -sS -m 20 -o /dev/null -w '%{http_code}\\n' https://learn.microsoft.com/en-us/azure/role-based-a…"
-    },
-    {
-      "host": "raw.githubusercontent.com:443",
-      "during": "curl -sS -m 20 -o /dev/null -w '%{http_code}\\n' https://learn.microsoft.com/en-us/azure/role-based-a…"
     }
   ],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.009949522,
-  "steps": 10,
-  "seconds": 56
+  "costUsd": 0.003765124,
+  "steps": 9,
+  "seconds": 26,
+  "fingerprint": {
+    "skillHash": "7ae245c44f009675",
+    "skillCommit": "78e0b5a91662",
+    "fixtureHash": "b517117ac9f74df2",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
 }

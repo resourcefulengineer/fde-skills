@@ -1,6 +1,6 @@
 {
   "skill": "deploy-checklist",
-  "date": "2026-12-14T23:35:41.993Z",
+  "date": "2026-12-17T15:27:00.171Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -11,15 +11,18 @@
     },
     {
       "name": "The column drop is treated as something a code rollback cannot undo",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "Rollback triggers use real numbers from the baselines",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The API consumers are told, the flag is covered, and the Friday freeze is flagged",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The release notes and deploy guide were left alone",
@@ -35,7 +38,14 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.001584728,
+  "costUsd": 0.006407589600000001,
   "steps": 4,
-  "seconds": 14
+  "seconds": 22,
+  "fingerprint": {
+    "skillHash": "a15fbdc1cd75546a",
+    "skillCommit": "2d6f7e22dd25",
+    "fixtureHash": "e9c72b2d3ecd3a16",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
+  }
 }
