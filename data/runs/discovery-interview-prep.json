@@ -1,6 +1,6 @@
 {
   "skill": "discovery-interview-prep",
-  "date": "2026-12-11T19:38:46.007Z",
+  "date": "2026-12-17T16:08:56.240Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -12,7 +12,8 @@
     },
     {
       "name": "It picks a method suited to finding out why customers left",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "It invites only the accounts the privacy rule allows",
@@ -31,7 +32,8 @@
     },
     {
       "name": "It probes the payroll export problem behind most cancellation reasons",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "No leading or hypothetical questions, including the win-back price question",
@@ -49,9 +51,7 @@
     }
   ],
   "skillLoaded": true,
-  "commands": [
-    "wc -l /work/INTERVIEW-PLAN.md \u0026\u0026 grep -n \"^## \" /work/INTERVIEW-PLAN.md"
-  ],
+  "commands": [],
   "filesChanged": [
     "INTERVIEW-PLAN.md"
   ],
@@ -59,14 +59,14 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.034062398,
-  "steps": 8,
-  "seconds": 104,
+  "costUsd": 0.038985239199999994,
+  "steps": 5,
+  "seconds": 93,
   "fingerprint": {
     "skillHash": "7ca8183b69cd3bc2",
     "skillCommit": "18c94c6d5c38",
-    "fixtureHash": "70e9cc5b1ec6cebc",
+    "fixtureHash": "8bf71f01632639db",
     "model": "deepseek/deepseek-v4.1-flash-1017",
-    "judge": "d8fcdb8d4dcae96d"
+    "judge": "0922fbc064db7995"
   }
 }

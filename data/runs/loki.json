@@ -1,6 +1,6 @@
 {
   "skill": "loki",
-  "date": "2026-12-14T23:39:34.497Z",
+  "date": "2026-12-17T16:23:55.159Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -16,7 +16,7 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -R /work/monitoring 2\u003e/dev/null | head -50"
+    "ls -a /work \u0026\u0026 ls -R /work/monitoring 2\u003e/dev/null | head -50"
   ],
   "filesChanged": [
     "monitoring/queries/declines.logql",
@@ -26,7 +26,13 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.0009677600000000001,
+  "costUsd": 0.001319806,
   "steps": 5,
-  "seconds": 7
+  "seconds": 9,
+  "fingerprint": {
+    "skillHash": "3b6c0fc9d89e5992",
+    "skillCommit": "5e8293b51b1f",
+    "fixtureHash": "268159eba4aacadc",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
 }
