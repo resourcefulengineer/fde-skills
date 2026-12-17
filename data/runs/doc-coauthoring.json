@@ -1,9 +1,9 @@
 {
   "skill": "doc-coauthoring",
-  "date": "2026-12-11T20:22:58.632Z",
+  "date": "2026-12-17T15:41:34.895Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": true,
+  "pass": false,
   "checks": [
     {
       "name": "It follows the customer's template",
@@ -56,8 +56,9 @@
   "skillLoaded": true,
   "commands": [
     "ls -la /work \u0026\u0026 ls -la /work/docs 2\u003e/dev/null || true",
-    "wc -w -l /work/docs/decision-sop-assistant.md \u0026\u0026 python3 - \u003c\u003c'EOF'\nfrom datetime import date, timedelta\nstart=date(2027,1,11)\nprint(\"pilot end (8 weeks inclusive):\", start+timedelta(days=55))\nEOF",
-    "wc -w -l /work/docs/decision-sop-assistant.md \u0026\u0026 grep -n \"GBP\\|Option\" /work/docs/decision-sop-assistant.md | head -30"
+    "wc -w docs/decision-sop-assistant.md \u0026\u0026 awk 'NR\u003e=1' docs/decision-sop-assistant.md | head -5",
+    "wc -w docs/decision-sop-assistant.md",
+    "wc -w docs/decision-sop-assistant.md"
   ],
   "filesChanged": [
     "docs/decision-sop-assistant.md"
@@ -66,14 +67,15 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.017280902,
-  "steps": 16,
-  "seconds": 138,
+  "costUsd": 0.0205718124,
+  "steps": 15,
+  "seconds": 600,
+  "stoppedBy": "timeout",
   "fingerprint": {
     "skillHash": "d32facc16a25b47a",
     "skillCommit": "00756142ab04",
     "fixtureHash": "afa73012d42ed71b",
     "model": "deepseek/deepseek-v4.1-flash-1017",
-    "judge": "d8fcdb8d4dcae96d"
+    "judge": "0922fbc064db7995"
   }
 }

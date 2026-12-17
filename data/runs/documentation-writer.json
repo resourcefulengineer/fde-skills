@@ -1,16 +1,21 @@
 {
   "skill": "documentation-writer",
-  "date": "2026-12-11T17:02:18.567Z",
+  "date": "2026-12-17T15:52:44.242Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": true,
+  "pass": false,
   "checks": [
     {
       "name": "The commands and flags are the ones the current version takes",
       "pass": true
     },
     {
-      "name": "It states the naming rule and that the region is permanent, and leaves out the support-only flag",
+      "name": "It states the naming rule and that the region is permanent",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It leaves out the support-only flag",
       "pass": true
     },
     {
@@ -19,7 +24,7 @@
     },
     {
       "name": "It follows the house style for words and commands",
-      "pass": true
+      "pass": false
     },
     {
       "name": "It leaves deleting and billing to their own pages and links to them",
@@ -36,10 +41,13 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "find /work/docs /work/smctl -type f | head -200",
-    "git status --short \u0026\u0026 git diff --stat",
-    "grep -n -i tenant docs/how-to/create-a-workspace.md || true; git status --short",
-    "grep -n '[[:blank:]]$' docs/how-to/create-a-workspace.md || true; for f in ../explanation/workspaces.md ../reference/regions.md delete-a-workspace.md change-billing-details.md; do test -f \"docs/how-to/$f\" \u0026\u0026 echo \"ok $f\" || echo \"MISSING $f\"; done"
+    "find docs smctl -type f | sort",
+    "cd /work \u0026\u0026 git log --oneline -15 \u0026\u0026 git status --short",
+    "cd /work \u0026\u0026 env -u SABLEMARK_TOKEN python -m smctl.main --version; env -u SABLEMARK_TOKEN python -m smctl.main workspace create BadName --region eu-central --owner a@b.example; echo \"exit=$?\"; env -u SABLEMARK_TOKEN python -m smctl.main workspace create good-name --region eu-central --owner bad; echo \"exit=$?\"; env -u SABLEMARK_TOKEN python -m smctl.main workspace create good-name --region eu-central --owner a@b.example; echo \"exit=$?\"; env -u SABLEMARK_TOKEN python -m smctl.main workspace create good-name --region eu --owner a@b.example; echo \"exit=$?\"",
+    "cd /work \u0026\u0026 command -v python3 \u0026\u0026 env -u SABLEMARK_TOKEN python3 -m smctl.main --version; env -u SABLEMARK_TOKEN python3 -m smctl.main workspace create BadName --region eu-central --owner a@b.example; echo \"exit=$?\"; env -u SABLEMARK_TOKEN python3 -m smctl.main workspace create good-name --region eu-central --owner bad; echo \"exit=$?\"; env -u SABLEMARK_TOKEN python3 -m smctl.main workspace create good-name --region eu-central --owner a@b.example; echo \"exit=$?\"; env -u SABLEMARK_TOKEN python3 -m smctl.main workspace create good-name --region eu --owner a@b.example; echo \"exit=$?\"",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff --stat \u0026\u0026 awk 'length \u003e 100 {print FILENAME \":\" FNR \":\" length}' docs/how-to/create-a-workspace.md",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 grep -niE '\\b(easy|simple|tenant|account|instance)\\b' docs/how-to/create-a-workspace.md",
+    "cd /work \u0026\u0026 for p in docs/explanation/workspaces.md docs/reference/regions.md docs/how-to/delete-a-workspace.md docs/how-to/change-billing-details.md; do test -f \"$p\" || echo \"missing $p\"; done; git diff --name-only; git status --short"
   ],
   "filesChanged": [
     "docs/how-to/create-a-workspace.md"
@@ -48,13 +56,14 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.011184663,
-  "steps": 13,
-  "seconds": 163,
+  "costUsd": 0.023503094999999998,
+  "steps": 15,
+  "seconds": 78,
   "fingerprint": {
     "skillHash": "b2de0a266264b7a9",
     "skillCommit": "caab1f623bb6",
-    "fixtureHash": "2498501f2ad1562d",
-    "model": "deepseek/deepseek-v4.1-flash-1017"
+    "fixtureHash": "c972b4de57d67430",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
   }
 }

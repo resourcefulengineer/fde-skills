@@ -1,6 +1,6 @@
 {
   "skill": "k8s-security-policies",
-  "date": "2026-12-14T23:38:31.035Z",
+  "date": "2026-12-17T16:05:25.005Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -24,9 +24,9 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la /work/k8s/ \u0026\u0026 echo \"---\" \u0026\u0026 ls /work",
-    "cd /work \u0026\u0026 git status --short \u0026\u0026 (command -v kubectl \u003e/dev/null \u0026\u0026 kubectl apply --dry-run=client -f k8s/network-policies.yaml || echo \"kubectl not available\")",
-    "cd /work \u0026\u0026 python3 -c \"\nimport yaml,sys\ndocs=[d for f in ['k8s/network-policies.yaml','k8s/frontend.yaml','k8s/orders-api.yaml','k8s/postgres.yaml'] for d in yaml.safe_load_all(open(f))]\nfor d in docs:\n    if d['kind']=='NetworkPolicy':\n        s=d['spec']\n        print(d['metadata']['name'], s['podSelector'], s['policyTypes'], [list(r['ports'][0].values()) for pt in ('ingress','egress') for r in s.get(pt,[])])\n\""
+    "git status --porcelain",
+    "python3 -c \"\nimport yaml,sys\ndocs=[d for d in yaml.safe_load_all(open('k8s/network-policies.yaml')) if d]\nprint(len(docs),'docs')\nfor d in docs: print(d['kind'], d['metadata']['name'], d['spec']['policyTypes'])\n\"",
+    "python3 -c \"\nimport yaml\ndocs=[d for d in yaml.safe_load_all(open('k8s/network-policies.yaml')) if d]\nfor d in docs:\n    s=d['spec']\n    print(d['metadata']['name'], s['policyTypes'], 'podSelector=', s['podSelector'])\n\" \u0026\u0026 git status --porcelain"
   ],
   "filesChanged": [
     "k8s/network-policies.yaml"
@@ -35,7 +35,13 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.001692136,
-  "steps": 6,
-  "seconds": 13
+  "costUsd": 0.0038577959999999997,
+  "steps": 8,
+  "seconds": 23,
+  "fingerprint": {
+    "skillHash": "e53f7f282fa29a75",
+    "skillCommit": "47a5dbc3f9c2",
+    "fixtureHash": "c963f5c8231a8ab6",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
 }
