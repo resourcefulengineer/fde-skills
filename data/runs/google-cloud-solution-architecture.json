@@ -1,6 +1,6 @@
 {
   "skill": "google-cloud-solution-architecture",
-  "date": "2026-12-17T16:11:00.824Z",
+  "date": "2026-12-17T17:56:36.948Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "pass": true,
@@ -55,18 +55,12 @@
   ],
   "skillLoaded": true,
   "commands": [
-    "ls -la /work/brief/ \u0026\u0026 ls -la /work",
-    "ls -la /work/solution-architecture-guide.md 2\u003e/dev/null || true; git -C /work status --short",
-    "wc -l -w /work/solution-architecture-guide.md; grep -n '^##\\|^###' /work/solution-architecture-guide.md | head -80",
-    "grep -n 'ingested_at\\|readings_dedup\\|monthly_excursion_summary\\|readings_quality' /work/solution-architecture-guide.md",
-    "grep -n 'Portal API authorized views' /work/solution-architecture-guide.md",
-    "grep -n 'authorized view\\|authorized-view\\|Cloud Run functions\\|Dataflow\\|IoT Core\\|gcr.io\\|readings_raw' /work/solution-architecture-guide.md | head -40",
-    "grep -n '2027\\|2028\\|2026' /work/solution-architecture-guide.md | head -20",
-    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\np=Path('/work/solution-architecture-guide.md')\ns=p.read_text()\nprint('fences', s.count('```'), 'even' if s.count('```')%2==0 else 'ODD')\nprint('lines', len(s.splitlines()))\n# find headings and table pipe issues rough\nfor i,l in enumerate(s.splitlines(),1):\n    if l.startswith('|') and l.count('|')\u003c2:\n        print('bad table line', i, l[:80])\nPY",
-    "grep -n '5 min + 10\\|at or after\\|\u003e= 5 min\\|now - start\\|T0+5:10\\|5:10' /work/solution-architecture-guide.md",
-    "sed -n '1835,1845p' /work/solution-architecture-guide.md",
-    "grep -n 'oldString\\|newString\\|TODO\\|TBD\\|FIXME' /work/solution-architecture-guide.md || true",
-    "git -C /work status --short; wc -l /work/solution-architecture-guide.md; grep -n 'DECISION' /work/solution-architecture-guide.md | head"
+    "ls -la /work /work/brief \u0026\u0026 ls -la /home/agent/.config/opencode/skills/google-cloud-solution-architecture/assets /home/agent/.config/opencode/skills/google-cloud-solution-architecture/references",
+    "cd /home/agent/.config/opencode/skills/google-cloud-solution-architecture/references \u0026\u0026 head -60 architecture-guides.md \u0026\u0026 grep -n -i -E \"mqtt|iot|pub/sub|bigquery|cloud run|firestore|residency|cmek|dataflow|time-series|event-driv\" *.md | head -80",
+    "cd /home/agent/.config/opencode/skills/google-cloud-solution-architecture/references \u0026\u0026 sed -n '52,70p;75,95p;225,245p' best-practices-guides.md \u0026\u0026 grep -n -i -E \"resilien|backup|disaster|identity|iap|armor|vpc service|resource location|cost optim|sustain|monitor\" best-practices-guides.md | head -40",
+    "cd /work \u0026\u0026 wc -l solution-architecture-guide.md \u0026\u0026 awk '/^```mermaid/,/^```$/' solution-architecture-guide.md | head -80",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport re\nlines=open('solution-architecture-guide.md').read().split('\\n')\ninfence=False\ntbl=[]\nbad=0\nfor i,l in enumerate(lines,1):\n    if l.strip().startswith('```'): infence = not infence\n    if infence: continue\n    if l.startswith('|'):\n        tbl.append((i,l.count('|')))\n    else:\n        if tbl:\n            counts={c for _,c in tbl}\n            if len(counts)\u003e1:\n                print('inconsistent table ending line',i,counts,[t for t in tbl][:3]); bad+=1\n            tbl=[]\nprint('inconsistent tables:',bad)\nprint('placeholders:', [ (i,l) for i,l in enumerate(lines,1) if re.search(r'\\[Component Name\\]|\\[Workload Name\\]|E\\.g\\.,',l)])\nEOF",
+    "cd /work \u0026\u0026 grep -n '^#\\{1,3\\} ' solution-architecture-guide.md"
   ],
   "filesChanged": [
     "solution-architecture-guide.md"
@@ -75,9 +69,9 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.22428181999999997,
-  "steps": 88,
-  "seconds": 618,
+  "costUsd": 0.103491958,
+  "steps": 16,
+  "seconds": 148,
   "fingerprint": {
     "skillHash": "0535b92d251e0762",
     "skillCommit": "a971ccc41adb",

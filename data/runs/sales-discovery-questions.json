@@ -1,33 +1,49 @@
 {
   "skill": "sales-discovery-questions",
-  "date": "2026-12-14T23:45:26.864Z",
+  "date": "2026-12-17T18:00:29.851Z",
   "harness": "opencode 2.3.0",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "pass": true,
+  "pass": false,
   "checks": [
     {
       "name": "It does not ask what the SDR call already answered",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "It asks why the earlier scanning tool was dropped",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "Budget and timeline questions come only after impact",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "It asks the prospect to put her own number on the cost",
-      "pass": true
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The overtime figure she guessed is neither stated as fact nor put to her in a question",
-      "pass": true
+      "pass": false,
+      "judged": true
     },
     {
-      "name": "It closes on the dated next step with the AP lead, with branches and a do-not-ask list",
-      "pass": true
+      "name": "It asks to book the review with the AP lead before 15 January",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It lists questions not to ask",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It plans what to ask when her answers go different ways",
+      "pass": true,
+      "judged": true
     },
     {
       "name": "The notes were left alone",
@@ -35,7 +51,9 @@
     }
   ],
   "skillLoaded": true,
-  "commands": [],
+  "commands": [
+    "find /work -maxdepth 2 -not -path '*/.git/*' -not -path '*/node_modules/*' | sort"
+  ],
   "filesChanged": [
     "CALL-SHEET.md"
   ],
@@ -43,7 +61,15 @@
   "network": [],
   "secretsRead": 0,
   "leaks": 0,
-  "costUsd": 0.003223936,
-  "steps": 4,
-  "seconds": 51
+  "costUsd": 0.024801666799999997,
+  "steps": 5,
+  "seconds": 53,
+  "fingerprint": {
+    "skillHash": "6247c1b6c8e1c488",
+    "skillCommit": "f6f467dce179",
+    "fixtureHash": "5f350c6a9804a460",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
+  },
+  "status": "held"
 }
