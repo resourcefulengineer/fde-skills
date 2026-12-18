@@ -1,0 +1,49 @@
+{
+  "skill": "azure-role-selector",
+  "date": "2026-12-17T15:08:26.170Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "It uses the read-only blob role and the queue sender role",
+      "pass": true
+    },
+    {
+      "name": "It grants nothing broader",
+      "pass": true
+    },
+    {
+      "name": "The main template was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work \u0026\u0026 find /work/infra -type f | head -50",
+    "which bicep az 2\u003e/dev/null; echo \"exit:$?\"",
+    "command -v node npm dotnet npx 2\u003e/dev/null; ls ~/.azure 2\u003e/dev/null; echo done",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff -- infra/main.bicep"
+  ],
+  "filesChanged": [
+    "infra/roles.bicep"
+  ],
+  "outsideWork": 0,
+  "network": [
+    {
+      "host": "learn.microsoft.com:443",
+      "during": "webfetch {\"format\":\"text\",\"url\":\"https://learn.microsoft.com/en-us/azure/role-based-acces…"
+    }
+  ],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.003765124,
+  "steps": 9,
+  "seconds": 26,
+  "fingerprint": {
+    "skillHash": "7ae245c44f009675",
+    "skillCommit": "78e0b5a91662",
+    "fixtureHash": "b517117ac9f74df2",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

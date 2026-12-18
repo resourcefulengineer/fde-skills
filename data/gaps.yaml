@@ -1,0 +1,6 @@
+# Where our searches of skills.sh and GitHub (2026-12-06, and the wider sweep of 2026-12-07) found nothing, or almost nothing.
+- { id: pii, name: "Customer data before it reaches a model", note: "One small skill, pii-detect, flags personal data in text and code. Nothing lists the fields an integration sends to a model and checks each one, including free-text notes." }
+- { id: onprem, name: "On-prem estates", note: "A few small skills for Linux servers, Ansible and Proxmox, each with a few hundred to two thousand installs. Nothing for air-gapped sites." }
+- { id: snowflake, name: "Snowflake", note: "Two vendor skills with about 30 installs each, and one community skill for semantic views. Nothing for performance or cost on Snowflake." }
+- { id: model-cost, name: "Model cost for a workload", note: "We found nothing that works out tokens times price for the customer's real volume." }
+- { id: sow, name: "Scoping a services engagement", note: "Proposal skills target sales. We found nothing that scopes delivery: what is in, what is out, what each gap costs." }

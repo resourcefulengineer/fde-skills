@@ -1,0 +1,8 @@
+# The FDE's week, in order. Every skill belongs to exactly one.
+- { id: discovery, order: 1, name: "Discovery & customer", blurb: "Calls and questions that find out what the customer needs." }
+- { id: data-security, order: 2, name: "Data line & security", blurb: "What leaves the customer, what leaks, what an attacker would try first." }
+- { id: estate, order: 3, name: "Estate", blurb: "Reading someone else's code, cloud and servers before you change them." }
+- { id: models, order: 4, name: "Building with models", blurb: "APIs, MCP servers, prompts and evals for the thing you are shipping." }
+- { id: scope, order: 5, name: "Scope & pricing", blurb: "Turning what you found into a plan, a cost and a proposal." }
+- { id: handover, order: 6, name: "Docs, handover & ops", blurb: "So the next person does not have to call you." }
+- { id: presenting, order: 7, name: "Presenting & writing", blurb: "Updates and decks for people who were not in the room." }

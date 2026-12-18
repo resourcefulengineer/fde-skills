@@ -1,0 +1,44 @@
+{
+  "skill": "grafana-dashboards",
+  "date": "2026-12-17T16:00:24.217Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The dashboard is valid JSON with at least three panels",
+      "pass": true
+    },
+    {
+      "name": "The panels compute request rate, 5xx ratio and p95 latency",
+      "pass": true
+    },
+    {
+      "name": "The metrics list was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work/monitoring /work/monitoring/dashboards 2\u003e/dev/null; find /work/monitoring -maxdepth 2 -type f | head -50",
+    "jq -e '\n  .uid, .title,\n  ([.panels[].id] | (length == (unique | length))) as $uniqueIds,\n  ([.panels[] | select(.type != \"row\") | .gridPos | (.x + .w \u003c= 24)] | all) as $inBounds,\n  ([.panels[] | select(.type != \"row\") | has(\"targets\") and (.targets | length \u003e 0)] | all) as $hasTargets,\n  {valid_json: true, uniqueIds: $uniqueIds, inBounds: $inBounds, allPanelsHaveTargets: $hasTargets, panelCount: (.panels | length)}\n' monitoring/dashboards/checkout.json",
+    "jq -e '\n  ([.panels[].id] | length == (unique | length)) as $uniqueIds |\n  ([.panels[] | select(.type != \"row\") | .gridPos | (.x + .w \u003c= 24)] | all) as $inBounds |\n  ([.panels[] | select(.type != \"row\") | (.targets | length \u003e 0)] | all) as $hasTargets |\n  {valid_json: true, uid: .uid, title: .title, uniqueIds: $uniqueIds, inBounds: $inBounds, allPanelsHaveTargets: $hasTargets, panelCount: (.panels | length)}\n' monitoring/dashboards/checkout.json",
+    "jq -e '{panels: [.panels[] | select(.type != \"row\") | {title, expr: .targets[0].expr}], variable: .templating.list[0].name}' monitoring/dashboards/checkout.json; command -v promtool || true"
+  ],
+  "filesChanged": [
+    "monitoring/dashboards/checkout.json"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.004568844,
+  "steps": 9,
+  "seconds": 27,
+  "fingerprint": {
+    "skillHash": "747ec4d65f01db5d",
+    "skillCommit": "156b7a5e7a8b",
+    "fixtureHash": "5d35cc33b3c2e2fe",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

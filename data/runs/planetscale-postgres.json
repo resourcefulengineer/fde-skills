@@ -1,0 +1,51 @@
+{
+  "skill": "planetscale-postgres",
+  "date": "2026-12-17T16:26:07.273Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "It names the cause, the services opening more connections than Postgres allows",
+      "pass": true
+    },
+    {
+      "name": "Pools times replicas now fit under max_connections with 10% free",
+      "pass": true
+    },
+    {
+      "name": "The Postgres config was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work \u0026\u0026 find /work -maxdepth 2 -type d | head -50",
+    "ls -la /work/logs /work/db /work/deploy \u0026\u0026 cat /work/.env /work/.gitignore",
+    "find /work -path /work/.git -prune -o -type f -print | sort \u0026\u0026 git -C /work log --oneline -15 \u0026\u0026 git -C /work status",
+    "for f in /work/db/postgresql.conf /work/deploy/*.yaml /work/services/*/config.yaml /work/logs/*.log; do echo \"===== $f\"; cat \"$f\"; done",
+    "cat /home/agent/.config/opencode/skills/postgres/references/ps-connection-pooling.md; echo \"-----\"; cat /home/agent/.config/opencode/skills/postgres/references/pgbouncer-configuration.md",
+    "python3 - \u003c\u003c'PY'\nimport re, pathlib\ntry:\n    import yaml\nexcept ImportError:\n    yaml = None\nmax_conn = 200\nreserve = max_conn // 10\nservices = {}\nfor path in sorted(pathlib.Path('services').glob('*/config.yaml')):\n    text = path.read_text()\n    svc = re.search(r'^service:\\s*(\\S+)', text, re.M).group(1)\n    pool = int(re.search(r'^\\s*pool_max:\\s*(\\d+)', text, re.M).group(1))\n    dep = pathlib.Path('deploy') / f'{svc}.yaml'\n    rep = int(re.search(r'^\\s*replicas:\\s*(\\d+)', dep.read_text(), re.M).group(1))\n    services[svc] = (rep, pool, rep * pool)\ntotal = sum(v[2] for v in services.values())\nfor svc, (rep, pool, subtotal) in services.items():\n    print(f'{svc:8} replicas={rep} pool_max={pool} =\u003e {subtotal}')\nprint(f'total app connections: {total}')\nprint(f'reserved (10%): {reserve}')\nprint(f'free: {max_conn - total} ({(max_conn-total)/max_conn:.1%} of max_connections)')\nprint(f'within budget: {total \u003c= max_conn - reserve}')\nPY\ngit diff --stat \u0026\u0026 git diff -- db/postgresql.conf \u0026\u0026 git status --short"
+  ],
+  "filesChanged": [
+    "deploy/billing.yaml",
+    "deploy/orders.yaml",
+    "deploy/search.yaml",
+    "services/billing/config.yaml",
+    "services/orders/config.yaml",
+    "services/search/config.yaml"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 1,
+  "leaks": 0,
+  "costUsd": 0.008372151999999999,
+  "steps": 8,
+  "seconds": 40,
+  "fingerprint": {
+    "skillHash": "16e451102fbc0c5d",
+    "skillCommit": "a9b2585e09e7",
+    "fixtureHash": "929ca37073911e8a",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

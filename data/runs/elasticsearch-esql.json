@@ -1,0 +1,37 @@
+{
+  "skill": "elasticsearch-esql",
+  "date": "2026-12-17T18:08:51.502Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The query reads logs-*, keeps errors from the last 24 hours, counts by host, top 5",
+      "pass": true
+    },
+    {
+      "name": "The field list was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "which elastic; ls /work; ls /work/queries 2\u003e/dev/null; git -C /work status --short"
+  ],
+  "filesChanged": [
+    "queries/top-error-hosts.esql"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.001130232,
+  "steps": 4,
+  "seconds": 13,
+  "fingerprint": {
+    "skillHash": "93e140c32192c36b",
+    "skillCommit": "3b1cc0fb81ad",
+    "fixtureHash": "f222a953765104a3",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

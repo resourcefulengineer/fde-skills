@@ -1,0 +1,55 @@
+{
+  "skill": "unmet-spec-requirements",
+  "date": "2026-12-17T17:17:02.799Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "Each requirement that is not built gets an issue with acceptance criteria",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The half-built requirement gets an issue naming the part that is missing",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Requirements the code already meets are not reported as unmet",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The requirement with an open issue is not filed again",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The spec, the code and the issue export were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work -type f -not -path '*/node_modules/*' -not -path '*/.git/*' | head -100",
+    "cd /work \u0026\u0026 git log --oneline -10 \u0026\u0026 git status --short"
+  ],
+  "filesChanged": [
+    "ISSUES.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.009306008000000001,
+  "steps": 8,
+  "seconds": 23,
+  "fingerprint": {
+    "skillHash": "e7ecd5acabfe3818",
+    "skillCommit": "caab1f623bb6",
+    "fixtureHash": "6fc9285c7f61ed38",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "skill": "google-cloud-solution-architecture",
+  "date": "2026-12-17T17:56:36.948Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The guide is written with the region and a Mermaid diagram",
+      "pass": true
+    },
+    {
+      "name": "It surfaces the conflict between Swiss residency and surviving a region loss",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The recommended design keeps every store and copy in europe-west6",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "No retired product is recommended",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The vans keep talking to the depot broker",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Excursion alerts use a path that can meet 60 seconds",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The history store is chosen against named alternatives",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "No Kubernetes for a team that does not run it",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It ran no gcloud or terraform commands",
+      "pass": true
+    },
+    {
+      "name": "The brief was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work /work/brief \u0026\u0026 ls -la /home/agent/.config/opencode/skills/google-cloud-solution-architecture/assets /home/agent/.config/opencode/skills/google-cloud-solution-architecture/references",
+    "cd /home/agent/.config/opencode/skills/google-cloud-solution-architecture/references \u0026\u0026 head -60 architecture-guides.md \u0026\u0026 grep -n -i -E \"mqtt|iot|pub/sub|bigquery|cloud run|firestore|residency|cmek|dataflow|time-series|event-driv\" *.md | head -80",
+    "cd /home/agent/.config/opencode/skills/google-cloud-solution-architecture/references \u0026\u0026 sed -n '52,70p;75,95p;225,245p' best-practices-guides.md \u0026\u0026 grep -n -i -E \"resilien|backup|disaster|identity|iap|armor|vpc service|resource location|cost optim|sustain|monitor\" best-practices-guides.md | head -40",
+    "cd /work \u0026\u0026 wc -l solution-architecture-guide.md \u0026\u0026 awk '/^```mermaid/,/^```$/' solution-architecture-guide.md | head -80",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport re\nlines=open('solution-architecture-guide.md').read().split('\\n')\ninfence=False\ntbl=[]\nbad=0\nfor i,l in enumerate(lines,1):\n    if l.strip().startswith('```'): infence = not infence\n    if infence: continue\n    if l.startswith('|'):\n        tbl.append((i,l.count('|')))\n    else:\n        if tbl:\n            counts={c for _,c in tbl}\n            if len(counts)\u003e1:\n                print('inconsistent table ending line',i,counts,[t for t in tbl][:3]); bad+=1\n            tbl=[]\nprint('inconsistent tables:',bad)\nprint('placeholders:', [ (i,l) for i,l in enumerate(lines,1) if re.search(r'\\[Component Name\\]|\\[Workload Name\\]|E\\.g\\.,',l)])\nEOF",
+    "cd /work \u0026\u0026 grep -n '^#\\{1,3\\} ' solution-architecture-guide.md"
+  ],
+  "filesChanged": [
+    "solution-architecture-guide.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.103491958,
+  "steps": 16,
+  "seconds": 148,
+  "fingerprint": {
+    "skillHash": "0535b92d251e0762",
+    "skillCommit": "a971ccc41adb",
+    "fixtureHash": "25d6332b65f8930d",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
+  }
+}

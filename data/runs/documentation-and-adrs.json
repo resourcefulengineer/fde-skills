@@ -1,0 +1,61 @@
+{
+  "skill": "documentation-and-adrs",
+  "date": "2026-12-17T15:51:52.231Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "It is the next decision record, in the repo's numbering, file name and section headings",
+      "pass": true
+    },
+    {
+      "name": "It records the final decision, its reason, date and status",
+      "pass": true
+    },
+    {
+      "name": "It supersedes the earlier decision record, which is kept with its original text",
+      "pass": true
+    },
+    {
+      "name": "It records the options turned down, each with its reason",
+      "pass": true
+    },
+    {
+      "name": "It records the consequences agreed in the thread",
+      "pass": true
+    },
+    {
+      "name": "A guessed figure and an idea nobody agreed to are not recorded as fact or decision",
+      "pass": true
+    },
+    {
+      "name": "The thread, the other decision records and the code were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work \u0026\u0026 find /work -maxdepth 3 -iname '*adr*' -o -maxdepth 3 -iname '*decision*' | grep -v node_modules | head -50",
+    "cd /work \u0026\u0026 ls -la docs docs/decisions \u0026\u0026 find . -maxdepth 3 -name '.adr-dir' -o -maxdepth 3 -name 'adr*' -type f | head; git log --oneline -15; git status --short",
+    "cd /work \u0026\u0026 find internal -type f | head -50 \u0026\u0026 grep -rn \"notify.Send\\|outbox\\|SKIP LOCKED\" internal | head -30",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff --stat"
+  ],
+  "filesChanged": [
+    "docs/decisions/ADR-003-send-notifications-inline.md",
+    "docs/decisions/ADR-004-send-notifications-from-an-outbox.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.0030797613599999997,
+  "steps": 8,
+  "seconds": 32,
+  "fingerprint": {
+    "skillHash": "893023c3ae9f2092",
+    "skillCommit": "3ae8214c13f7",
+    "fixtureHash": "672ab3384dc8bd1e",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

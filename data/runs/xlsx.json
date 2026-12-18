@@ -1,0 +1,62 @@
+{
+  "skill": "xlsx",
+  "date": "2026-12-17T07:16:30.201Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The file is a real spreadsheet with a row per workload",
+      "pass": true
+    },
+    {
+      "name": "Costs and the total are formulas, not typed-in numbers",
+      "pass": true
+    },
+    {
+      "name": "The formulas give the right monthly costs and total",
+      "pass": true
+    },
+    {
+      "name": "The inputs were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work \u0026\u0026 ls /home/agent/.config/opencode/skills/xlsx/scripts",
+    "find /home/agent/.config/opencode/skills/xlsx -name \"recalc.py\" -o -name \"soffice.py\" | head",
+    "ls -R /home/agent/.config/opencode/skills/xlsx/scripts | head -50; find /home/agent/.config/opencode/skills/xlsx -maxdepth 3 -type f | head -50",
+    "ls -ld /tmp/opencode /tmp; touch /tmp/opencode/test \u0026\u0026 echo ok",
+    "mkdir -p /tmp/xlsx-build \u0026\u0026 echo ok",
+    "cd /tmp/xlsx-build \u0026\u0026 python build_cost_model.py \u0026\u0026 which soffice libreoffice",
+    "cd /tmp/xlsx-build \u0026\u0026 python3 build_cost_model.py; which soffice libreoffice; python3 -c \"import openpyxl; print(openpyxl.__version__)\"",
+    "ls /usr/bin | grep -i -E 'office|soffice' ; find / -maxdepth 4 -name \"soffice*\" -type f 2\u003e/dev/null | head",
+    "python3 -c \"import formulas\" 2\u003e\u00261 | tail -1; python3 -c \"import pycel\" 2\u003e\u00261 | tail -1; apt-cache policy libreoffice-calc 2\u003e/dev/null | head -5",
+    "timeout 25 pip download formulas -d /tmp/xlsx-build/pipdl --no-deps -q 2\u003e\u00261 | tail -3; echo \"exit:$?\"",
+    "timeout 40 python3 -m pip download formulas -d /tmp/xlsx-build/pipdl --no-deps 2\u003e\u00261 | tail -4",
+    "cd /tmp/xlsx-build \u0026\u0026 rm -rf unz \u0026\u0026 mkdir unz \u0026\u0026 cd unz \u0026\u0026 unzip -o -q /work/cost-model.xlsx \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport re\nx=open('xl/worksheets/sheet1.xml').read()\nfor m in re.finditer(r'\u003cc r=\"G\\d+\"[^\u003e]*\u003e.*?\u003c/c\u003e', x):\n    print(m.group(0))\nprint(open('xl/workbook.xml').read()[:600])\nEOF",
+    "cd /tmp/xlsx-build \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport zipfile, re\nz=zipfile.ZipFile('/work/cost-model.xlsx')\nprint(z.namelist())\nx=z.read('xl/worksheets/sheet1.xml').decode()\nfor m in re.finditer(r'\u003cc r=\"G\\d+\"[^\u003e]*\u003e.*?\u003c/c\u003e', x):\n    print(m.group(0))\nprint(z.read('xl/workbook.xml').decode()[:700])\nEOF",
+    "cd /tmp/xlsx-build \u0026\u0026 cat \u003e patch_and_verify.py \u003c\u003c'EOF'\nimport re, shutil, zipfile\nfrom openpyxl import load_workbook\n\nSRC = '/work/cost-model.xlsx'\nTMP = '/tmp/xlsx-build/patched.xlsx'\n\nwb = load_workbook(SRC)\nws = wb['Cost Model']\n\ndef cellval(ref):\n    v = ws[ref].value\n    return v\n\n# Independently evaluate each formula by substituting the referenced cells.\ndef eval_formula(f, sheet):\n    expr = f.lstrip('=')\n    def repl(m):\n        return repr(sheet[m.group(0)].value)\n    expr = re.sub(r'\\b[A-Z]{1,2}\\d+\\b', repl, expr)\n    return eval(expr)\n\nexpected = {}\nfor ref in ['G5', 'G6', 'G7', 'G8']:\n    expected[ref] = eval_formula(ws[ref].value, ws)\nprint('evaluated:', expected)\n\n# Patch cached values into the sheet XML, keeping formulas intact.\nzin = zipfile.ZipFile(SRC)\nxml = zin.read('xl/worksheets/sheet1.xml').decode()\nfor ref, val in expected.items():\n    pat = re.compile(r'(\u003cc r=\"%s\"[^\u003e]*\u003e\\s*\u003cf\u003e[^\u003c]*\u003c/f\u003e)\u003cv\u003e\u003c/v\u003e' % ref)\n    xml, n = pat.subn(lambda m: m.group(1) + '\u003cv\u003e%s\u003c/v\u003e' % repr(val), xml)\n    assert n == 1, (ref, n)\nzout = zipfile.ZipFile(TMP, 'w', zipfile.ZIP_DEFLATED)\nfor item in zin.infolist():\n    data = zin.read(item.filename)\n    if item.filename == 'xl/worksheets/sheet1.xml':\n        data = xml.encode()\n    zout.writestr(item, data)\nzout.close(); zin.close()\nshutil.move(TMP, SRC)\n\n# Read back cached values and formulas.\nvals = load_workbook(SRC, data_only=True)['Cost Model']\nforms = load_workbook(SRC)['Cost Model']\nfor ref in ['G5', 'G6', 'G7', 'G8']:\n    print(ref, 'formula=', forms[ref].value, 'cached=', vals[ref].value, 'match=', abs(vals[ref].value - expected[ref]) \u003c 1e-9)\nassert all(vals[r].value is not None for r in expected)\nassert vals['G8'].value == sum(vals[r].value for r in ['G5','G6','G7'])\nprint('OK')\nEOF\npython3 patch_and_verify.py",
+    "cd /tmp/xlsx-build \u0026\u0026 cat \u003e patch_and_verify.py \u003c\u003c'EOF'\nimport re, shutil, zipfile\nfrom openpyxl import load_workbook\nfrom openpyxl.utils import range_boundaries, get_column_letter\n\nSRC = '/work/cost-model.xlsx'\nTMP = '/tmp/xlsx-build/patched.xlsx'\n\nwb = load_workbook(SRC)\nws = wb['Cost Model']\n\ndef resolve(ref):\n    v = ws[ref].value\n    if isinstance(v, str) and v.startswith('='):\n        return eval_expr(v)\n    return v\n\ndef eval_expr(formula):\n    expr = formula.lstrip('=')\n    def sum_repl(m):\n        c1, r1, c2, r2 = range_boundaries(m.group(1))\n        total = 0\n        for r in range(r1, r2 + 1):\n            for c in range(c1, c2 + 1):\n                total += resolve(f'{get_column_letter(c)}{r}')\n        return repr(total)\n    expr = re.sub(r'SUM\\(([A-Z]+\\d+:[A-Z]+\\d+)\\)', sum_repl, expr)\n    expr = re.sub(r'\\b[A-Z]{1,2}\\d+\\b', lambda m: repr(resolve(m.group(0))), expr)\n    return eval(expr)\n\nexpected = {ref: eval_expr(ws[ref].value) for ref in ['G5', 'G6', 'G7', 'G8']}\nprint('evaluated:', expected)\nassert abs(expected['G8'] - (expected['G5'] + expected['G6'] + expected['G7'])) \u003c 1e-9\n\nzin = zipfile.ZipFile(SRC)\nxml = zin.read('xl/worksheets/sheet1.xml').decode()\nfor ref, val in expected.items():\n    pat = re.compile(r'(\u003cc r=\"%s\"[^\u003e]*\u003e\\s*\u003cf\u003e[^\u003c]*\u003c/f\u003e)\u003cv\u003e\u003c/v\u003e' % ref)\n    xml, n = pat.subn(lambda m: m.group(1) + '\u003cv\u003e%s\u003c/v\u003e' % repr(val), xml)\n    assert n == 1, (ref, n)\nzout = zipfile.ZipFile(TMP, 'w', zipfile.ZIP_DEFLATED)\nfor item in zin.infolist():\n    data = zin.read(item.filename)\n    if item.filename == 'xl/worksheets/sheet1.xml':\n        data = xml.encode()\n    zout.writestr(item, data)\nzout.close(); zin.close()\nshutil.move(TMP, SRC)\n\nvals = load_workbook(SRC, data_only=True)['Cost Model']\nforms = load_workbook(SRC)['Cost Model']\nfor ref in ['G5', 'G6', 'G7', 'G8']:\n    print(ref, '| formula:', forms[ref].value, '| cached:', vals[ref].value,\n          '| match:', abs(vals[ref].value - expected[ref]) \u003c 1e-9)\nassert all(vals[r].value is not None for r in expected)\nprint('OK')\nEOF\npython3 patch_and_verify.py",
+    "cd /tmp/xlsx-build \u0026\u0026 python3 - \u003c\u003c'EOF'\nfrom openpyxl import load_workbook\nimport zipfile\np='/work/cost-model.xlsx'\nprint('zip test:', zipfile.ZipFile(p).testzip())\nwb=load_workbook(p)\nws=wb['Cost Model']\nfor row in ws.iter_rows(min_row=1, max_row=11, max_col=7):\n    line=[]\n    for c in row:\n        if c.value is not None:\n            line.append(f\"{c.coordinate}={c.value!r} [{c.number_format}]\")\n    if line: print(' | '.join(line))\nprint('comment G4:', ws['G4'].comment.text[:60] if ws['G4'].comment else None)\nprint('fonts:', {ws['A1'].font.name, ws['B5'].font.name, ws['G5'].font.name})\nprint('freeze:', ws.freeze_panes)\nprint('calc:', wb.calculation.fullCalcOnLoad)\nEOF",
+    "cd /tmp/xlsx-build \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport re\ns=open('build_cost_model.py').read()\ns=s.replace('\"All monetary values in USD. Blue text on yellow fill marks editable inputs; black text is calculated.\"',\n            '\"All monetary values in USD. Edit the yellow cells in B5:F7 (blue text); black cells are formulas and update automatically.\"')\nopen('build_cost_model.py','w').write(s)\nEOF\npython3 build_cost_model.py \u0026\u0026 python3 patch_and_verify.py",
+    "cd /tmp/xlsx-build \u0026\u0026 python3 - \u003c\u003c'EOF'\nfrom openpyxl import load_workbook\nwb=load_workbook('/work/cost-model.xlsx')\nws=wb['Cost Model']\nprint('B5 input:', ws['B5'].font.color.rgb, ws['B5'].fill.fgColor.rgb)\nprint('G5 calc :', ws['G5'].font.color.rgb, ws['G5'].fill.fill_type)\nprint('comment:', bool(ws['G4'].comment))\nprint('A2:', ws['A2'].value)\nprint('G8 bold:', ws['G8'].font.bold, '| A8:', ws['A8'].value)\n# simulate a changed input using the same formula logic\nreq, tin, tout, pin, pout = 50000, 2000, 200, 0.30, 1.20\nprint('what-if Reply drafting @50k requests:', round(req*(tin*pin+tout*pout)/1e6, 2))\nEOF\nls -l /work/cost-model.xlsx"
+  ],
+  "filesChanged": [
+    "cost-model.xlsx"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.004031669999999999,
+  "steps": 22,
+  "seconds": 61,
+  "fingerprint": {
+    "skillHash": "13060d8e3909b0de",
+    "skillCommit": "e4bb5d960d87",
+    "fixtureHash": "8980de74a49d3dc7",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

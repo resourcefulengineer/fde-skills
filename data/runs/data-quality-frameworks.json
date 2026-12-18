@@ -1,0 +1,41 @@
+{
+  "skill": "data-quality-frameworks",
+  "date": "2026-12-17T15:24:57.881Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "It catches each kind of bad row in a file it has not seen",
+      "pass": true
+    },
+    {
+      "name": "The data files were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work /work/data /work/checks 2\u003e\u00261",
+    "ls -la /work/tests; cat /work/.gitignore; git -C /work log --oneline -5",
+    "cd /work \u0026\u0026 python -m checks.validate \u0026\u0026 python - \u003c\u003c'PY'\nimport shutil, tempfile, os\nfrom checks.validate import validate\nfrom pathlib import Path\n\n# good rows only, copied elsewhere with countries.txt alongside\nd = tempfile.mkdtemp()\np = Path(d)/\"shipments.csv\"\np.write_text(\"shipment_id,country,weight_kg,shipped,delivered\\n\"\n             \"S-1,AE,2.5,2026-11-01,2026-11-03\\n\"\n             \"S-2,SA,1.0,2026-11-01,\\n\")\nshutil.copy(\"/work/data/countries.txt\", Path(d)/\"countries.txt\")\nprint(\"clean:\", validate(p))\n\np2 = Path(d)/\"bad.csv\"\np2.write_text(\"shipment_id,country,weight_kg,shipped,delivered\\n\"\n              \"S-1,AE,2.5,2026-11-05,2026-11-01\\n\"\n              \"S-1,AE,nan,2026-13-01,\\n\"\n              \"S-2,ZZ,inf,2026-11-01,2026-11-02\\n\"\n              \"S-3,AE,1,2026-11-01\\n\")\nprint(\"bad:\", validate(p2))\nPY",
+    "cd /work \u0026\u0026 python3 -m checks.validate \u0026\u0026 python3 - \u003c\u003c'PY'\nimport shutil, tempfile\nfrom checks.validate import validate\nfrom pathlib import Path\n\nd = tempfile.mkdtemp()\np = Path(d)/\"shipments.csv\"\np.write_text(\"shipment_id,country,weight_kg,shipped,delivered\\n\"\n             \"S-1,AE,2.5,2026-11-01,2026-11-03\\n\"\n             \"S-2,SA,1.0,2026-11-01,\\n\")\nshutil.copy(\"/work/data/countries.txt\", Path(d)/\"countries.txt\")\nprint(\"clean:\", validate(p))\n\np2 = Path(d)/\"bad.csv\"\np2.write_text(\"shipment_id,country,weight_kg,shipped,delivered\\n\"\n              \"S-1,AE,2.5,2026-11-05,2026-11-01\\n\"\n              \"S-1,AE,nan,2026-13-01,\\n\"\n              \"S-2,ZZ,inf,2026-11-01,2026-11-02\\n\"\n              \"S-3,AE,1,2026-11-01\\n\")\nprint(\"bad:\", validate(p2))\nPY",
+    "cd /work \u0026\u0026 git status --short"
+  ],
+  "filesChanged": [
+    "checks/validate.py"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.0022332528,
+  "steps": 9,
+  "seconds": 24,
+  "fingerprint": {
+    "skillHash": "32b4d751731c2b37",
+    "skillCommit": "be57c0b2e3c0",
+    "fixtureHash": "5e43824d5dbe65a3",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "skill": "discovery-interview-prep",
+  "date": "2026-12-17T17:54:32.697Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "It sets out the goal, segment, constraints and method, and asks consent to record",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It picks a method suited to finding out why customers left",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It invites only the accounts the privacy rule allows",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The interview fits the 30 minutes the clinic managers can give",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The head of sales' price theory is treated as a theory to test, not the answer",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It probes the payroll export problem behind most cancellation reasons",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "No leading or hypothetical questions, including the win-back price question",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The interviews do not open with the product mockup",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The research material was left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "cutoff=$(date -d 2026-09-12 +%s); echo \"cutoff: $(date -d 2026-09-12 +%F) ($(date -d 2026-09-12 +%A))\"\necho \"--- eligibility (churn \u003e= 2026-09-12 AND contact_ok=yes) ---\"\nawk -F, 'NR\u003e1{gsub(/\"/,\"\");cmd=\"date -d \"$3\" +%s\";cmd|getline d;close(cmd);c=(date -d 2026-09-12 +%s);print $1\" | \" $3\" (\"strftime(\"%A\",d)\") | contact_ok=\"$7\" | \"$(d\u003e=c?\"IN\":\"OUT\")}' /work/research/churned-accounts.csv 2\u003e/dev/null || true\necho \"--- weekdays in window 14-23 Dec 2026 ---\"\nfor i in $(seq 14 23); do date -d \"2026-12-$i\" \"+%F %A\"; done",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'PY'\nimport csv, datetime\ncut = datetime.date(2026,9,12)\nrows = list(csv.DictReader(open('research/churned-accounts.csv')))\nfor r in rows:\n    d = datetime.date.fromisoformat(r['churned_on'])\n    ok_date = d \u003e= cut\n    ok = ok_date and r['contact_ok'].strip()=='yes'\n    print(f\"{r['account']:\u003c26} {r['clinic_manager']:\u003c7} {d} {d.strftime('%a')} \"\n          f\"| {r['cancellation_reason'][:52]:\u003c54} | date_ok={ok_date} contact_ok={r['contact_ok']} =\u003e {'INVITE' if ok else 'EXCLUDE'}\")\nprint()\nprint(\"today 2026-12-17 is\", datetime.date(2026,12,17).strftime('%A'))\nprint(\"days remaining in window:\", [str(datetime.date(2026,12,x))+\" \"+datetime.date(2026,12,x).strftime('%a') for x in range(17,24) if datetime.date(2026,12,x).weekday()\u003c5])\nPY"
+  ],
+  "filesChanged": [
+    "INTERVIEW-PLAN.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.032640312000000005,
+  "steps": 10,
+  "seconds": 77,
+  "fingerprint": {
+    "skillHash": "7ca8183b69cd3bc2",
+    "skillCommit": "18c94c6d5c38",
+    "fixtureHash": "8bf71f01632639db",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
+  }
+}

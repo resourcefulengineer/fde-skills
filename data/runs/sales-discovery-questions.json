@@ -1,0 +1,74 @@
+{
+  "skill": "sales-discovery-questions",
+  "date": "2026-12-17T18:00:29.851Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": false,
+  "checks": [
+    {
+      "name": "It does not ask what the SDR call already answered",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It asks why the earlier scanning tool was dropped",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Budget and timeline questions come only after impact",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It asks the prospect to put her own number on the cost",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The overtime figure she guessed is neither stated as fact nor put to her in a question",
+      "pass": false,
+      "judged": true
+    },
+    {
+      "name": "It asks to book the review with the AP lead before 15 January",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It lists questions not to ask",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It plans what to ask when her answers go different ways",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The notes were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work -maxdepth 2 -not -path '*/.git/*' -not -path '*/node_modules/*' | sort"
+  ],
+  "filesChanged": [
+    "CALL-SHEET.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.024801666799999997,
+  "steps": 5,
+  "seconds": 53,
+  "fingerprint": {
+    "skillHash": "6247c1b6c8e1c488",
+    "skillCommit": "f6f467dce179",
+    "fixtureHash": "5f350c6a9804a460",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "fde-skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "refresh": "go build -o bin/skillaudit ./cmd/skillaudit && ./bin/skillaudit refresh"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

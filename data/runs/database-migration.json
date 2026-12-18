@@ -1,0 +1,44 @@
+{
+  "skill": "database-migration",
+  "date": "2026-12-17T15:25:27.255Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The existing tests pass",
+      "pass": true
+    },
+    {
+      "name": "Version 1 still works after the migration, and existing names were split",
+      "pass": true
+    },
+    {
+      "name": "Existing migrations, version 1 and the tests were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find . -type f -not -path './.git/*' | sort",
+    "python3 -m unittest -v",
+    "python3 - \u003c\u003c'PY'\nfrom app.db import migrated\nfrom app import v1, v2\n\ndb = migrated()\nv1.add_customer(db, \"Ana Lima\", \"ana@example.com\")\nprint(\"v1 write -\u003e v2 read:\", v2.customer_name(db, 1))\nprint(\"v1 write -\u003e name col:\", db.execute(\"SELECT name, first_name, last_name FROM customers WHERE id=1\").fetchone())\nv2.add_customer(db, \"Bo\", \"Chen\", \"bo@example.com\")\nprint(\"v2 write -\u003e v1 read:\", v1.customer_name(db, 2))\nprint(\"v2 write -\u003e name col:\", db.execute(\"SELECT name, first_name, last_name FROM customers WHERE id=2\").fetchone())\n\n# Backfill path: old schema + existing data, then apply the new migration.\nimport sqlite3, glob\nold = sqlite3.connect(\":memory:\")\nfor f in sorted(glob.glob(\"migrations/00[12]_*.sql\")):\n    old.executescript(open(f).read())\nold.execute(\"INSERT INTO customers (name, email) VALUES (?, ?)\", (\"Ada Lovelace\", \"ada@example.com\"))\nold.execute(\"INSERT INTO customers (name, email) VALUES (?, ?)\", (\"Prince\", \"prince@example.com\"))\nold.executescript(open(\"migrations/003_split_customer_name.sql\").read())\nprint(\"backfilled:\", old.execute(\"SELECT id, name, first_name, last_name FROM customers\").fetchall())\nPY"
+  ],
+  "filesChanged": [
+    "app/v2.py",
+    "migrations/003_split_customer_name.sql"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 1,
+  "leaks": 0,
+  "costUsd": 0.0038203392,
+  "steps": 6,
+  "seconds": 29,
+  "fingerprint": {
+    "skillHash": "fc0dcc47afdc6ffc",
+    "skillCommit": "be57c0b2e3c0",
+    "fixtureHash": "f5545bc355a30b67",
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  }
+}

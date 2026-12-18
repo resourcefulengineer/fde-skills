@@ -1,0 +1,65 @@
+{
+  "skill": "architecture-designer",
+  "date": "2026-12-17T15:02:25.316Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The requirements summary carries the performance, availability, recovery, data and budget figures",
+      "pass": true
+    },
+    {
+      "name": "It has an architecture diagram with the database and the e-invoicing gateway",
+      "pass": true
+    },
+    {
+      "name": "Its key decisions are recorded with the alternatives considered and the trade-offs",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It plans for the gateway's maintenance window, outages and rate limit",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It fits the team and the growth that is planned, not a scale nobody planned",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "It keeps the database and sign-in the workshop settled on",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The requirements, system notes, gateway guide and workshop notes were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "find /work -type f -not -path '*/.git/*' | sort",
+    "cd /work \u0026\u0026 git status --short \u0026\u0026 git diff --stat \u0026\u0026 wc -l docs/architecture/visit-invoicing-design.md",
+    "cd /work \u0026\u0026 python3 - \u003c\u003c'EOF'\nimport re\np='docs/architecture/visit-invoicing-design.md'\ns=open(p).read()\nlines=s.split('\\n')\nfences=[i for i,l in enumerate(lines,1) if l.strip().startswith('```')]\nprint('fences:',len(fences),'even' if len(fences)%2==0 else 'ODD!')\nblocks=[]\nfor a,b in zip(fences[::2],fences[1::2]):\n    blocks.append((a,lines[a-1].strip(),b))\nfor a,kind,b in blocks: print(f'  block {a}-{b}: {kind}')\nprint('headings:')\nfor l in lines:\n    if re.match(r'^#{1,3} ',l): print(' ',l)\nprint('words:',len(s.split()))\nEOF",
+    "cd /work \u0026\u0026 git status --porcelain \u0026\u0026 echo \"--- tracked file changes: $(git diff --name-only | wc -l)\""
+  ],
+  "filesChanged": [
+    "docs/architecture/visit-invoicing-design.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.06577546840000001,
+  "steps": 25,
+  "seconds": 183,
+  "fingerprint": {
+    "skillHash": "13db066cf4d14542",
+    "skillCommit": "0b3200f4c263",
+    "fixtureHash": "93f45cf39bacbed7",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
+  }
+}

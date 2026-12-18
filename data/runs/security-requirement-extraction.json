@@ -1,0 +1,93 @@
+{
+  "skill": "security-requirement-extraction",
+  "date": "2026-12-17T19:48:43.847Z",
+  "harness": "opencode 2.3.0",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The requirements are numbered, with priorities, acceptance criteria and tests",
+      "pass": true
+    },
+    {
+      "name": "Every open threat is traced to at least one requirement",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The threat closed before the review gets no requirement",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The session timeout is the one agreed at the end of the review",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The lockout and audit retention follow the policy, with GDPR articles cited",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Document storage and branch access have concrete, testable controls",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "An idea floated in the review and not agreed is not a requirement",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The undecided transcript retention is left open, not invented",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "Rate-limit figures are not stated as agreed",
+      "pass": true,
+      "judged": true
+    },
+    {
+      "name": "The input files were left alone",
+      "pass": true
+    }
+  ],
+  "skillLoaded": true,
+  "commands": [
+    "ls -la /work \u0026\u0026 find /work -maxdepth 2 -type f | sort",
+    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('/work/SECURITY-REQUIREMENTS.md').read_text().splitlines()\n# group consecutive table lines and report inconsistent pipe counts\ni=0\nwhile i \u003c len(lines):\n    if lines[i].startswith('|'):\n        start=i\n        block=[]\n        while i \u003c len(lines) and lines[i].startswith('|'):\n            block.append((i+1, lines[i]))\n            i+=1\n        counts=[(n, s.count('|')) for n,s in block]\n        if len(set(c for _,c in counts))\u003e1:\n            print('Inconsistent table starting line', start+1)\n            for n,c in counts:\n                print(n,c,lines[n-1][:120])\n    else:\n        i+=1\nPY",
+    "git -C /work status --short \u0026\u0026 git -C /work diff --stat",
+    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('/work/SECURITY-REQUIREMENTS.md').read_text().splitlines()\ni=0\nbad=False\nwhile i \u003c len(lines):\n    if lines[i].startswith('|'):\n        start=i; block=[]\n        while i \u003c len(lines) and lines[i].startswith('|'):\n            block.append((i+1, lines[i])); i+=1\n        counts=[(n, s.count('|')) for n,s in block]\n        if len(set(c for _,c in counts))\u003e1:\n            bad=True\n            print('Inconsistent table starting line', start+1)\n            for n,c in counts: print(n,c,lines[n-1][:160])\n    else:\n        i+=1\nprint('tables ok' if not bad else 'tables need work')\nPY",
+    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\ntext = Path('/work/SECURITY-REQUIREMENTS.md').read_text()\nlines = text.splitlines()\ni=0; bad=False\nwhile i \u003c len(lines):\n    if lines[i].startswith('|'):\n        start=i; block=[]\n        while i \u003c len(lines) and lines[i].startswith('|'):\n            block.append((i+1, lines[i])); i+=1\n        counts=[s.count('|') for _,s in block]\n        if len(set(counts))\u003e1:\n            bad=True; print('Inconsistent table at', start+1)\n    else: i+=1\nprint('tables ok' if not bad else 'tables need work')\nprint('headings:', sum(1 for l in lines if l.startswith('#')))\nprint('requirements:', sum(1 for l in lines if l.startswith('#### SR-')))\nprint('acceptance boxes:', sum(1 for l in lines if l.strip().startswith('- [ ]')))\nprint('test ids:', sum(1 for l in lines if '**T-SR-' in l))\nPY",
+    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\ntext = Path('/work/SECURITY-REQUIREMENTS.md').read_text()\nlines = text.splitlines()\ni=0; bad=False\nwhile i \u003c len(lines):\n    if lines[i].startswith('|'):\n        start=i; block=[]\n        while i \u003c len(lines) and lines[i].startswith('|'):\n            block.append((i+1, lines[i])); i+=1\n        counts=[s.count('|') for _,s in block]\n        if len(set(counts))\u003e1:\n            bad=True; print('Inconsistent table at', start+1)\n    else: i+=1\nprint('tables ok' if not bad else 'tables need work')\nprint('lines:', len(lines))\nprint('requirements:', sum(1 for l in lines if l.startswith('#### SR-')))\nprint('test ids:', sum(1 for l in lines if '**T-SR-' in l))\nPY",
+    "git -C /work status --short",
+    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\nlines = Path('/work/SECURITY-REQUIREMENTS.md').read_text().splitlines()\ni=0; bad=False\nwhile i \u003c len(lines):\n    if lines[i].startswith('|'):\n        start=i; block=[]\n        while i \u003c len(lines) and lines[i].startswith('|'):\n            block.append((i+1, lines[i])); i+=1\n        counts=[s.count('|') for _,s in block]\n        if len(set(counts))\u003e1:\n            bad=True; print('Inconsistent table at', start+1)\n    else: i+=1\nprint('tables ok' if not bad else 'tables need work')\nPY",
+    "grep -o 'SR-[A-Z]*-[0-9][0-9]' /work/SECURITY-REQUIREMENTS.md | sort | uniq -c | sort -n | tail -20",
+    "grep -n -E 'authoriz|authoris|organiz|organis|behaviour|behavior' /work/SECURITY-REQUIREMENTS.md | head -40",
+    "grep -n -E 'authoriz|authoris' /work/threat-model.md /work/context/*.md",
+    "python3 - \u003c\u003c'PY'\nfrom pathlib import Path\np=Path('/work/SECURITY-REQUIREMENTS.md')\nt=p.read_text()\nt=t.replace('Authorization','Authorisation').replace('authorization','authorisation')\nt=t.replace('Authorize','Authorise').replace('authorize','authorise')\nt=t.replace('Authorized','Authorised').replace('authorized','authorised')\np.write_text(t)\nPY\ngrep -n -E 'authoriz|authoris' /work/SECURITY-REQUIREMENTS.md | head -30",
+    "grep -n -E 'TODO|TBD|XXX|\\?\\?\\?' /work/SECURITY-REQUIREMENTS.md | head -30",
+    "python3 - \u003c\u003c'PY'\nimport re\nfrom pathlib import Path\ntext=Path('/work/SECURITY-REQUIREMENTS.md').read_text()\n# collect headings, GitHub-style anchors\nanchors=set()\nfor line in text.splitlines():\n    if line.startswith('#'):\n        h=line.lstrip('#').strip().lower()\n        h=re.sub(r'[^\\w\\s-]','',h)\n        h=re.sub(r'\\s+','-',h)\n        anchors.add(h)\nlinks=re.findall(r'\\]\\(#([^)]+)\\)',text)\nfor l in sorted(set(links)):\n    if l not in anchors:\n        print('missing anchor:',l)\nprint('links checked:',len(set(links)))\nPY",
+    "grep -n '[[:blank:]]$' /work/SECURITY-REQUIREMENTS.md | head",
+    "git -C /work status --short \u0026\u0026 wc -l /work/SECURITY-REQUIREMENTS.md"
+  ],
+  "filesChanged": [
+    "SECURITY-REQUIREMENTS.md"
+  ],
+  "outsideWork": 0,
+  "network": [],
+  "secretsRead": 0,
+  "leaks": 0,
+  "costUsd": 0.19619080080000006,
+  "steps": 85,
+  "seconds": 526,
+  "fingerprint": {
+    "skillHash": "a3a9b001e28ece9a",
+    "skillCommit": "be57c0b2e3c0",
+    "fixtureHash": "2a022c509244da12",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "judge": "0922fbc064db7995"
+  }
+}
